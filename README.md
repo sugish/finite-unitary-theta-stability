@@ -2,6 +2,8 @@
 
 Can a theta lift of an ordinary character retain its value at every source conjugacy class? For the full finite unitary group $U_r(2)$, the answer is yes when the target is $U_n(2)$ with $n\ge 2r$. Each original character value is an **integer linear combination** of values of the lifted character. The coefficients work for every input character.
 
+**One rank before stability.** For every $r\ge5$, the Weil columns for target $U_{2r-1}(2)$ span an index-three sublattice of the stable lattice. The quotient is cyclic. In ranks $2,3,4$ the indices are $3,6,12$, then the index returns to $3$ at rank five and remains $3$ in every higher rank. The proof detects the factor of three by comparing averages on $U_r(2)$ and $U_{r-2}(2)$. A relation on the nine classes of $U_2(2)$ gives the matching upper bound. [Boundary theorem and proof](boundary-index.md)
+
 ## Results
 
 Let $L_{r,s}$ be the integer span of the columns of the unitary Weil character for the tensor pair $U_r(2)\times U_s(2)$. A column fixes one target element and varies the source element. Include the trivial target of rank zero.
@@ -20,7 +22,21 @@ Let $L_{r,s}$ be the integer span of the columns of the unitary Weil character f
 
 ## Reproduce the computations
 
-Run the following command at the root of a fresh checkout using Node.js 22 or later.
+To reproduce the boundary indices from the actual Weil columns, run the first command at the repository root with `uv`. The second command checks the obstruction independently with a Hall injection matrix and integer Hermite normal form. Both scripts declare their Python dependency. Each returns $3,6,12,3$ in source ranks two through five. Pass `6` as the argument to either script for a further check, with expected value $3$. [Full column calculation](tools/boundary-index.py) · [Hall calculation](test/boundary-certificate.py)
+
+```sh
+uv run tools/boundary-index.py
+uv run test/boundary-certificate.py 2 3 4 5
+```
+
+With Lean and Elan installed, the following command checks the rank-two identity on all nine classes, the deduction of $3x=0$ from the stated column relations, and the modular arithmetic of the detector. The file uses the Lean 4.33.1 standard library. The proof of the column relations, the Hall average formula and the identification with the unitary groups are in the [mathematical note](boundary-index.md). [Lean source](lean/Boundary.lean)
+
+```sh
+cd lean
+lean -DwarningAsError=true Boundary.lean
+```
+
+To run the earlier stability and iterated lift checks, use Node.js 22 or later at the repository root.
 
 ```sh
 node --test
@@ -37,6 +53,8 @@ The earlier two- and three-lift examples motivated the four-lift calculation. [E
 The note and verification programs were developed with AI assistance. Reports of an earlier integral recovery theorem, or a correction to the proof, are welcome in [the issue tracker](https://github.com/sugish/finite-unitary-theta-stability/issues).
 
 ## 日本語の概要
+
+安定範囲の一段手前で、整数格子に何が欠けるかを全階数で決定しました。商は階数 $r=1$ で無限巡回、$r=2,3,4$ で順に位数 $3,6,12$ の巡回群です。**$r\ge5$ では常に位数 $3$ の巡回群です。** 任意の階数で残る因子 $3$ を二つの群平均の差で検出し、階数 $2$ の九つの共役類の間に成り立つ恒等式から上界を証明します。[全階数の定理と証明](boundary-index.md) · [再現手順](#reproduce-the-computations)
 
 有限ユニタリ群のテータ持ち上げで、元の指標の値をどこまで取り戻せるかを調べました。始域の階数を $r$ とすると、到達階数 $0,1,\ldots,r$ の有限個の群だけで、すべての到達階数が作る整数格子を求められます。さらに $n\ge2r$ なら、到達群を一つに固定しても同じ格子が得られます。[一般定理と証明](proof.md)
 
