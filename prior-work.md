@@ -1,0 +1,17 @@
+# Integral recovery for finite unitary pairs: prior work
+
+For the full unitary groups $U_r(2)$, the question concerns integer combinations of evaluations. For each source conjugacy class, can one obtain its indicator multiplied by its centralizer order as an integer combination of Weil kernel columns? The theorem in this note uses target ranks from zero through $r$, or the single target rank $n\ge 2r$ for positive $r$. The coefficients depend on the class and the two ranks and work for every input character.
+
+## Closest precedents
+
+- Guralnick, Larsen and Tiep give the unitary Weil character in equation (1.1) of the **published version**. Proposition 3.6 identifies the Hall product at negative field size with Lusztig induction. Proposition 3.7 uses it to express the induction of a regular character as a polynomial in the normalized Weil character. This provides a close precedent for the interpolation argument. Theorem 1.1(i) gives a bijection involving all source irreducibles when $n\ge 2r$. Part (iii) identifies a unique top-level constituent of the actual unitary multiplicity character, for even $q$ under $n\ge r^2+r+1$. These statements concern irreducible constituents and their multiplicities. They supply no integer coefficients for evaluating a source character at a specified class. [Published paper, §§1 and 3](https://doi.org/10.1017/fmp.2019.9)
+
+- Wall classifies unitary conjugacy classes and determines their centralizers. Thiem and Vinroot give the signed centralizer order in Hall polynomial notation in Proposition 3.1(b) of the linked author version. Proposition 4.1 constructs an isomorphism of graded complex algebras for the class-indicator product defined using Hall polynomials. Together these papers account for the class parameters, centralizer factors and signed specialization used here. [Wall](https://doi.org/10.1017/S1446788700027622) · [Thiem and Vinroot, §§3–4](https://arxiv.org/abs/math/0511220)
+
+- Pan constructs two maximal one-to-one subrelations of the theta correspondence for finite unitary pairs over fields of odd order. Imai and Tsushima study modular reductions of finite unitary Weil representations and a modular Howe correspondence for the symplectic–orthogonal pair $(\mathrm{Sp}_{2n},O_2^-)$, including characteristic two. Their modular statement concerns a different dual pair and a different invariant. [Pan, §§1.1–1.2](https://arxiv.org/abs/2007.10635) · [Imai and Tsushima](https://arxiv.org/abs/2002.05872)
+
+## Scope of the comparison
+
+A first lift from $U_1(2)$ also admits a direct check from the standard central-character projection of the Weil character. At a regular unipotent target, a nontrivial branch has value $(-1)^{n+1}$, and a central translate detects the exact difference ideal. The iteration result uses integer recovery for general source ranks. [Katz and Tiep, formulas (16.4.3)–(16.4.4)](https://web.math.princeton.edu/~nmk/kt15_105.pdf)
+
+The search covered finite unitary theta and eta correspondences, Weil character levels, unitary Hall polynomials, centralizer formulas, integral column spans, and modular congruences. In the sources examined, we found no statement of the same integral recovery identity or of the iterated cubic character-difference ideal. Recovery gives the inclusion from the input value ideal to the output value ideal. The cubic application also needs the reverse inclusion. The defensible contribution is this explicit recovery formula and its application to the cubic ideal. Priority for either statement remains open.
