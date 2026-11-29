@@ -83,7 +83,7 @@ $$
  \sum_{|\nu|=j}\frac{I_{\tau,\nu}}{a_\nu}
  =\sum_{|\beta|=j-|\tau|}\frac1{a_\beta}=(-1)^{j-|\tau|}\qquad (j\ge|\tau|).
 $$
-Here $a_\nu=(-1)^j |C_{G_j}(g_\nu)|$ by the unitary centralizer formula. The reciprocals of the unsigned centralizers sum to $1$. Thus the ordinary mean of $I_\tau$ is $(-1)^{|\tau|}$ for $|\tau|\le j$, and zero otherwise. Expanding $c_h$ proves (3). [Unitary centralizers, Thiem–Vinroot, Proposition 3.1(b)](https://arxiv.org/abs/math/0511220)
+Here $a_\nu=(-1)^j |C_{G_j}(g_\nu)|$ by the unitary centralizer formula. The reciprocals of the unsigned centralizers sum to $1$. Thus the ordinary mean of $I_\tau$ is $(-1)^{|\tau|}$ for $|\tau|\le j$, and zero otherwise. Expanding $c_h$ proves (3). [Unitary centralizers, Thiem–Vinroot, Proposition 3.1(b)](https://www.math.wm.edu/~vinroot/charunitary.pdf#page=6)
 
 Fix $b=1\in G_2$. For an integer linear combination $f$ of stable columns on $G_r$, $r\ge2$, put
 $$

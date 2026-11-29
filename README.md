@@ -4,6 +4,12 @@ Can a theta lift of an ordinary character retain its value at every source conju
 
 **One rank before stability.** For every $r\ge5$, the Weil columns for target $U_{2r-1}(2)$ span an index-three sublattice of the stable lattice. The quotient is cyclic. In ranks $2,3,4$ the indices are $3,6,12$, then the index returns to $3$ at rank five and remains $3$ in every higher rank. The proof detects the factor of three by comparing averages on $U_r(2)$ and $U_{r-2}(2)$. A relation on the nine classes of $U_2(2)$ gives the matching upper bound. [Boundary theorem and proof](boundary-index.md)
 
+## Research contribution and prior work
+
+Guralnick, Larsen and Tiep describe irreducible characters by level and express a Lusztig induction of the regular character as a polynomial in the normalized Weil character. This gives a precedent for recovering character data from Weil characters. Thiem and Vinroot record Ennola’s class parameters and his signed form of Wall’s centralizer formula. [Guralnick–Larsen–Tiep, Theorem 1.1 and Proposition 3.7](https://doi.org/10.1017/fmp.2019.9) · [Thiem–Vinroot, Proposition 3.1](https://www.math.wm.edu/~vinroot/charunitary.pdf#page=6)
+
+The arithmetic question here is which source class functions can be reconstructed **with integer coefficients** at a fixed target rank. Grouping the maps counted by the Weil kernel according to their images gives a triangular system with diagonal entries one. Its inverse isolates each source class with exactly the centralizer factor needed to recover a character value. The coefficients therefore work modulo any ideal of the ring of character values. At target rank $2r-1$, the quotient of the stable lattice by the available columns measures the precise obstruction to recovering the entire lattice. Its nonzero value in every positive rank proves that the threshold $2r$ is sharp. The literature comparison identifies precedents for the ingredients and leaves priority for the recovery formula and the boundary quotient open. [Stability proof](proof.md) · [Boundary quotient](boundary-index.md) · [Literature comparison](prior-work.md)
+
 ## Results
 
 Let $L_{r,s}$ be the integer span of the columns of the unitary Weil character for the tensor pair $U_r(2)\times U_s(2)$. A column fixes one target element and varies the source element. Include the trivial target of rank zero.
@@ -44,9 +50,7 @@ node --test
 
 Two independent programs evaluate the four-lift calculation. One constructs matrices over the field of four elements. The other works from conjugacy types and centralizer orders. A third program checks the class-indicator reconstruction for all 96 source conjugacy classes in ranks one through four. Its separate integer lattice computation finds that the rank-three target for source rank two has index 3 in the full lattice. For source rank three, the rank-five target has index 6. Both indices become 1 at the next target rank. The proof for unbounded ranks is in the mathematical note. [Verification programs](test/)
 
-## Prior work and scope
-
-This is a research note with an algebraic proof and exact finite checks. The Weil character, unitary conjugacy classification, centralizer orders and Hall polynomial identities are classical. The comparison identifies close precedents, including a regular-character formula of Guralnick, Larsen and Tiep. We have not established priority for the integral recovery statement or its iterated application. [Literature comparison](prior-work.md)
+## Project history and review
 
 The earlier two- and three-lift examples motivated the four-lift calculation. [Earlier computational note](https://github.com/sugish/cubic-lattice-oscillations/blob/v0.1/finite/README.md)
 
@@ -57,5 +61,7 @@ The note and verification programs were developed with AI assistance. Reports of
 安定範囲の一段手前で、整数格子に何が欠けるかを全階数で決定しました。商は階数 $r=1$ で無限巡回、$r=2,3,4$ で順に位数 $3,6,12$ の巡回群です。**$r\ge5$ では常に位数 $3$ の巡回群です。** 任意の階数で残る因子 $3$ を二つの群平均の差で検出し、階数 $2$ の九つの共役類の間に成り立つ恒等式から上界を証明します。[全階数の定理と証明](boundary-index.md) · [再現手順](#reproduce-the-computations)
 
 有限ユニタリ群のテータ持ち上げで、元の指標の値をどこまで取り戻せるかを調べました。始域の階数を $r$ とすると、到達階数 $0,1,\ldots,r$ の有限個の群だけで、すべての到達階数が作る整数格子を求められます。さらに $n\ge2r$ なら、到達群を一つに固定しても同じ格子が得られます。[一般定理と証明](proof.md)
+
+Guralnick・Larsen・Tiep は正則指標の誘導を Weil 指標の多項式で表しました。本研究では、写像を像ごとに数えて整数係数の逆変換を構成し、各共役類で元の指標値を取り戻します。整数係数なので、指標値をイデアルで割って合同だけを見ても同じ式を使えます。また、安定範囲の一段手前で失われる情報を商群として求め、$2r$ という境界がすべての正の階数で鋭いことを示しました。同じ復元公式や商群の決定について、先行する発表の有無は未確定です。[原論文の定理1.1・命題3.7](https://doi.org/10.1017/fmp.2019.9) · [先行研究との比較](prior-work.md)
 
 応用として、階数を毎回2倍以上にすると、何回持ち上げても二つの三次指標を同じ精度で見分けられます。四段に固定した具体例では、表現の次元に含まれる3の個数は無限に増え得る一方、二つの指標値の差が生成するイデアルは一定です。このリポジトリは有限群についての研究です。[四段の計算](four-lifts.md) · [先行研究との関係](prior-work.md)
