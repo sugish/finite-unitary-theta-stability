@@ -1,8 +1,16 @@
 # Integral stability for finite unitary theta lifts
 
+[日本語の概要](#日本語の概要)
+
 Can a theta lift of an ordinary character retain its value at every source conjugacy class? For the full finite unitary group $U_r(2)$, the answer is yes when the target is $U_n(2)$ with $n\ge 2r$. Each original character value is an **integer linear combination** of values of the lifted character. The coefficients work for every input character.
 
-**One rank before stability.** For every $r\ge5$, the Weil columns for target $U_{2r-1}(2)$ span an index-three sublattice of the stable lattice. The quotient is cyclic. In ranks $2,3,4$ the indices are $3,6,12$, then the index returns to $3$ at rank five and remains $3$ in every higher rank. The proof detects the factor of three by comparing averages on $U_r(2)$ and $U_{r-2}(2)$. A relation on the nine classes of $U_2(2)$ gives the matching upper bound. [Boundary theorem and proof](boundary-index.md)
+**One rank before stability.** At target rank $n=2r-1$, how much of the stable lattice do the Weil columns span? For source ranks $r\ge2$, their integer span has the following index in the stable lattice.
+
+| Source rank $r$ | 2 | 3 | 4 | **Every $r\ge5$** |
+|---|---:|---:|---:|---:|
+| Index | 3 | 6 | 12 | **3** |
+
+The quotient is cyclic in every rank, and infinite cyclic at $r=1$. For $r\ge5$, comparing averages on $U_r(2)$ and $U_{r-2}(2)$ detects the factor of three. A relation on the nine classes of $U_2(2)$ gives the matching upper bound. [Boundary theorem and proof](boundary-index.md)
 
 ## Research contribution and prior work
 
@@ -58,10 +66,4 @@ The note and verification programs were developed with AI assistance. Reports of
 
 ## 日本語の概要
 
-安定範囲の一段手前で、整数格子に何が欠けるかを全階数で決定しました。商は階数 $r=1$ で無限巡回、$r=2,3,4$ で順に位数 $3,6,12$ の巡回群です。**$r\ge5$ では常に位数 $3$ の巡回群です。** 任意の階数で残る因子 $3$ を二つの群平均の差で検出し、階数 $2$ の九つの共役類の間に成り立つ恒等式から上界を証明します。[全階数の定理と証明](boundary-index.md) · [再現手順](#reproduce-the-computations)
-
-有限ユニタリ群のテータ持ち上げで、元の指標の値をどこまで取り戻せるかを調べました。始域の階数を $r$ とすると、到達階数 $0,1,\ldots,r$ の有限個の群だけで、すべての到達階数が作る整数格子を求められます。さらに $n\ge2r$ なら、到達群を一つに固定しても同じ格子が得られます。[一般定理と証明](proof.md)
-
-Guralnick・Larsen・Tiep は正則指標の誘導を Weil 指標の多項式で表しました。本研究では、写像を像ごとに数えて整数係数の逆変換を構成し、各共役類で元の指標値を取り戻します。整数係数なので、指標値をイデアルで割って合同だけを見ても同じ式を使えます。また、安定範囲の一段手前で失われる情報を商群として求め、$2r$ という境界がすべての正の階数で鋭いことを示しました。同じ復元公式や商群の決定について、先行する発表の有無は未確定です。[原論文の定理1.1・命題3.7](https://doi.org/10.1017/fmp.2019.9) · [先行研究との比較](prior-work.md)
-
-応用として、階数を毎回2倍以上にすると、何回持ち上げても二つの三次指標を同じ精度で見分けられます。四段に固定した具体例では、表現の次元に含まれる3の個数は無限に増え得る一方、二つの指標値の差が生成するイデアルは一定です。このリポジトリは有限群についての研究です。[四段の計算](four-lifts.md) · [先行研究との関係](prior-work.md)
+有限ユニタリ群 $U_r(2)$ の指標を $U_n(2)$ にテータ持ち上げしたとき、元の各共役類での指標値を取り戻せるかを調べました。写像を像ごとに数えて整数係数の復元公式を作り、$n\ge2r$ なら指標値を合同も含めて復元できることを示しました。一段手前の $n=2r-1$ では、Weil指標の列が張る整数格子の指数は $r=2,3,4$ で順に $3,6,12$ と増えますが、$r=5$ で $3$ に戻り、その後はすべての階数で $3$ です。[復元公式](proof.md) · [境界の定理](boundary-index.md) · [先行研究との比較](prior-work.md)
