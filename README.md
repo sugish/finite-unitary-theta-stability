@@ -1,6 +1,6 @@
 # Integral stability for finite unitary theta lifts
 
-[日本語の概要](#日本語の概要)
+[Japanese summary](#japanese-summary)
 
 Can a theta lift of an ordinary character retain its value at every source conjugacy class? For the full finite unitary group $U_r(2)$, the answer is yes when the target is $U_n(2)$ with $n\ge 2r$. Each original character value is an **integer linear combination** of values of the lifted character. The coefficients work for every input character.
 
@@ -64,6 +64,8 @@ The earlier two- and three-lift examples motivated the four-lift calculation. [E
 
 The note and verification programs were developed with AI assistance. Reports of an earlier integral recovery theorem, or a correction to the proof, are welcome in [the issue tracker](https://github.com/sugish/finite-unitary-theta-stability/issues).
 
-## 日本語の概要
+<a name="日本語の概要"></a>
+
+## Japanese summary
 
 有限ユニタリ群 $U_r(2)$ の指標を $U_n(2)$ にテータ持ち上げしたとき、元の各共役類での指標値を取り戻せるかを調べました。写像を像ごとに数えて整数係数の復元公式を作り、$n\ge2r$ なら指標値を合同も含めて復元できることを示しました。一段手前の $n=2r-1$ では、Weil指標の列が張る整数格子の指数は $r=2,3,4$ で順に $3,6,12$ と増えますが、$r=5$ で $3$ に戻り、その後はすべての階数で $3$ です。[復元公式](proof.md) · [境界の定理](boundary-index.md) · [整数係数の境界商と先行研究](prior-work.md#does-the-hall-calculation-already-give-the-boundary-quotient)
