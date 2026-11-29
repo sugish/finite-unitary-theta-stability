@@ -10,7 +10,7 @@ Can a theta lift of an ordinary character retain its value at every source conju
 |---|---:|---:|---:|---:|
 | Index | 3 | 6 | 12 | **3** |
 
-The quotient is cyclic in every rank, and infinite cyclic at $r=1$. For $r\ge5$, comparing averages on $U_r(2)$ and $U_{r-2}(2)$ detects the factor of three. A relation on the nine classes of $U_2(2)$ gives the matching upper bound. [Boundary theorem and proof](boundary-index.md)
+The quotient is cyclic in every rank, and infinite cyclic at $r=1$. At $r=3,4$ an integer certificate identifies a generator and detects the factors of $2$ and $4$ in the stable lattice. For $r\ge5$, comparing averages on $U_r(2)$ and $U_{r-2}(2)$ detects the factor of three. A relation on the nine classes of $U_2(2)$ gives the matching upper bound. [Exceptional-rank certificates](boundary-index.md#integer-certificates-for-the-exceptional-ranks) · [Boundary theorem and proof](boundary-index.md)
 
 ## Research contribution and prior work
 

@@ -113,3 +113,28 @@ The full-column calculation uses finite determination to generate $L_{r,2r}$ fro
 An independent calculation uses only weights up to $r$. Start with the free abelian group on the types $\tau$ of these weights and evaluate its basis by $I_\tau$ on all source classes. Let $\lambda_\tau$ be $1,-1,0$ in weights $r-1,r,$ and all lower weights, respectively. If $\lambda$ maps the integral kernel of evaluation onto $g\mathbf Z$, it induces a map of the stable lattice onto $\mathbf Z/g\mathbf Z$. Each boundary column maps to zero since $N_{r-1}=N_r$, so this gives a quotient of $Q_r$. For $r\ge4$, (1) also gives the reverse divisibility, as every relation kills $\lambda(\mathrm{relation})x$. Thus the order of $Q_r$ equals $g$. The program appends $\lambda$ to the injection evaluations and computes an integer row Hermite normal form to read off $g$. At $r=2,3$ this gives independent lower bounds that reach the full-column indices.
 
 Finite abelian groups of orders $3$ and $6$ are cyclic, and (1) proves cyclicity from rank four onward. The [repository instructions](README.md#reproduce-the-computations) give both computations and the scope of the Lean checks. The general theorem for $r\ge5$ follows from (1)–(4) for arbitrarily large $r$.
+
+### Integer certificates for the exceptional ranks
+
+Where do the factors of two in $Q_3$ and $Q_4$ occur? Let $a_0$ denote the first scalar orbit in the certificate and take the single target Jordan block $J_{r-1}(a_0)$. Its Weil column $g=c_{J_{r-1}(a_0)}$ generates the whole quotient in both ranks. In particular $3g$ generates the $2$-primary subgroup. Its orders at ranks three and four are $2$ and $4$, respectively.
+
+Treat each evaluated Weil column as a row with one entry per source conjugacy class. Write $S$ for the rows from all target types of weights $0,\ldots,r$ and $W$ for the rows from weight $2r-1$. These rows are obtained from the Jordan-block kernel formula. Finite determination identifies the integer span of $S$ with $L_{r,2r}$. The span of $W$ is $L_{r,2r-1}$ by definition. [Kernel formula](proof.md#conjugacy-data-and-the-kernel) · [Finite determination and the single-rank equality](proof.md#the-integral-kernel-lattice)
+
+The generator can be located on a single source class. Put $w=c_{J_{2r-1}(a_0)}\in L_{r,2r-1}$ and let $C$ be the source class of $J_r(a_0^{-1})$. On every other source each block of matching eigenvalue has size at most $r-1$, so the kernel formula gives $g=w$. At $C$ the two entries at rank three are $(-2)^2=4$ and $(-2)^3=-8$. Thus $g-w=12\mathbf1_C$. At rank four the same subtraction gives $g-w=-24\mathbf1_C$.
+
+The certificate supplies a square basis matrix $H$ in the source-class coordinates. For a row $v$ in the stable lattice let $z$ be its unique integer coordinate row, so $v=zH$. The detector is a dot product on **these coordinates** modulo $D$, where $D=6$ or $12$. Its value on $g$ is $1$ and its value on each row of $W$ is $0$. Reduction modulo $2$ or $4$, respectively, gives $1$ on $g-w$. An extension to all integer class functions would send $12\mathbf1_C$ to $0\bmod2$, or $-24\mathbf1_C$ to $0\bmod4$, contradicting that value. The residues of $3g$ are $3\bmod6$ and $3\bmod12$, of orders two and four.
+
+At rank three the following eight rows of $H$ suffice to write $g$. Indices start at zero, as in the certificate. All its other coefficients are zero.
+
+| Basis row | 0 | 5 | 7 | 9 | 10 | 11 | 18 | 21 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| $g$ in the stable basis | $-2$ | $1$ | $1$ | $-1$ | $-1$ | $1$ | $1$ | $1$ |
+| Detector coefficient | $0$ | $5$ | $1$ | $1$ | $1$ | $1$ | $1$ | $1$ |
+
+The dot product is $7\equiv1\pmod6$. At rank four the corresponding dot product is $-23\equiv1\pmod{12}$.
+
+The verifier proves both lattice equalities needed to conclude $Q_r\simeq\mathbf Z/D$. First it solves $v=zH$ over the integers for every row of $S$. The selected square submatrices of these rows in $H$-coordinates have determinants of gcd one, so every row of $H$ is in the integer span of $S$. At rank three the two determinants are $-59049$ and $4$.
+
+Write $f$ for the detector coefficients and $j$ for the last coordinate. Since $f_j$ is a unit modulo $D$, its kernel has basis $e_i+k_i e_j$ for $i<j$, together with $De_j$, where $k_i\equiv-f_i f_j^{-1}\pmod D$. Let $K$ have these basis rows. Solving $W=ZH$ gives the boundary generating matrix $Z$ in stable coordinates (`boundary_z` in the verifier). Solving $Z=UK$ gives the integer coefficient matrix $U$ in the kernel basis. Its selected square minors again have determinants of gcd one. Thus the boundary columns generate the entire kernel. In both steps the verifier reconstructs each basis vector as an integer combination of the original rows using $\operatorname{adj}(M)M=\det(M)I$ and a Bézout identity for the selected determinants. Surjectivity follows from the value on $g$. The relative Smith factors are $1$ with multiplicity $23$ and $6$ at rank three, and $1$ with multiplicity $59$ and $12$ at rank four.
+
+Run `python -S test/exceptional-boundary.py 3 4` from the repository root to verify both certificates using only the Python standard library. [Integer certificates](test/exceptional-boundary.json) · [Verifier](test/exceptional-boundary.py)
