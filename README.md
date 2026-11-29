@@ -1,6 +1,6 @@
 # Integral stability for finite unitary theta lifts
 
-[Japanese summary](#japanese-summary)
+[Japanese summary](#japanese-summary) · [Review question on the integral boundary quotient](prior-work.md#does-the-hall-calculation-already-give-the-boundary-quotient)
 
 Can a theta lift of an ordinary character retain its value at every source conjugacy class? For the full finite unitary group $U_r(2)$, the answer is yes when the target is $U_n(2)$ with $n\ge 2r$. Each original character value is an **integer linear combination** of values of the lifted character. The coefficients work for every input character.
 
