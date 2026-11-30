@@ -3,6 +3,8 @@
 import argparse
 import json
 import sys
+from collections import Counter
+from fractions import Fraction
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -41,6 +43,39 @@ def coordinates(vector, basis):
                 rest[j] -= q * row[j]
     require(not any(rest), "coordinates do not reconstruct the row")
     return result
+
+
+def centralizer_order(type_parts, degrees):
+    """Wall's unitary centralizer order (proof.md, 'Recovery of one source class')."""
+    order = 1
+    for orbit, partition in type_parts:
+        q = (-2) ** degrees[orbit]
+        exponent = sum(min(i, j) for i in partition for j in partition)
+        # Clear the powers of q in the factors (1 - q^(-k)).
+        for multiplicity in Counter(partition).values():
+            for k in range(1, multiplicity + 1):
+                exponent -= k
+                order *= q**k - 1
+        require(exponent >= 0, "negative centralizer exponent")
+        order *= q**exponent
+    return abs(order)
+
+
+def check_class_indicators(rank, types, degrees, basis, detector, modulus):
+    """Test every positively normalized class indicator in stable coordinates."""
+    residue = (-1)**(rank - 1) % modulus
+    mass = Fraction(0)
+    for i, type_parts in enumerate(types):
+        centralizer = centralizer_order(type_parts, degrees)
+        mass += Fraction(1, centralizer)
+        indicator = [0] * len(types)
+        indicator[i] = centralizer
+        z = coordinates(indicator, basis)
+        value = sum(a*b for a, b in zip(z, detector))
+        require(value % modulus == residue, f"unexpected detector for source class {i}")
+    require(mass == 1, "centralizers fail the class equation")
+    print(f"  normalized class indicators: {len(types)}/{len(types)} "
+          f"have residue {residue} (mod {modulus}); class equation verified")
 
 
 def detector_kernel(f, modulus):
@@ -164,6 +199,7 @@ def check(rank, certificate):
     print(f"  g - long block = {spike} times the single-class indicator; "
           f"detector(g) = {value} = 1 (mod {d}); "
           f"2-primary generator 3g maps to {3*value % two_part} (mod {two_part})")
+    check_class_indicators(rank, types[rank], degrees, h, f, d)
 
 
 if __name__ == "__main__":

@@ -10,6 +10,8 @@ Can a theta lift of an ordinary character retain its value at every source conju
 |---|---:|---:|---:|---:|
 | Index | 3 | 6 | 12 | **3** |
 
+At this rank, the difference between the character values on **any two source conjugacy classes** is an integer combination of values of the lift. To recover a single class value, the least positive multiplier is exactly the index in the table. These recovery formulas have coefficients common to every input character. [Class-value recovery at the boundary](boundary-index.md#which-character-values-can-be-recovered-at-the-boundary)
+
 The quotient is cyclic in every rank, and infinite cyclic at $r=1$. At $r=3,4$ an integer certificate identifies a generator and detects the factors of $2$ and $4$ in the stable lattice. For $r\ge5$, comparing averages on $U_r(2)$ and $U_{r-2}(2)$ detects the factor of three. A relation on the nine classes of $U_2(2)$ gives the matching upper bound. [Exceptional-rank certificates](boundary-index.md#integer-certificates-for-the-exceptional-ranks) · [Boundary theorem and proof](boundary-index.md)
 
 ## Research contribution and prior work
@@ -68,4 +70,4 @@ The note and verification programs were developed with AI assistance. Reports of
 
 ## Japanese summary
 
-有限ユニタリ群 $U_r(2)$ の指標を $U_n(2)$ にテータ持ち上げしたとき、元の各共役類での指標値を取り戻せるかを調べました。写像を像ごとに数えて整数係数の復元公式を作り、$n\ge2r$ なら指標値を合同も含めて復元できることを示しました。一段手前の $n=2r-1$ では、Weil指標の列が張る整数格子の指数は $r=2,3,4$ で順に $3,6,12$ と増えますが、$r=5$ で $3$ に戻り、その後はすべての階数で $3$ です。[復元公式](proof.md) · [境界の定理](boundary-index.md) · [整数係数の境界商と先行研究](prior-work.md#does-the-hall-calculation-already-give-the-boundary-quotient)
+有限ユニタリ群 $U_r(2)$ の指標を $U_n(2)$ にテータ持ち上げすると、$n\ge2r$ では元の共役類ごとの指標値を整数係数で復元できます。一段手前の $n=2r-1$ でも、$r\ge2$ なら任意の二つの共役類の指標値の差をそのまま復元できます。一つの値を単独で復元するのに必要な最小の正の倍率は、入力指標すべてに共通の整数係数を使うと、$r=2,3,4$ で順に $3,6,12$、すべての $r\ge5$ で $3$ です。[復元公式](proof.md) · [境界での指標値の復元](boundary-index.md#which-character-values-can-be-recovered-at-the-boundary) · [整数係数の境界商と先行研究](prior-work.md#does-the-hall-calculation-already-give-the-boundary-quotient)

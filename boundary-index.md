@@ -14,6 +14,23 @@ The unitary Weil character has the additional constant sign $(-1)^{rn}$, which h
 
 In particular the stable bound $2r$ is sharp at every positive rank. The orders $3,6,12$ at ranks two through four suggest a doubling law. Already at rank five the order falls to $3$, where it stays. The proof for unbounded rank is algebraic. Ranks three and four use exact finite computations described below.
 
+## Which character values can be recovered at the boundary?
+
+**Corollary.** Fix $r\ge2$ and take the single target rank $n=2r-1$. Write $D_r=|Q_r|$ and choose a representative $g_C$ of each conjugacy class $C$ of $G_r$. Given integers $a_C$, there are integers $b_h$, independent of the input character $\chi$, such that
+
+$$
+\sum_C a_C\,\chi(g_C)=\sum_{[h]\subset G_n} b_h\,(\Theta_{r,n}\chi)(h)
+\quad\text{for every ordinary complex character }\chi\text{ of }G_r
+$$
+
+if and only if $D_r$ divides $\sum_C a_C$. The sum on the right takes one $h$ from each target conjugacy class.
+
+Thus **every difference** $\chi(g_C)-\chi(g_{C'})$ can be recovered with integer coefficients. For any single class $C$, the least positive multiplier for which $m\chi(g_C)$ can be recovered is $m=D_r$. At rank four, for example, the difference of any two class values is recoverable, and the least multiplier for each individual value is 12.
+
+**Proof.** For each source class $C$ put $z_C=|C_{G_r}(g_C)|\mathbf 1_C$. These vectors all have the same image in $Q_r$, and that image generates $Q_r$. Indeed, for each $C$ the injection function $I_\tau$ indexed by the matching type of weight $r$ equals $(-1)^r z_C$. At $r\ge4$, equation (1) sends every such $I_\tau$ to $-x$, where $x$ generates $Q_r$. At $r=2,3$, the Hall relation calculation gives a surjection $Q_r\to\mathbf Z/D_r$ with $D_2=3$ and $D_3=6$. The map assigns $-1$ to every injection function of weight $r$, and is an isomorphism by the independently computed full-column indices. Thus in these ranks too the image of $z_C$ is a generator independent of $C$. [Top-weight injection formula](proof.md#recovery-of-one-source-class) · [Equation (1)](#hall-functions-and-the-three-highest-target-weights) · [Small-rank indices and Hall relation calculation](#small-ranks-and-verification)
+
+Let $C^{-1}$ be the class of $g_C^{-1}$. Pair a column $w$ with a character via $P_\chi(w)=|G_r|^{-1}\sum_g\overline{\chi(g)}w(g)$. Since $|C|\,|C_{G_r}(g_C)|=|G_r|$ and $\chi(g^{-1})=\overline{\chi(g)}$, one has $P_\chi(z_{C^{-1}})=\chi(g_C)$. On a Weil column $K_{r,n}(\cdot,h)$, the same pairing gives $(\Theta_{r,n}\chi)(h)$. Therefore a single choice of the integers $b_h$ works for all $\chi$ exactly when $\sum_C a_C z_{C^{-1}}$ belongs to $L_{r,n}$. For necessity, subtract the proposed column combination. If its difference pairs to zero with every irreducible character, it vanishes because the irreducibles form a basis of the complex class functions. Finally, the image of $\sum_C a_C z_{C^{-1}}$ in $Q_r$ is $\sum_C a_C$ times the common generator. Its vanishing is precisely the stated divisibility. [Normalization of the theta lift](proof.md)
+
 ## Hall functions and the three highest target weights
 
 Use the conjugacy types of the [stability proof](proof.md#conjugacy-data-and-the-kernel). A type is a partition at each orbit $O$ of $a\mapsto a^{-2}$, of total weight $\sum_O |O|\,|\mu_O|$. Label the source by its inverse eigenvalue orbits so that matching labels pair. Put $X_O=(-2)^{|O|}$. Before evaluation at $X_O$, the local polynomials $H_{\mu,\nu}$, $I_{\tau,\nu}$ and $B_{\mu\tau}$ count homomorphisms, injections and submodules of type $\tau$ in a module of type $\mu$ over a finite field with a nilpotent operator. The last number also counts quotient modules of type $\tau$ by duality. Use products over orbits for global types. Write $I_\tau$ for the resulting function of the source. The elementary factorization by the image gives
@@ -137,4 +154,4 @@ The verifier proves both lattice equalities needed to conclude $Q_r\simeq\mathbf
 
 Write $f$ for the detector coefficients and $j$ for the last coordinate. Since $f_j$ is a unit modulo $D$, its kernel has basis $e_i+k_i e_j$ for $i<j$, together with $De_j$, where $k_i\equiv-f_i f_j^{-1}\pmod D$. Let $K$ have these basis rows. Solving $W=ZH$ gives the boundary generating matrix $Z$ in stable coordinates (`boundary_z` in the verifier). Solving $Z=UK$ gives the integer coefficient matrix $U$ in the kernel basis. Its selected square minors again have determinants of gcd one. Thus the boundary columns generate the entire kernel. In both steps the verifier reconstructs each basis vector as an integer combination of the original rows using $\operatorname{adj}(M)M=\det(M)I$ and a Bézout identity for the selected determinants. Surjectivity follows from the value on $g$. The relative Smith factors are $1$ with multiplicity $23$ and $6$ at rank three, and $1$ with multiplicity $59$ and $12$ at rank four.
 
-Run `python -S test/exceptional-boundary.py 3 4` from the repository root to verify both certificates using only the Python standard library. [Integer certificates](test/exceptional-boundary.json) · [Verifier](test/exceptional-boundary.py)
+Run `python -S test/exceptional-boundary.py 3 4` from the repository root to verify both certificates using only the Python standard library. For the [class-value recovery corollary](#which-character-values-can-be-recovered-at-the-boundary), the same command evaluates $z_C$ for every source class. With the detector normalized to take the value one on $g$, all 24 classes at rank three give residue $1\bmod 6$, and all 60 classes at rank four give residue $11\bmod 12$. [Integer certificates](test/exceptional-boundary.json) · [Verifier](test/exceptional-boundary.py)
