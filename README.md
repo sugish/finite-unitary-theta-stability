@@ -1,24 +1,20 @@
 # Integral stability for finite unitary theta lifts
 
-[Review question on the integral boundary quotient](prior-work.md#does-the-hall-calculation-already-give-the-boundary-quotient)
+Which combinations of character values can be recovered from a theta lift? For the full finite unitary groups $U_r(2)$ and $U_n(2)$, every source class value can be recovered from the lifted character when $n\ge 2r$. The coefficients are integers and work for every ordinary complex character of $U_r(2)$.
 
-Can a theta lift of an ordinary character retain its value at every source conjugacy class? For the full finite unitary group $U_r(2)$, the answer is yes when the target is $U_n(2)$ with $n\ge 2r$. Each original character value is an **integer linear combination** of values of the lifted character. The coefficients work for every input character.
+**One rank before stability**, at $n=2r-1$ with $r\ge2$, the answer depends only on the sum of the coefficients. Write $\chi(C)$ for the value on a source conjugacy class $C$. An integer combination $\sum_C a_C\chi(C)$ can be recovered as an integer combination of target class values, with the same coefficients for every $\chi$, **if and only if $D_r$ divides $\sum_C a_C$**.
 
-**One rank before stability.** At target rank $n=2r-1$, how much of the stable lattice do the Weil columns span? For source ranks $r\ge2$, their integer span has the following index in the stable lattice.
-
-| Source rank $r$ | 2 | 3 | 4 | **Every $r\ge5$** |
+| Source rank $r$ | 2 | 3 | 4 | Every $r\ge5$ |
 |---|---:|---:|---:|---:|
-| Index | 3 | 6 | 12 | **3** |
+| Divisor $D_r$ | 3 | 6 | 12 | 3 |
 
-At this rank, the difference between the character values on **any two source conjugacy classes** is an integer combination of values of the lift. To recover a single class value, the least positive multiplier is exactly the index in the table. These recovery formulas have coefficients common to every input character. [Class-value recovery at the boundary](boundary-index.md#which-character-values-can-be-recovered-at-the-boundary)
-
-The quotient is cyclic in every rank, and infinite cyclic at $r=1$. At $r=3,4$ an integer certificate identifies a generator and detects the factors of $2$ and $4$ in the stable lattice. For $r\ge5$, comparing averages on $U_r(2)$ and $U_{r-2}(2)$ detects the factor of three. A relation on the nine classes of $U_2(2)$ gives the matching upper bound. [Exceptional-rank certificates](boundary-index.md#integer-certificates-for-the-exceptional-ranks) · [Boundary theorem and proof](boundary-index.md)
+For example, in a lift from $U_4(2)$ to $U_7(2)$, the coefficients of $\chi(C)-\chi(C')$ sum to zero, so every such difference is recoverable. For a single class $C$, the least positive multiplier that works is 12. Moving the target to $U_8(2)$ recovers each $\chi(C)$ itself. [Boundary criterion and proof (fixed version)](https://github.com/sugish/finite-unitary-theta-stability/blob/1d1d5e4a9fdd5b9fd4f73e25436eca33aa7a1f4d/boundary-index.md#which-character-values-can-be-recovered-at-the-boundary) · [Stable recovery](proof.md) · [Reproduce the rank-two example](#reproduce-the-computations)
 
 ## Research contribution and prior work
 
-Guralnick, Larsen and Tiep describe irreducible characters by level and express a Lusztig induction of the regular character as a polynomial in the normalized Weil character. This gives a precedent for recovering character data from Weil characters. Thiem and Vinroot record Ennola’s class parameters and his signed form of Wall’s centralizer formula. [Guralnick–Larsen–Tiep, Theorem 1.1 and Proposition 3.7](https://doi.org/10.1017/fmp.2019.9) · [Thiem–Vinroot, Proposition 3.1](https://www.math.wm.edu/~vinroot/charunitary.pdf#page=6)
+Guralnick, Larsen and Tiep describe irreducible characters by level and express a Lusztig induction of the regular character as a polynomial in the normalized Weil character. Thiem and Vinroot give the class parameters and centralizer orders used here. The question in this note fixes the target rank and asks for integral coefficients that recover a specified source evaluation. Whether an earlier integral Hall-algebra formula already implies the boundary criterion is open. [Guralnick–Larsen–Tiep, Theorem 1.1 and Proposition 3.7](https://doi.org/10.1017/fmp.2019.9) · [Thiem–Vinroot, Proposition 3.1](https://www.math.wm.edu/~vinroot/charunitary.pdf#page=6) · [Literature comparison and question for specialists](prior-work.md#does-the-hall-calculation-already-give-the-boundary-quotient)
 
-The arithmetic question here is which source class functions can be reconstructed **with integer coefficients** at a fixed target rank. Grouping the maps counted by the Weil kernel according to their images gives a triangular system with diagonal entries one. Its inverse isolates each source class with exactly the centralizer factor needed to recover a character value. The coefficients therefore work modulo any ideal of the ring of character values. At target rank $2r-1$, the quotient of the stable lattice by the available columns measures the precise obstruction to recovering the entire lattice. Its nonzero value in every positive rank proves that the threshold $2r$ is sharp. The literature comparison identifies precedents for the ingredients and leaves priority for the recovery formula and the boundary quotient open. [Stability proof](proof.md) · [Boundary quotient](boundary-index.md) · [Literature comparison and question about the integral quotient](prior-work.md#does-the-hall-calculation-already-give-the-boundary-quotient)
+At the boundary the quotient of the stable column lattice by the columns available at rank $2r-1$ is cyclic, of order $D_r$ for $r\ge2$ and infinite at $r=1$. The proof shows that the evaluation at every source class gives the same generator in the quotient after the centralizer normalization. Integer certificates give the exceptional indices in ranks three and four. For $r\ge5$, a difference of two group averages detects the factor of three, and an identity on the nine classes of $U_2(2)$ gives the matching upper bound. [Boundary theorem](boundary-index.md) · [Exceptional-rank certificates](boundary-index.md#integer-certificates-for-the-exceptional-ranks)
 
 ## Results
 
@@ -30,7 +26,7 @@ Let $L_{r,s}$ be the integer span of the columns of the unitary Weil character f
    \sum_{s\ge0} L_{r,s}=\sum_{s=0}^{r} L_{r,s}=L_{r,n}.
    $$
 
-   For each source class $C$, the common lattice contains its indicator multiplied by the order of its centralizer. Pairing this indicator with a character recovers the corresponding value. The proof counts homomorphisms by their images and treats the endpoint $n=2r$ explicitly. For the source $U_2(2)$, target rank three misses a column detected modulo 27, while rank four recovers the entire lattice. [Proof](proof.md)
+   For each source class $C$, the common lattice contains its indicator multiplied by the order of its centralizer. Pairing this indicator with a character recovers the corresponding value. Counting homomorphisms by their images gives a triangular system with diagonal entries one. Its integral inverse gives the reconstruction, also modulo any ideal of the ring of character values. [Proof](proof.md)
 
 2. **Arbitrarily many lifts.** Start with the two nontrivial conjugate characters of $U_1(2)$. Lift their full multiplicity spaces at every step, at least doubling the rank each time. After any number of steps the ideal generated by the differences of their values is exactly $(1-\zeta_3)$ in $\mathbf Z[\zeta_3]$. The ranks $1,2,4,8,\ldots$ give one example. The analogous statement for arbitrarily many successive ranks $1,2,3,4,\ldots$ remains open here. [Proof of the iteration statement](proof.md#consequences-for-lifts)
 
@@ -38,36 +34,34 @@ Let $L_{r,s}$ be the integer span of the columns of the unitary Weil character f
 
 ## Reproduce the computations
 
-To reproduce the boundary indices from the actual Weil columns, run the first command at the repository root with `uv`. The second command checks the obstruction independently with a Hall injection matrix and integer Hermite normal form. Both scripts declare their Python dependency. Each returns $3,6,12,3$ in source ranks two through five. Pass `6` as the argument to either script for a further check, with expected value $3$. [Full column calculation](tools/boundary-index.py) · [Hall calculation](test/boundary-certificate.py)
+From the repository root, these two commands compute the boundary index at $r=2$. The first uses all Weil columns for the nine source classes and 24 target classes. The second uses a Hall injection matrix and integer Hermite normal form. Both return 3. The scripts declare their Python dependency for `uv`. [Full column calculation](tools/boundary-index.py) · [Hall calculation](test/boundary-certificate.py)
 
 ```sh
-uv run tools/boundary-index.py
-uv run test/boundary-certificate.py 2 3 4 5
+uv run tools/boundary-index.py 2
+uv run test/boundary-certificate.py 2
 ```
 
-With Lean and Elan installed, the following command checks the rank-two identity on all nine classes, the deduction of $3x=0$ from the stated column relations, and the modular arithmetic of the detector. The file uses the Lean 4.33.1 standard library. The proof of the column relations, the Hall average formula and the identification with the unitary groups are in the [mathematical note](boundary-index.md). [Lean source](lean/Boundary.lean)
+To check the four entries in the table at ranks two through five, pass `2 3 4 5` to either command. Passing `6` gives a further check with expected index 3. The proof for all $r\ge5$ is in the [boundary theorem](boundary-index.md).
+
+Lean 4.33.1 checks the identity on the nine rank-two classes, the deduction of $3x=0$ from the stated column relations, and the modular arithmetic of the detector. The written proof supplies those column relations, the Hall average formula and their interpretation for the unitary groups. [Lean source](lean/Boundary.lean) · [Mathematical proof](boundary-index.md)
 
 ```sh
 cd lean
 lean -DwarningAsError=true Boundary.lean
 ```
 
-To run the earlier stability and iterated lift checks, use Node.js 22 or later at the repository root.
-
-```sh
-node --test
-```
-
-Two independent programs evaluate the four-lift calculation. One constructs matrices over the field of four elements. The other works from conjugacy types and centralizer orders. A third program checks the class-indicator reconstruction for all 96 source conjugacy classes in ranks one through four. Its separate integer lattice computation finds that the rank-three target for source rank two has index 3 in the full lattice. For source rank three, the rank-five target has index 6. Both indices become 1 at the next target rank. The proof for unbounded ranks is in the mathematical note. [Verification programs](test/)
+From the repository root, `node --test` (Node.js 22 or later) runs two four-lift checks, one using matrices over the field of four elements and the other using conjugacy types. It also checks the class-indicator reconstruction for all 96 source conjugacy classes in ranks one through four. [Verification programs](test/)
 
 ## Project history and review
 
-The earlier two- and three-lift examples motivated the four-lift calculation. [Earlier computational note](https://github.com/sugish/cubic-lattice-oscillations/blob/v0.1/finite/README.md)
+For citation, the tagged release records the cyclic boundary quotient in all ranks. The later fixed version includes the criterion for individual evaluations and their integer combinations. [Boundary-index release](https://github.com/sugish/finite-unitary-theta-stability/releases/tag/boundary-index-v1.0.0) · [Class-value criterion](https://github.com/sugish/finite-unitary-theta-stability/blob/1d1d5e4a9fdd5b9fd4f73e25436eca33aa7a1f4d/boundary-index.md#which-character-values-can-be-recovered-at-the-boundary)
 
-The note and verification programs were developed with AI assistance. Reports of an earlier integral recovery theorem, or a correction to the proof, are welcome in [the issue tracker](https://github.com/sugish/finite-unitary-theta-stability/issues).
+The earlier two- and three-lift examples motivated the four-lift calculation. The note and verification programs were developed with AI assistance. External review is welcome, especially a reference establishing the integral recovery theorem or a correction to a specific proof step. [Earlier computational note](https://github.com/sugish/cubic-lattice-oscillations/blob/v0.1/finite/README.md) · [Issue tracker](https://github.com/sugish/finite-unitary-theta-stability/issues)
 
 <a name="日本語の概要"></a>
 
 ## Japanese summary
 
-有限ユニタリ群 $U_r(2)$ の指標を $U_n(2)$ にテータ持ち上げすると、$n\ge2r$ では元の共役類ごとの指標値を整数係数で復元できます。一段手前の $n=2r-1$ でも、$r\ge2$ なら任意の二つの共役類の指標値の差をそのまま復元できます。一つの値を単独で復元するのに必要な最小の正の倍率は、入力指標すべてに共通の整数係数を使うと、$r=2,3,4$ で順に $3,6,12$、すべての $r\ge5$ で $3$ です。[復元公式](proof.md) · [境界での指標値の復元](boundary-index.md#which-character-values-can-be-recovered-at-the-boundary) · [整数係数の境界商と先行研究](prior-work.md#does-the-hall-calculation-already-give-the-boundary-quotient)
+有限ユニタリ群 $U_r(2)$ から $U_n(2)$ へのテータ持ち上げで、元の共役類の指標値をどこまで復元できるでしょうか。$n\ge2r$ では、どの通常指標にも共通の整数係数を使い、各共役類の値を復元できます。一段手前の $n=2r-1$、$r\ge2$ では、$\sum_C a_C\chi(C)$ をそのように復元できる必要十分条件は $D_r$ が $\sum_Ca_C$ を割り切ることです。$D_r$ は $r=2,3,4$ で順に $3,6,12$、すべての $r\ge5$ で $3$ です。[境界での復元条件と証明](https://github.com/sugish/finite-unitary-theta-stability/blob/1d1d5e4a9fdd5b9fd4f73e25436eca33aa7a1f4d/boundary-index.md#which-character-values-can-be-recovered-at-the-boundary) · [安定範囲の証明](proof.md)
+
+例えば $U_4(2)$ から $U_7(2)$ への持ち上げでは、任意の差 $\chi(C)-\chi(C')$ を復元でき、単独の値を復元するための最小の正の倍率は12です。整数係数の境界商と既存の Hall 代数の公式との関係について、先行文献との照合を続けています。[先行研究との比較](prior-work.md#does-the-hall-calculation-already-give-the-boundary-quotient) · [階数2の再現手順](#reproduce-the-computations)
