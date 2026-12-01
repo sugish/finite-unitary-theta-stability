@@ -10,6 +10,16 @@ Which combinations of character values can be recovered from a theta lift? For t
 
 For example, in a lift from $U_4(2)$ to $U_7(2)$, the coefficients of $\chi(C)-\chi(C')$ sum to zero, so every such difference is recoverable. For a single class $C$, the least positive multiplier that works is 12. Moving the target to $U_8(2)$ recovers each $\chi(C)$ itself. [Boundary criterion and proof (fixed version)](https://github.com/sugish/finite-unitary-theta-stability/blob/1d1d5e4a9fdd5b9fd4f73e25436eca33aa7a1f4d/boundary-index.md#which-character-values-can-be-recovered-at-the-boundary) · [Stable recovery](proof.md) · [Reproduce the rank-two example](#reproduce-the-computations)
 
+## Three targets for the same source
+
+Keep the source $U_6(2)$ fixed and lower the target rank $n$ from 12 to 10. The quotient in the table is the stable integer lattice of Weil columns divided by the lattice spanned by the columns at rank $n$. A trivial quotient means that every stable column combination is available at that target.
+
+| Target rank $n$ | Quotient | How the entry is established |
+|---:|---|---|
+| 12 | Trivial | [Stable recovery theorem](proof.md) at $n=2r$ |
+| 11 | $\mathbf Z/3$ | [Boundary theorem](boundary-index.md) at $n=2r-1$ |
+| 10 | $\mathbf Z/3\oplus(\mathbf Z/6)^2$ | [Exact computation for this pair of ranks](#rank-six-replay), using all 7,020 target classes |
+
 ## Research contribution and prior work
 
 Guralnick, Larsen and Tiep describe irreducible characters by level and express a Lusztig induction of the regular character as a polynomial in the normalized Weil character. Thiem and Vinroot give the class parameters and centralizer orders used here. The question in this note fixes the target rank and asks for integral coefficients that recover a specified source evaluation. Whether an earlier integral Hall-algebra formula already implies the boundary criterion is open. [Guralnick–Larsen–Tiep, Theorem 1.1 and Proposition 3.7](https://doi.org/10.1017/fmp.2019.9) · [Thiem–Vinroot, Proposition 3.1](https://www.math.wm.edu/~vinroot/charunitary.pdf#page=6) · [Literature comparison and question for specialists](prior-work.md#does-the-hall-calculation-already-give-the-boundary-quotient)
@@ -52,6 +62,23 @@ lean -DwarningAsError=true Boundary.lean
 
 From the repository root, `node --test` (Node.js 22 or later) runs two four-lift checks, one using matrices over the field of four elements and the other using conjugacy types. It also checks the class-indicator reconstruction for all 96 source conjugacy classes in ranks one through four. [Verification programs](test/)
 
+<a name="rank-six-replay"></a>
+
+### The rank-six example
+
+With Python 3.10 or later and PARI/GP on the path, run the following from the repository root. To use a GP executable at another location, pass its path with `--gp`. The calculation uses the existing Weil-column generator and was checked with 64-bit PARI/GP 2.17.4.
+
+```sh
+python -B tools/rank-six-example.py
+```
+
+```text
+324 source classes, 7020 target classes, 6088 distinct target columns
+nonunit Smith factors = [3, 6, 6]
+```
+
+The stable theorem supplies generators from target ranks 0 through 6. The script expresses every rank-10 column in an integer basis of that lattice and computes the Smith factors of the inclusion. Their product is the index 108. [Class enumeration](tools/weil_columns.py) · [Replay](tools/rank-six-example.py) · [Exact lattice calculation](tools/rank-six-example.gp)
+
 ## Project history and review
 
 For citation, the tagged release records the cyclic boundary quotient in all ranks. The later fixed version includes the criterion for individual evaluations and their integer combinations. [Boundary-index release](https://github.com/sugish/finite-unitary-theta-stability/releases/tag/boundary-index-v1.0.0) · [Class-value criterion](https://github.com/sugish/finite-unitary-theta-stability/blob/1d1d5e4a9fdd5b9fd4f73e25436eca33aa7a1f4d/boundary-index.md#which-character-values-can-be-recovered-at-the-boundary)
@@ -65,3 +92,5 @@ The earlier two- and three-lift examples motivated the four-lift calculation. Th
 有限ユニタリ群 $U_r(2)$ から $U_n(2)$ へのテータ持ち上げで、元の共役類の指標値をどこまで復元できるでしょうか。$n\ge2r$ では、どの通常指標にも共通の整数係数を使い、各共役類の値を復元できます。一段手前の $n=2r-1$、$r\ge2$ では、$\sum_C a_C\chi(C)$ をそのように復元できる必要十分条件は $D_r$ が $\sum_Ca_C$ を割り切ることです。$D_r$ は $r=2,3,4$ で順に $3,6,12$、すべての $r\ge5$ で $3$ です。[境界での復元条件と証明](https://github.com/sugish/finite-unitary-theta-stability/blob/1d1d5e4a9fdd5b9fd4f73e25436eca33aa7a1f4d/boundary-index.md#which-character-values-can-be-recovered-at-the-boundary) · [安定範囲の証明](proof.md)
 
 例えば $U_4(2)$ から $U_7(2)$ への持ち上げでは、任意の差 $\chi(C)-\chi(C')$ を復元でき、単独の値を復元するための最小の正の倍率は12です。整数係数の境界商と既存の Hall 代数の公式との関係について、先行文献との照合を続けています。[先行研究との比較](prior-work.md#does-the-hall-calculation-already-give-the-boundary-quotient) · [階数2の再現手順](#reproduce-the-computations)
+
+入力を $U_6(2)$ に固定すると、安定な列格子を標的の列格子で割った商は、標的階数12では自明、11では $\mathbf Z/3$ です。この二行は一般定理から従います。階数10では全7,020標的共役類から商を計算すると $\mathbf Z/3\oplus(\mathbf Z/6)^2$ になり、指数は108です。[三つの階数の比較表](#three-targets-for-the-same-source) · [階数10の計算と期待出力](#rank-six-replay)
