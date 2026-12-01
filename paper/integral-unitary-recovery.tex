@@ -1,0 +1,502 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,textwidth=5.65in,textheight=8.68in,centering]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Integral recovery of character values at the boundary of finite unitary theta lifts},pdfauthor={Hiroki Sugishita}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\avg}{avg}
+\newcommand{\FF}{\mathbf F}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\CC}{\mathbf C}
+\newcommand{\ind}{\mathbf 1}
+\title[Integral recovery at the boundary of unitary theta lifts]{Integral recovery of character values at the boundary of finite unitary theta lifts}
+\author{Hiroki Sugishita}
+\address{Forcus, Inc.}
+\email{sugishita@forcus.inc}
+\date{December 1, 2026}
+\subjclass[2020]{Primary 20G40; Secondary 20C33, 20G05}
+\keywords{Finite unitary group, Weil character, theta lift, Hall polynomial, integral lattice}
+\begin{document}
+\begin{abstract}
+We determine the integer combinations of source character values that can
+be recovered from a single finite unitary theta lift over \(\FF_4\).
+For source rank \(r\), every value can be recovered at target rank
+\(n\ge 2r\). At \(n=2r-1\) and \(r\ge2\), recovery is possible precisely
+when the sum of the prescribed coefficients is divisible by \(D_r\), where
+\(D_2=3\), \(D_3=6\), \(D_4=12\), and \(D_r=3\) for every \(r\ge5\).
+The same recovery coefficients work for all ordinary characters.
+A triangular expansion in Hall injection functions proves stable recovery.
+At the boundary a difference of two group averages detects a common
+generator, and a rank-two identity kills its triple in every rank at least
+five. Integer certificates settle the two exceptional higher indices.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A character value on one conjugacy class is a linear measurement of a
+representation. A theta lift gives measurements on the other member of a
+dual pair. We ask which original measurements can be expressed as
+\emph{integer} combinations of those on the target, with coefficients
+chosen once for all characters. For example, at \(U_4(2)\times U_7(2)\)
+every difference of two source class values is recoverable, while the least
+positive multiple of an individual value that can be recovered is twelve.
+
+Write \(G_r=U_r(2)\) for the full isometry group of a nondegenerate
+\(r\)-dimensional Hermitian space over \(\FF_4\), and put \(G_0=1\).
+On the tensor product of the natural spaces the unitary Weil character
+restricts to the kernel \cite[(1.1), Theorem~1.1]{GLT}
+\[
+ K_{r,n}(g,h)=(-1)^{rn}(-2)^{\dim_{\FF_4}\ker(g\otimes h-1)} .
+\]
+For a character \(\chi\) of \(G_r\) its multiplicity character at \(h\in G_n\)
+is
+\[
+ (\Theta_{r,n}\chi)(h)
+     =\frac1{|G_r|}\sum_{g\in G_r}\overline{\chi(g)}K_{r,n}(g,h).
+\]
+For \(h\in G_n\) put \(c_h(g)=(-1)^{rn}K_{r,n}(g,h)\).
+Let \(L_{r,n}\) be the integral span of these columns inside all
+integer-valued class functions on \(G_r\). The column sign does not affect
+this lattice. Let \(S_r=\sum_{n\ge0}L_{r,n}\). Write \(g_C\in C\) for a
+representative of a source class and \(z_C=|C_{G_r}(g_C)|\ind_C\).
+
+\begin{theorem}\label{th:main}
+For \(r\ge1\) and \(n\ge2r\),
+\[
+ S_r=\sum_{s=0}^r L_{r,s}=L_{r,n},\qquad z_C\in S_r\quad\text{for every }C.
+\]
+At rank \(2r-1\) the quotient \(Q_r=S_r/L_{r,2r-1}\) is cyclic:
+\[
+\begin{array}{c|ccccc}
+r&1&2&3&4&r\ge5\\ \hline
+Q_r&\ZZ&\ZZ/3&\ZZ/6&\ZZ/12&\ZZ/3.
+\end{array}
+\]
+For \(r\ge2\) all the elements \(z_C\) have the same image in \(Q_r\),
+and this image generates \(Q_r\).
+\end{theorem}
+
+\begin{corollary}\label{cor:eval}
+Fix integers \(a_C\) and \(r\ge2\). At \(n=2r-1\) there exist integers
+\(b_H\), indexed by target classes and independent of \(\chi\), such that
+\[
+ \sum_C a_C\chi(g_C)=\sum_H b_H(\Theta_{r,n}\chi)(h_H)
+\]
+for every ordinary character \(\chi\) if and only if \(|Q_r|\mid\sum_Ca_C\).
+At \(n\ge2r\) every choice of \(a_C\) has such a formula, also for \(r=1\).
+\end{corollary}
+\begin{proof}
+Pair a column with \(\overline{\chi}\) by averaging on \(G_r\).
+The vector \(z_{C^{-1}}\) gives \(\chi(g_C)\) by the class equation and
+\(\overline{\chi(g^{-1})}=\chi(g)\). A Weil column gives a lifted value.
+Since the irreducible characters form a basis of the space of class
+functions, equality for all characters is equivalent to membership
+\(\sum_C a_C z_{C^{-1}}\in L_{r,n}\). Apply Theorem~\ref{th:main}.
+\end{proof}
+
+The comparison with character-level theory concerns the coefficient ring
+as well as the target rank. In the published version of
+Guralnick--Larsen--Tiep \cite{GLT}, Proposition~3.5 identifies the signed
+Hall product with Lusztig induction, Proposition~3.6 gives the unitary
+regular-character induction polynomial, and Proposition~3.7 includes it
+in a common linear and unitary formula. Thiem--Vinroot
+\cite[Proposition~4.1 in the author version]{TV} identify a graded algebra
+of complex class functions with a symmetric-function algebra. These
+descriptions supply the Hall parameters and polynomial identities relevant
+to the column calculation. Rationalizing the boundary inclusion for
+\(r\ge2\) loses its finite index. The integral question for comparison is
+whether a previously established integral Hall basis identity, specialized
+to the single target \(2r-1\), identifies the kernel of the congruence in
+Corollary~\ref{cor:eval}. This implication from prior work remains open in
+our comparison.
+
+\section{Columns and stable recovery}
+\subsection{Triangular expansion}
+Let \(O\) run through the orbits of \(a\mapsto a^{-2}\) on
+\(\overline{\FF}_2^\times\), with \(d_O=|O|\) and \(X_O=(-2)^{d_O}\).
+The unitary class parametrization \cite{Wall,TV} assigns a partition
+\(\mu_O\) to each orbit, with total weight
+\(|\mu|=\sum_O d_O|\mu_O|\) equal to the rank. The parts are the
+Jordan block sizes at each eigenvalue in the orbit. We label target
+classes by \(\mu\) in the natural order and source classes by \(\nu\) in
+\emph{inverse} orbit order: \(\nu_O\) is the partition at \(O^{-1}\).
+For local partitions \(\lambda,\nu\) put
+\[
+ e(\lambda,\nu)=\sum_{i,j}\min(\lambda_i,\nu_j),\qquad
+ H_{\lambda,\nu}(X)=X^{e(\lambda,\nu)} .
+\]
+The fixed tensors are intertwiners between the inverse transpose of the
+source and the target. Two matching Jordan blocks contribute the minimum
+of their lengths to the dimension; other pairs contribute zero. Hence
+\(c_\mu(\nu)=\prod_O H_{\mu_O,\nu_O}(X_O)\).
+
+Over \(\FF_q[t]\) consider the nilpotent module of type \(\lambda\),
+a direct sum of \(\FF_q[t]/t^{\lambda_i}\). Let \(B_{\lambda\tau}(q)\)
+count submodules of type \(\tau\); by duality it also counts kernels
+with quotient of type \(\tau\). It vanishes unless \(\tau\subseteq\lambda\)
+and has diagonal one. With primes denoting conjugate partitions, the
+subgroup formula \cite{Birkhoff} is
+\[
+ B_{\lambda\tau}(X)=
+ \prod_{i\ge1} X^{\tau'_{i+1}(\lambda'_i-\tau'_i)}
+ \begin{bmatrix}\lambda'_i-\tau'_{i+1}\\
+                 \tau'_i-\tau'_{i+1}\end{bmatrix}_{X}
+ \quad(\tau\subseteq\lambda).
+\]
+In particular it is integral polynomial. The number of injections
+\(I_{\tau,\nu}(q)\) is determined by counting all homomorphisms
+by their kernel:
+\begin{equation}\label{eq:tri}
+ H_{\lambda,\nu}(X)=\sum_{\tau\subseteq\lambda}
+          B_{\lambda\tau}(X)I_{\tau,\nu}(X).
+\end{equation}
+Indeed the left side counts homomorphisms at \(X=q\); unitriangular
+inversion defines \(I\) over \(\ZZ[X]\). Vanishing when \(\tau\not\subseteq
+\nu\) follows by evaluation at all prime powers. Thus the identity can
+be evaluated at each \(X_O\), including the negative parameters.
+
+Use \(I_\tau\) for the product of the resulting functions over orbits and
+\(B_{\mu\tau}\) for the product of their coefficients. In the expansion
+\(c_\mu=\sum_{\tau\subseteq\mu} B_{\mu\tau}I_\tau\), every term of weight
+greater than \(r\) vanishes on a source of weight \(r\). Conversely every
+\(I_\tau\) of weight at most \(r\) is an integral combination of columns
+of weight at most \(|\tau|\), by the inverse triangular change of generators.
+Consequently \(S_r=\sum_{s=0}^r L_{r,s}\).
+
+If \(|\tau|=r\), a nonzero evaluation requires \(\tau=\nu\). Locally the
+automorphism polynomial is
+\begin{equation}\label{eq:aut}
+ a_\tau(X)=I_{\tau,\tau}(X)
+   =X^{\sum_i(\tau'_i)^2}\prod_{j\ge1}\prod_{k=1}^{m_j(\tau)}
+               (1-X^{-k}),
+\end{equation}
+where \(m_j\) counts parts of length \(j\). At prime powers this is the
+number of endomorphisms times the invertible proportion in each diagonal
+block of equal length modulo \(t\); the induced map on the generators
+modulo \(t\) is block triangular by length. At \(X=(-2)^d\) the product
+has sign \((-1)^{d|\tau|}\). Wall's centralizer formula, explicitly
+\cite[Proposition~3.1(b) in the author version]{TV}, identifies the
+absolute product over all orbits with the order of the centralizer.
+Thus for the matching class \(C\)
+\begin{equation}\label{eq:top}
+ I_\tau=(-1)^r z_C .
+\end{equation}
+This gives all the stated normalized indicators.
+
+\subsection{Stabilization at one target}
+For each \(d\ge3\) a primitive root of order \(2^d-(-1)^d\) has orbit
+length exactly \(d\): the order divides \((-2)^d-1\) up to sign and it
+is greater than every \(|(-2)^j-1|\) for \(1\le j<d\).
+A simple target on an orbit of length greater than \(r\) gives the
+constant column. Columns multiply under direct sum of targets.
+Consequently a target of rank \(k\le r\) can be padded to rank \(n\)
+when \(n-k>r\) and \(n-k\ge3\). This proves stability for \(r\ge2\)
+and \(n\ge2r+1\), and supplies all weights \(k<r\) at \(n=2r\)
+for \(r\ge3\).
+
+For \(r\ge3\), choose a simple target \(b\) on an orbit of length \(r\)
+and the target \(b'\) with one block of length two on that orbit.
+Then \(c_{b'}=c_b\), since the matching source can have only one simple
+block there. The difference \(c_b-1\) is supported on a single source
+class \(C\); both terms are available at rank \(2r\). For \(\dim h=r\),
+\[
+ c_h=c_{h\oplus b}-c_h(C)(c_b-1),
+\]
+which proves the endpoint.
+
+For \(r=2\) the three scalar orbits \(a\in\mu_3=\FF_4^\times\) give
+all target types of weight two, since no orbit has length two. Write
+\(J_s(a)\) for a block of length \(s\) and
+\(u_a=c_{J_1(a)},\ v_a=c_{J_2(a)}\).
+At target rank four, padding supplies \(1,u_a\);
+\(c_{J_4(a)}=v_a\), and all \(v_av_b\) are available. The functions
+\(v_a,u_a\) differ only on the source \(J_2(a^{-1})\), with values
+\(4,-2\), while \(u_b=v_b=1\) there for \(b\ne a\). Thus
+\[
+ u_a^2=v_a^2-2(v_a-u_a),\qquad
+ u_au_b=v_av_b-(v_a-u_a)-(v_b-u_b)\quad(a\ne b).
+\]
+These are the remaining weight-two columns. Finally, for \(r=1\), if
+\(e_a\) indicates \(a^{-1}\), the stable generators are \(1\) and
+\(u_a=1-3e_a\). At every \(n\ge2\), \(J_n(a)\) realizes \(u_a\) and
+\(J_{n-1}(a)\oplus J_1(b)\) realizes \(1-3e_a-3e_b\) for \(b\ne a\).
+Their difference gives \(3e_b\), hence also \(1\). This finishes the
+stable part of Theorem~\ref{th:main}.
+
+\section{The three highest weights at the boundary}
+All brackets in this section denote classes in \(Q_r\). Assume \(r\ge4\)
+and put \(d=r-1\). Padding by an orbit of length greater than \(r\)
+puts every column of weight at most \(r-2\) in \(L_{r,2r-1}\), including
+\(1\). Choose a simple target \(P\) on a length-\(r\) orbit. The
+difference \(c_P-1\) is supported on just its matching source class;
+\(c_h=1\) there for any weight-\(d\) target. Consequently
+\(c_{h\oplus P}=c_h+c_P-1\), so \([c_h]=-[c_P]\), independently of
+the choice of \(h\). Denote this common class by \(x\).
+
+\begin{lemma}\label{lem:three}
+For \(|\tau|\le r-2,\ |\tau|=r-1,\ |\tau|=r\), the images of \(I_\tau\)
+are respectively \(0,x,-x\). In particular \(x\) generates \(Q_r\).
+\end{lemma}
+\begin{proof}
+Triangularity gives the first two images. Choose an orbit \(O\) of
+length \(d\). Its simple column is \(1+DJ\), where \(D=(-2)^d-1\) and
+\(J\) indicates the three source classes \(C_a\) consisting of the
+matching orbit and a scalar (indexed inversely by \(a\)). A block of
+length two on \(O\) gives the same function. Append a scalar \(b\) to
+this block, yielding weight \(2r-1\). On the support of \(J\), the scalar
+column \(u_b\) is \(1-3\ind_{C_b}\). Hence subtracting \(u_b\), of
+weight one, shows \([3D\ind_{C_b}]=[DJ]=x\). The bracket is legitimate
+because \(3D\ind_{C_b}=DJ-DJu_b\) is a difference of stable columns or
+their integral combinations.
+
+For a target \(h\) of weight \(r\), \(c_h(1+DJ)\) is a boundary column.
+All values \(c_h(C_a)\) are \(1\bmod 3\). Expanding the product on the
+three classes gives
+\begin{equation}\label{eq:column}
+ [c_h]=-\frac{1}{3}\sum_a c_h(C_a)\,x .
+\end{equation}
+Let \(b_a\) be the number of blocks of \(h\) at scalar \(a\). If \(h\)
+omits \(O\), the sum in \eqref{eq:column} is \(\sum_a(-2)^{b_a}\).
+If \(h\) contains \(O\), its remaining weight is one scalar; the
+three values are a common factor \((-2)^d\) times \(-2,1,1\). Both
+sums are then zero. A codimension-one quotient can occur only at a
+scalar orbit. The possible kernels are counted locally by the number
+of lines in the dual of the head of dimension \(b_a\); hence
+\[
+ \sum_{|\tau|=r-1} B_{h\tau}
+       =\sum_a\frac{(-2)^{b_a}-1}{-3}.
+\]
+It follows from \eqref{eq:column} that \([c_h]\) is this last sum times
+\(x\), minus \(x\). Subtract the lower terms in \eqref{eq:tri} to get
+\([I_h]=-x\). Finite determination proves the generation assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:torsion}
+For every \(r\ge5\), \(3x=0\) in \(Q_r\).
+\end{lemma}
+\begin{proof}
+First compute an identity on a source of weight two:
+\begin{equation}\label{eq:nine}
+ 3I_\varnothing-\sum_{a\in\mu_3}I_{J_1(a)}
+ =\sum_{a\in\mu_3}I_{J_2(a)}
+  +\sum_{\{a,b\}\subset\mu_3,\ a\ne b}I_{J_1(a)\oplus J_1(b)} .
+\end{equation}
+In inverse-orbit coordinates the following evaluations exhaust the nine
+types. The top injections on the right use \eqref{eq:top}.
+\[
+\begin{array}{lrrr}
+ \text{source type}&\#&\sum_a I_{J_1(a)}&\text{right side}\\ \hline
+ J_2(a)&3&-3&6\\
+ J_1(a)\oplus J_1(a)&3&3&0\\
+ J_1(a)\oplus J_1(b),\ a\ne b&3&-6&9
+\end{array}
+\]
+Choose a simple type \(\rho\) on an orbit of length \(r-2\ge3\).
+\(I_\rho\) is supported on sources of type \(\rho\oplus\beta\),
+\(|\beta|=2\); the two orbit supports are disjoint since \(2(r-2)>r\).
+Multiply \eqref{eq:nine} on the remaining weight-two space by \(I_\rho\)
+and extend by zero. Each \(I_\sigma\) becomes \(I_{\rho\oplus\sigma}\).
+Lemma~\ref{lem:three} sends the two sides to \(-3x\) and \(-6x\).
+\end{proof}
+
+\section{The detector and the exceptional ranks}
+\subsection{A difference of two means}
+For a target \(h\) of weight \(n\) let \(N_i(h)\) be the sum of
+\(B_{h\tau}\) over types \(\tau\) of weight \(i\). Set \(N_i=0\) outside
+\([0,n]\). Then \(N_i=N_{n-i}\). Indeed, taking annihilators gives a
+submodule of complementary size in the dual module, which has the same
+partition. This symmetry is a polynomial identity at each orbit. It
+persists under signed specialization and multiplication of the local
+weight distributions.
+
+Let \(M_j(h)\) be the average of its signless column over \(G_j\).
+We claim
+\begin{equation}\label{eq:mean}
+ M_j(h)=\sum_{i=0}^j(-1)^i N_i(h).
+\end{equation}
+Locally, for \(s=|\tau|\) and \(k\ge0\),
+\begin{equation}\label{eq:local}
+ \sum_{|\nu|=s+k}\frac{I_{\tau,\nu}(X)}{a_\nu(X)}
+   =\sum_{|\beta|=k}\frac1{a_\beta(X)} .
+\end{equation}
+To prove this over \(\FF_q\), fix a nilpotent operator of type \(\tau\)
+in dimension \(s\). Count pairs of an injection of this vector space into
+dimension \(s+k\) and a nilpotent operator there intertwining the injection.
+Sorting by the larger type and dividing by \(|\GL_{s+k}(q)|\) gives the
+left side. There are \(|\GL_{s+k}(q)|/(q^{sk}|\GL_k(q)|)\) injections
+of vector spaces. For each injection the quotient has any nilpotent
+operator, with \(q^{sk}\) lifts for its upper off-diagonal block. Sorting
+by the quotient type gives the right side. The equality at all prime
+powers is a rational-function identity; \eqref{eq:aut} has no zeros at
+the parameters \(X_O\).
+
+Multiply \eqref{eq:local} over orbits in generating functions graded
+by \(d_O\) times local size; only finitely many affect a fixed weight.
+At total source weight \(j\) one obtains
+\[
+ \sum_{|\nu|=j}\frac{I_\tau(\nu)}{a_\nu}
+     =\sum_{|\beta|=j-|\tau|}\frac1{a_\beta}
+     =(-1)^{j-|\tau|}\qquad(j\ge|\tau|).
+\]
+Here \(a_\nu\) is the product of the local signed centralizer orders.
+The last equality is the class equation, since
+\(a_\beta=(-1)^{|\beta|}|C_{G_{|\beta|}}(g_\beta)|\).
+It follows that the ordinary group mean of \(I_\tau\) is
+\((-1)^{|\tau|}\) for \(|\tau|\le j\), and zero otherwise.
+Expanding \(c_h\) now gives \eqref{eq:mean}.
+
+For \(r\ge2\) define on \(S_r\)
+\[
+ \Phi(f)=(-1)^{r-1}
+ \left(\avg_{g\in G_r} f(g)-\avg_{g\in G_{r-2}}f(g\oplus1_{G_2})\right)
+ \pmod 3 .
+\]
+Both averages are integral on this lattice. On a column the second
+is \(c_h(1_{G_2})M_{r-2}(h)\) by additivity of fixed dimensions on
+a direct sum, and \(c_h(1_{G_2})\equiv1\bmod3\). Thus
+\(\Phi(c_h)=N_{r-1}(h)-N_r(h)\bmod3\). It vanishes at \(n=2r-1\)
+and equals one for every target of weight \(r-1\). This gives a
+surjection \(Q_r\to\ZZ/3\). For \(r\ge5\), Lemmas~\ref{lem:three}
+and~\ref{lem:torsion} make it an isomorphism and \eqref{eq:top}
+gives the generator assertion. For every \(r\ge2\), triangular inversion
+also gives \(\Phi(I_\tau)=-1\bmod3\) at weight \(r\): on generators the
+functional has precisely the coefficients \(+1,-1,0\) in injection
+weights \(r-1,r,\) and all others.
+
+\subsection{Small ranks}
+For \(r=1\), \(L_{1,1}\) is generated by the \(1-3e_a\).
+The coordinate sum divided by three maps \(S_1\) onto \(\ZZ\).
+A vector with coordinates \(t+3z_a\) in its kernel satisfies
+\(t=-\sum_a z_a\), which expresses it as \(-\sum_a z_a(1-3e_a)\).
+This proves the first entry of the theorem.
+
+For the remaining finite calculations form two integer matrices, using
+one row per signless target column and one coordinate per inverse
+source type of weight \(r\). Matrix \(A\) uses all target weights
+\(0,\ldots,r\). Matrix \(B\) uses weight \(2r-1\).
+The row lattices are \(S_r\) and \(L_{r,2r-1}\). The data are
+determined by the partition formula for \(e\) above: to list the
+orbits of each length \(\ell\), subtract from
+\(\lvert(-2)^\ell-1\rvert\) the numbers of points on proper divisor
+orbits and divide the remainder by \(\ell\). Assign all partitions of
+the required total weight. Duplicate rows may be discarded.
+\[
+\begin{array}{c|rrrr}
+r&\text{source classes}&\text{boundary classes}&
+\text{rows in }A&\text{rows in }B\\ \hline
+2&9&24&13&23\\
+3&24&141&37&130\\
+4&60&717&97&631
+\end{array}
+\]
+For \(r=2\), the determinants of the full-rank row Hermite bases of
+\(A,B\) are \(1\,417\,176\) and \(4\,251\,528\), respectively.
+Their ratio is three. In the enumeration of \cite{data} the first eight
+diagonal entries of both bases are \(1,3,3,6,9,9,6,9\). The final
+entries are \(6\) and \(18\), respectively.
+Thus \(\Phi\) gives an isomorphism, and its common nonzero value on
+the \(z_C\) follows from \eqref{eq:top} and triangular inversion above.
+
+For \(r=3,4\) the supplied integer certificates \cite{data} prove the
+whole quotient and the generator assertion as follows. They specify a
+square upper triangular stable row basis \(H\), a detector row \(f\)
+in \(H\)-coordinates, and \(D=6,12\), respectively. Every row of \(A\)
+has integral coordinates in \(H\). To prove the converse inclusion,
+the certificate selects square minors of this coordinate matrix with
+determinants of gcd one. For each selected matrix \(T\),
+\(\operatorname{adj}(T)T=\det(T)I\); a B\'ezout combination of these
+identities recovers every basis row integrally. At rank three the two
+determinants are \(-59049\) and \(4\).
+The last coordinate \(f_m\) is a unit mod \(D\). The rows
+\[
+ e_i+k_i e_m\ (i<m),\quad De_m,\qquad
+ k_i\equiv-f_i f_m^{-1}\pmod D
+\]
+therefore give a basis for the detector kernel. Express all rows of \(B\)
+first in \(H\)-coordinates and then in this kernel basis. Integrality
+and a second gcd-one family of minors give equality with the kernel by
+the same adjugate argument. The generator used to normalize \(f\) is
+the signless column of a single scalar block of length \(r-1\).
+The verifier reconstructs the basis rows, checks this generator has
+residue \(1\), and evaluates all the \(z_C\) from \eqref{eq:aut}.
+Their residues are uniformly \(1\bmod6\) (24 classes) and
+\(11\bmod12\) (60 classes). They therefore give a common generator in
+each case. This finishes the proof of Theorem~\ref{th:main}.
+
+\section{Reproduction and a finite example}
+The \href{https://github.com/sugish/finite-unitary-theta-stability/tree/85cfb870c0632d2e0c6922af50e44754b744a1fa}{fixed computation tree}
+contains all inputs. From its root the exceptional certificates require
+only Python 3.10 or later:
+\begin{verbatim}
+python -B -S test/exceptional-boundary.py 3 4
+\end{verbatim}
+Full-column enumeration and a separate calculation of the relations
+among low-weight injections are available as follows; the scripts
+declare their Python dependencies for the \texttt{uv} runner.
+\begin{verbatim}
+uv run tools/boundary-index.py 2 3 4
+uv run test/boundary-certificate.py 2 3 4 5
+\end{verbatim}
+The Hall calculation appends a coordinate to each injection row: \(1\) at
+weight \(r-1\), \(-1\) at weight \(r\), and zero at lower weights. In
+the appended coordinate, integral relations among the evaluation rows
+give a subgroup of \(\ZZ\). Its positive generators for the four input
+ranks are \(3,6,12,3\).
+The included Lean file checks the nine-class identity and arithmetic
+deductions from stated inputs. The Hall identities, group averages
+and integral certificate arguments are proved or verified above.
+
+There is a further finite comparison at source \(U_6(2)\).
+Theorem~\ref{th:main} gives a trivial quotient at target rank 12 and
+\(\ZZ/3\) at rank 11. The full rank-10 enumeration, using 324 source
+classes and all 7\,020 target classes, produces 6\,088 distinct columns.
+The nonunit relative Smith factors are \(3,6,6\), so the quotient is
+\(\ZZ/3\oplus(\ZZ/6)^2\) of order 108. This last calculation is for
+this pair of ranks. To reproduce it with PARI/GP on the path:
+\begin{verbatim}
+python -B tools/rank-six-example.py
+\end{verbatim}
+The program forms a basis from weights \(0,\ldots,6\), converts every
+target column to integral coordinates in this basis, and uses two
+full-rank minors to produce a common annihilator. Exact Hermite
+reduction in batches then yields the relative Smith factors.
+
+\section*{AI declaration}
+OpenAI Codex assisted with developing and checking the arguments,
+reviewing related work, writing verification programs, and drafting and
+revising the manuscript. The author is responsible for the contents.
+
+\begin{thebibliography}{9}
+\bibitem{Birkhoff}
+G. Birkhoff, \emph{Subgroups of abelian groups},
+Proc. London Math. Soc. (2) \textbf{38} (1935), 385--401.
+\href{https://doi.org/10.1112/plms/s2-38.1.385}{doi:10.1112/plms/s2-38.1.385}.
+
+\bibitem{GLT}
+R. M. Guralnick, M. Larsen and P. H. Tiep, \emph{Character levels
+and character bounds}, Forum Math. Pi \textbf{8} (2020), e2.
+\href{https://doi.org/10.1017/fmp.2019.9}{doi:10.1017/fmp.2019.9}.
+
+\bibitem{TV}
+N. Thiem and C. R. Vinroot, \emph{On the characteristic map of finite
+unitary groups}, Adv. Math. \textbf{210} (2007), 707--732.
+\href{https://doi.org/10.1016/j.aim.2006.07.018}{doi:10.1016/j.aim.2006.07.018}.
+\href{https://www.math.wm.edu/~vinroot/charunitary.pdf}{Author version}.
+
+\bibitem{Wall}
+G. E. Wall, \emph{On the conjugacy classes in the unitary, symplectic
+and orthogonal groups}, J. Austral. Math. Soc. \textbf{3} (1963), 1--62.
+\href{https://doi.org/10.1017/S1446788700027622}{doi:10.1017/S1446788700027622}.
+
+\bibitem{data}
+H. Sugishita, \emph{Finite unitary theta stability: calculations and
+certificates}, GitHub, revision
+\href{https://github.com/sugish/finite-unitary-theta-stability/tree/85cfb870c0632d2e0c6922af50e44754b744a1fa}{\texttt{85cfb87}} (2026).
+\end{thebibliography}
+\end{document}
