@@ -2,7 +2,7 @@
 
 Which combinations of character values can be recovered from a theta lift? For the full finite unitary groups $`U_r(2)`$ and $`U_n(2)`$, every source class value can be recovered from the lifted character when $`n\ge 2r`$. The coefficients are integers and work for every ordinary complex character of $`U_r(2)`$.
 
-[Read the paper (PDF)](paper/integral-unitary-recovery.pdf) · [LaTeX source](paper/integral-unitary-recovery.tex) · [日本語の概要](#japanese-summary)
+[Read the paper (PDF)](paper/integral-unitary-recovery.pdf) · [Zenodo DOI 10.5281/zenodo.24745897](https://doi.org/10.5281/zenodo.24745897) · [LaTeX source](paper/integral-unitary-recovery.tex) · [日本語の概要](#japanese-summary)
 
 **One rank before stability**, at $`n=2r-1`$ with $`r\ge2`$, the answer depends only on the sum of the coefficients. Write $`\chi(C)`$ for the value on a source conjugacy class $`C`$. An integer combination $`\sum_C a_C\chi(C)`$ can be recovered as an integer combination of target class values, with the same coefficients for every $`\chi`$, **if and only if $`D_r`$ divides $`\sum_C a_C`$**.
 
