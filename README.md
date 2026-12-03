@@ -18,6 +18,8 @@ For every prime power $q$, in source rank $r=2$ and every $r\ge5$, the integer q
 
 Run `python -B -S test/all-q-boundary.py --high-rank` to reconstruct the integer quotients from all target columns for $r=2$, $q=2,3,4,5$ and for $r=5$, $q=2$. A second check, `python -B -S test/all-q-high-weights.py`, evaluates the identities used in the proof on 9,976 class types, including odd and nonprime field sizes. [Integer lattice verification](test/all-q-boundary.py) · [High-rank identities and expected output](high-rank-all-q.md#finite-checks-of-the-two-identities)
 
+In odd characteristic, a direct calculation for $U_5(3)$ recovers the cyclic quotient of order eight from all 53,948 target types at rank nine and 163,072 at rank ten, using permutations of orbit labels to reduce the integer membership tests. [Reproduce the odd-characteristic calculation](high-rank-all-q.md#direct-quotient-calculation-in-odd-characteristic)
+
 ## Three targets for the same source
 
 Keep the source $`U_6(2)`$ fixed and lower the target rank $`n`$ from 12 to 10. The quotient in the table is the stable integer lattice of Weil columns divided by the lattice spanned by the columns at rank $`n`$. A trivial quotient means that every stable column combination is available at that target.
