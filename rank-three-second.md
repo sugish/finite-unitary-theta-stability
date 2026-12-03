@@ -1,4 +1,4 @@
-# Which character values survive the lift from \(U_3(q)\) to \(U_4(q)\)?
+# Which character values survive the lift from $U_3(q)$ to $U_4(q)$?
 
 Let $q$ be a prime power. Write $G_j=U_j(q)$ for the full isometry group of a Hermitian space over $\mathbb F_{q^2}$, $A=\{a\in\mathbb F_{q^2}^{\times}:a^{q+1}=1\}$ and $D=q(q^2-1)$. Write $L_{3,n}$ for the integer span on $G_3$ of the Weil columns with one fixed target rank $n$. The signless columns $c_h(g)=(-q)^{\dim\ker(g\otimes h-1)}$ give the same lattice. Its stable value is $S_3=L_{3,6}$.
 
@@ -12,7 +12,7 @@ $$
 
 Every simple scalar column represents $x$. The column for one Jordan block $J_2(a)$ represents the coordinate vector $y_a$ at $a$. Thus $\sum_a y_a=0$. The symmetric presentation records exactly which classes form the $q$ finite factors. By comparison, $S_3/L_{3,5}$ is cyclic of order $D$ and $L_{3,6}=S_3$. All three assertions compare the indicated target with the same stable lattice. [First boundary and stable range](rank-three-all-q.md)
 
-For $q>2$, the [upper-bound proof](rank-three-second-presentation.md) reduces the stable Hall generators to $x,y_a$ and proves $\sum_a y_a=0$ and $D y_a=0$. The [independent lower-bound proof](rank-three-second-detectors.md) constructs a free coordinate and $q$ residue coordinates. Fixing $b\in A$, they send $x$ to $(-1,0)$ and $y_s$, $s\ne b$, to $(0,-e_s)$. The two maps in succession act by minus the identity in these bases. For $q=2$, where the degree-two orbit used in the reduction is absent, the [finite integer certificate](test/rank-three-second.py) computes the relative Smith factors and checks the indicated generators and their sum. The same lower-bound proof applies. This proves the theorem.
+For $q>2$, the [upper-bound proof](rank-three-second-presentation.md) reduces the stable Hall generators to $x,y_a$ and proves $\sum_a y_a=0$ and $D y_a=0$. For $q=2$, where there is no degree-two orbit, a [seven-type calculation on paper](rank-three-second-q2.md) gives the same relations. The [independent lower-bound proof](rank-three-second-detectors.md) constructs a free coordinate and $q$ residue coordinates. Fixing $b\in A$, they send $x$ to $(-1,0)$ and $y_s$, $s\ne b$, to $(0,-e_s)$. The two maps in succession act by minus the identity in these bases. This proves the theorem. The [follow-up paper](paper/rank-three-second.pdf) also gives a lower bound by evaluating integral relations on scalar matrices, and the [integer verifier](test/rank-three-second.py) checks the result directly from the two lattices.
 
 ## A test using only scalar eigenspaces
 
@@ -50,7 +50,19 @@ More generally, put $K=\sum_C m_C k(C)$ and $T_a=\sum_C m_Ct_a(C)$. If $K\ne0$, 
 
 For a **single** class, the scalar eigenspace dimensions have sum at most three. Substituting the four possible local values of $t_a$ shows that $k(C)=0$ precisely when there is one scalar eigenvalue with one Jordan block and no other scalar eigenvalue. The possibilities are a single block of length three or one scalar block of length one together with a degree-two orbit. In both cases the least positive multiplier is $D$. The latter type occurs only for $q>2$.
 
+### Apply the criterion
+
+The [recovery calculator](tools/rank-three-recovery.py) accepts any prime power. Give the integer coefficient and the dimensions of the scalar eigenspaces of each actual source class. Reuse a label whenever it denotes the same eigenvalue, and write `none` for a class without scalar eigenvalues. These three examples give least positive multipliers 24, 1, and none, respectively:
+
+~~~sh
+python -B -S tools/rank-three-recovery.py 3 --term 1 a=1 --term -1 b=1
+python -B -S tools/rank-three-recovery.py 4 --term 1 a=1,b=1 --term -1 a=1,b=1
+python -B -S tools/rank-three-recovery.py 8 --term 1 none
+~~~
+
 ## Reproduce the finite checks
+
+The [paper](paper/rank-three-second.pdf) can be rebuilt from the repository root with `tectonic paper/rank-three-second.tex`. The proof for $q=2$ is in §3.3.
 
 From the repository root, run:
 
@@ -59,7 +71,7 @@ python -B -S test/rank-three-second.py
 python -B -S test/rank-three-second.py 3 --classes
 ~~~
 
-The first command uses integral row and column operations on the actual Weil columns. It checks both inclusions identifying the stable lattice at rank six, computes the relative Smith form at rank four, tests the scalar generators, and compares the displayed recovery formula with the computed image of every normalized class indicator. The second command prints the coordinates of the 56 source classes for $q=3$. [Exact verifier](test/rank-three-second.py)
+The first command uses integral row and column operations on the actual Weil columns. It checks both inclusions identifying the stable lattice at rank six, computes the relative Smith form at rank four, tests the scalar generators, and compares the displayed recovery formula with the computed image of every normalized class indicator. It checks the calculator against 1,146 single-class or signed-combination orders and eight further cases covering the empty sum and a common nonzero residue. The second command prints the coordinates of the 56 source classes for $q=3$. [Exact verifier](test/rank-three-second.py)
 
 | $q$ | Source classes | Rank-four targets | Rank-six targets | Free rank | Nontrivial finite factors |
 |---:|---:|---:|---:|---:|---|

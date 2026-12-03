@@ -19,6 +19,8 @@ The December 1 preprint treats $q=2$. [Earlier paper (PDF)](paper/integral-unita
 
 For $U_3(q)\times U_4(q)$ the quotient is $\mathbb Z\oplus(\mathbb Z/D\mathbb Z)^q$, with $D=q(q^2-1)$. A rank-four lift loses one irreducible character of degree $q(q-1)$. On the remaining directions, $q$ independent congruences determine integral recovery. For instance, at $q=3$ the value on a single length-three Jordan block is recoverable exactly at multiples of 24, whereas no positive multiplier recovers a value on an irreducible degree-three class. The test for any combination uses only the dimensions of its scalar eigenspaces. [Theorem and recovery criterion](rank-three-second.md) · [Proof of the relations](rank-three-second-presentation.md) · [Independent congruences](rank-three-second-detectors.md) · [Reproduce the Smith factors and all class images](rank-three-second.md#reproduce-the-finite-checks)
 
+[Read the rank-three follow-up (PDF)](paper/rank-three-second.pdf) · [LaTeX source](paper/rank-three-second.tex) · [Calculate the least multiplier](rank-three-second.md#apply-the-criterion)
+
 ## How to check the classification
 
 From the repository root, Python 3.10 or newer can reproduce the exceptional ranks using only the standard library.

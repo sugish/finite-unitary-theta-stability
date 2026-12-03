@@ -1,0 +1,248 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,textwidth=5.95in,textheight=8.95in,centering]{geometry}
+\usepackage{amsmath,amssymb}
+\DeclareFontFamily{U}{msb}{}
+\DeclareFontShape{U}{msb}{m}{n}{<-> msbm10}{}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!50!black,citecolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Character recovery two ranks before stability for finite unitary groups of rank three},pdfauthor={Hiroki Sugishita}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\avg}{avg}
+\title[Character recovery two ranks before stability]{Character recovery two ranks before stability\\ for finite unitary groups of rank three}
+\author{Hiroki Sugishita}
+\date{December 3, 2026}
+\subjclass[2020]{20G40, 20C33}
+\keywords{finite unitary group, theta lift, integral recovery, Hall polynomials}
+\begin{document}
+\begin{abstract}
+For every prime power \(q\), we determine which integer combinations of character values on \(U_3(q)\) can be recovered from the lift to \(U_4(q)\). The stable lattice of Weil columns modulo the columns at this target is \(\Z\oplus(\Z/q(q^2-1)\Z)^q\). One irreducible character is lost over the rationals. In the remaining directions the finite factors admit generators indexed by the norm-one scalars, with the sum of all generators zero. This gives a recovery test using only the dimensions of scalar eigenspaces, and the least possible multiplier for each combination. Integer Smith computations reproduce the result on all source classes for \(q=2,3,4,5\).
+\end{abstract}
+\maketitle
+
+\section{The quotient and the recovery test}
+Let \(G_j=U_j(q)\) be the full isometry group of a nondegenerate Hermitian space over \(\F_{q^2}\). For \(h\in G_n\), write
+\[
+ c_h(g)=(-q)^{\dim_{\F_{q^2}}\ker(g\otimes h-1)},\qquad g\in G_3 .
+\]
+The character of the Weil representation on the tensor pair is
+\(K(g,h)=(-1)^{3n}c_h(g)\), with the normalization of \cite[(1.1)]{GLT}.
+Let \(L_{3,n}\) be the lattice spanned over \(\Z\) by the columns \(c_h\),
+and \(S_3=\sum_{n\ge0} L_{3,n}\).
+At \(n\ge6\), \(L_{3,n}=S_3\). At \(n=5\), \(S_3/L_{3,5}\) is cyclic
+of order \(D=q(q^2-1)\) \cite{first}. We consider \(n=4\).
+
+\begin{theorem}\label{th:main}
+Let \(A=\mu_{q+1}\subset\F_{q^2}^\times\). For every prime power \(q\),
+\[
+ S_3/L_{3,4}=\Z x\ \oplus\
+ \left((\Z/D\Z)^A/\langle(1,\ldots,1)\rangle\right)
+ \simeq\Z\oplus(\Z/D\Z)^q .
+\]
+Each scalar column of target rank one represents \(x\).
+For \(a\in A\), the column of a length-two block \(J_2(a)\)
+represents the image \(y_a\) of the \(a\)-th coordinate vector.
+\end{theorem}
+
+For any source class \(C\) with representative \(g_C\) put
+\begin{equation}\label{eq:criterion}
+ d_a(C)=\dim\ker(g_C-a),\qquad
+ t_a(C)=\frac{1-(-q)^{d_a(C)}}{q+1},\qquad
+ k(C)=1-\sum_{a\in A}t_a(C).
+\end{equation}
+The possible values of \(t_a\) are \(0,1,1-q,q^2-q+1\) in order of increasing dimension.
+The lift of an ordinary character \(\chi\) has values
+\((\Theta_{3,4}\chi)(h)=\avg_{g\in G_3}\overline{\chi(g)}K(g,h)\).
+\begin{corollary}\label{cor:criterion}
+For integers \(m_C\), set \(K_0=\sum_Cm_Ck(C)\) and \(T_a=\sum_Cm_Ct_a(C)\).
+The combination \(\sum_Cm_C\chi(g_C)\) is an integer linear combination
+of values of \(\Theta_{3,4}\chi\), with one choice of coefficients for every
+ordinary character \(\chi\), exactly when
+\[
+ K_0=0,\qquad T_a\equiv T_b\pmod D\quad(a,b\in A).
+\]
+If \(K_0\ne0\), no positive multiplier gives uniform recovery. Otherwise, for any fixed \(b\), the least positive multiplier is
+\(D/\gcd(D,(T_a-T_b)_{a\ne b})\).
+\end{corollary}
+
+For instance \(J_3(a)\) requires exactly the multiplier \(D\), whereas a
+degree-three irreducible class has \(k=1\) and admits no positive multiplier.
+For distinct \(a,b\), the difference between the values on \(J_2(a)\oplus b\)
+and \(a\oplus J_2(b)\) is integrally recoverable. The difference between
+the values on \(J_3(a)\) and \(J_3(b)\) requires multiplier \(D\).
+Indeed there is always a third label on which the coefficient is zero.
+More generally the only single classes admitting a positive multiplier are
+a single regular scalar block and a scalar together with a degree-two orbit.
+This follows by listing the scalar eigenspace dimensions with sum at most three in \eqref{eq:criterion}.
+
+\paragraph{First occurrence.}
+Adams and Moy \cite{AM} identify the first lifts of the cuspidal unipotent
+representations in the two unitary Witt towers; see also \cite[\S5.5]{MQZ}.
+For the triangular dimension three the two first target dimensions are one
+and six. In Section~\ref{sec:recovery} we exhibit a character killed at
+dimension four directly in our normalization. The integral statement
+specifies the additional torsion in the quotient, including the images
+of all source evaluations. Priority for this precise integral quotient
+has not been established.
+
+\paragraph{Hall functions used below.}
+Conjugacy types are partitions on the orbits \(O\) of \(a\mapsto a^{-q}\),
+of weight \(|\lambda|=\sum_O |O||\lambda_O|\). Use inverse labels on the
+source. At a local positive field size \(X\), write \(I_\lambda(\nu)\)
+for the number of injections of a nilpotent module of type \(\lambda\) into
+one of type \(\nu\), and \(B_{h\lambda}\) for the number of submodules
+of type \(\lambda\) in type \(h\). The subgroup formula and triangular
+inversion make these polynomial functions of \(X\). Use their values at
+\(X=(-q)^{|O|}\) and take products over the orbits.
+We recall the identities from \cite[\S2]{first}, using the class parameters
+and signed centralizers of \cite[Prop.~3.1]{TV}:
+\[
+ c_h=\sum_{\lambda}B_{h\lambda}I_\lambda,\qquad
+ \avg_{G_3} I_\lambda=(-1)^{|\lambda|}\quad(|\lambda|\le3).
+\]
+Injections of higher weight vanish on \(G_3\); those of weight at most three
+integrally generate \(S_3\). In weight three, \(I_\nu=a_\nu\mathbf1_C\)
+for the unique matching class, with \(a_\nu=-|C_{G_3}(g_C)|\).
+Writing \(N_i(h)=\sum_{|\lambda|=i}B_{h\lambda}\), duality gives
+\(N_i(h)=N_{|h|-i}(h)\), with counts outside the range equal to zero.
+
+\input{rank-three-second-upper}
+
+\section{Independence of the scalar directions}\label{sec:lower}
+Here we give a second derivation of the modulus which uses the three-dimensional
+scalar classes. The simultaneous congruences of \cite{companion} give an
+alternative proof using group means and evaluations at regular and semisimple classes.
+Put \(m=q+1\) and \(D=q(q^2-1)\). For this section work in the abstract group
+\[
+ E=\Z x\oplus\big((\Z/D\Z)^A/\langle(1,\ldots,1)\rangle\big)
+\]
+with coordinate images \(y_a\), and write \(s_a=y_a-x\).
+Assign values \(0,x,\sum_b\beta_b(\lambda)s_b,-x-\sum_b\beta_b(\lambda)s_b\)
+to formal injection symbols in weights zero, one, two and three respectively;
+here \(\beta_b(\lambda)=(1-(-q)^{k_b(\lambda)})/(q+1)\) counts scalar
+lines after specialization, with \(k_b\) the number of blocks at \(b\).
+We prove this prescription descends to \(S_3/L_{3,4}\) for all \(q\).
+
+\subsection{Relations among actual functions}
+In any relation \(\sum_{|\lambda|<3}u_\lambda I_\lambda-\sum_{|\nu|=3}z_\nu I_\nu=0\)
+with integer coefficients put \(K_1=\sum_\nu z_\nu\). Taking the mean gives
+\[
+ K_1=-u_\varnothing+\sum_a u_a-\sum_{|\mu|=2}u_\mu .
+\]
+For a scalar \(b\) one has pointwise
+\[
+ I_\lambda I_b=I_{\lambda\oplus b}+I_b(\lambda)I_\lambda,\qquad
+ I_b(\lambda)=-m\beta_b(\lambda).
+\]
+Indeed the image of the simple injection lies either in the image of the
+first injection or meets it trivially. This identity holds as a polynomial
+at each orbit and hence at the signed parameters. Multiply the relation
+by \(I_b\) and take its mean. For each lower type the mean is
+\((-1)^{|\lambda|}(I_b(\lambda)-1)\), and on a top injection the
+factor \(I_b\) takes its value at \(\nu\). Collecting terms yields
+\begin{equation}\label{eq:relation}
+ \sum_{|\mu|=2}u_\mu\beta_b(\mu)
+       +\sum_\nu z_\nu\beta_b(\nu)=u_b+K_1/m .
+\end{equation}
+In particular \(K_1/m\) is integral. In the assigned values the image
+of our relation is \((\sum_bu_b+K_1)x+\sum_b(u_b+K_1/m)s_b=\sum_bu_b y_b\).
+
+It remains to compare \(u_a\) and \(u_b\). Evaluate the same relation on
+the scalar triple at \(a\) and the scalar triple at \(b\) and subtract.
+With \(X=-q\) the signed order at either scalar is
+\((X^3-1)(X^3-X)(X^3-X^2)\). Among nonempty lower types only one or two
+simples at the matching scalar inject. The difference of their contributions
+is
+\[
+ (X^3-1)\big(u_a-u_b+(X^3-X)(u_{a^{\oplus2}}-u_{b^{\oplus2}})\big).
+\]
+The common signed order divides this integer. Cancel \(X^3-1\) to obtain
+\(D=|X^3-X|\mid u_a-u_b\). Therefore \(\sum_bu_b y_b=0\) in \(E\).
+The prescription respects every integral relation among stable injections.
+
+\subsection{Vanishing on weight four}
+For a weight-four target \(h\), the \(x\)-terms of its Hall expansion
+cancel by \(N_1(h)=N_3(h)\). For each scalar \(b\), its \(s_b\)-coefficient is
+\[
+ \sum_{|\mu|=2} B_{h\mu}\beta_b(\mu)
+              -\sum_{|\nu|=3} B_{h\nu}\beta_b(\nu)=0 .
+\]
+To see the equality, first mark a simple submodule of type \(b\).
+The remaining quotient has weight three. The two counts enumerate,
+respectively, submodules of weights one and two in that quotient,
+which agree by duality. This flag count is an identity in the orbit
+parameters before signed specialization. Thus we have a map to \(E\).
+It sends \(c_b=1+I_b\) to \(x\), and \(c_{J_2(b)}=1+I_b+I_{J_2(b)}\)
+to \(y_b\), hence is surjective. For \(q>2\) these images invert the
+surjection of Section~\ref{sec:upper} on its generators.
+
+\input{rank-three-second-q2}
+
+\section{Character values and the missing direction}\label{sec:recovery}
+The lower-bound map sends a normalized indicator \(z_{C^{-1}}\) to
+\[
+ [z_{C^{-1}}]=k(C)x+\sum_{a\in A}t_a(C)y_a .
+\]
+Indeed this indicator is the negative of its top injection; in inverse
+source labels the number of blocks of \(C^{-1}\) matching \(a\) is
+\(\dim\ker(g_C-a)\). Pairing \(z_{C^{-1}}\) with \(\overline{\chi}\)
+by group average gives \(\chi(g_C)\). Pairing a Weil column gives a
+value of the lifted character. Irreducible characters span the complex
+class functions, so universal recovery is equivalent to membership of
+\(\sum_Cm_C z_{C^{-1}}\) in \(L_{3,4}\). The presentation now proves
+Corollary~\ref{cor:criterion}, including the assertion on the least multiplier.
+
+Finally take the \(G_1\)-invariants in the Weil representation on
+\(G_3\times G_1\). Their character on \(G_3\) is
+\(W=-m^{-1}\sum_a c_a\), of degree \((q^3-q)/m=q(q-1)\).
+For a target of weight two the mean is \(2-N_1\); it gives
+\(\avg(c_a c_b)=m\mathbf1_{a=b}\). Hence \(W\) has norm one and is
+irreducible. For a weight-four \(h\) the mean of \(c_a c_h\) is
+\(1-N_1(h\oplus a)\) by complementary-weight symmetry at weight five.
+Appending \(a\) increases \(N_1(h)\) by \((-q)^{k_a(h)}\), whose sum
+over \(a\) is \(m(1-N_1(h))\). Consequently \(\Theta_{3,4}W=0\).
+The theorem and the full rational span of \(S_3\) show that \(W\) spans
+the entire complex kernel.
+
+\paragraph{Reproduction.}
+From the repository root run \texttt{python -B -S test/rank-three-second.py}.
+The independent calculation from complete target layers gives:
+\[
+\begin{array}{r|rrr|c}
+q&\text{source types}&\text{rank-four types}&\text{rank-six types}&
+ \text{finite Smith factors}\\\hline
+2&24&60&324&6,\ 6\\
+3&56&188&1888&24,\ 24,\ 24\\
+4&110&470&7900&60,\ 60,\ 60,\ 60\\
+5&192&1002&25704&120,\ 120,\ 120,\ 120,\ 120
+\end{array}
+\]
+In each case the free rank is one and every source indicator satisfies
+the recovery formula. The verifier generates Weil columns directly from
+the sums of minima of matching block lengths, identifies the integer
+stable basis by both inclusions, and applies invertible integer row and
+column operations to the rank-four matrix in that basis \cite{companion}.
+The recovery calculator is further checked against 1,154 orders obtained
+in Smith coordinates, including signed combinations and a nonzero common
+shift of all scalar coordinates.
+
+\paragraph{Authorship.}
+The author considered the proof strategy and selected the research
+direction. OpenAI Codex assisted in developing and checking the arguments,
+implementing the verification programs, and drafting the manuscript.
+The author is responsible for the work. External review is pending.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{AM} J. Adams and A. Moy, \emph{Unipotent representations and reductive dual pairs over finite fields}, Trans. Amer. Math. Soc. \textbf{340} (1993), 309--321. \href{https://doi.org/10.2307/2154558}{doi:10.2307/2154558}.
+\bibitem{GLT} R. M. Guralnick, M. Larsen and P. H. Tiep, \emph{Character levels and character bounds}, Forum Math. Pi \textbf{8} (2020), e2. \href{https://doi.org/10.1017/fmp.2019.9}{doi:10.1017/fmp.2019.9}.
+\bibitem{MQZ} J.-J. Ma, C. Qiu and J. Zou, \emph{Generic Hecke algebra and theta correspondence over finite fields}, Adv. Math. \textbf{438} (2024), 109444. \href{https://doi.org/10.1016/j.aim.2023.109444}{doi:10.1016/j.aim.2023.109444}.
+\bibitem{first} H. Sugishita, \emph{The integral boundary of finite unitary theta lifts over every finite field}, preprint (2026), \href{https://github.com/sugish/finite-unitary-theta-stability/blob/7172a36/paper/unitary-boundary-all-q.pdf}{fixed manuscript}.
+\bibitem{companion} H. Sugishita, \emph{Which character values survive the lift from \(U_3(q)\) to \(U_4(q)\)?}, proofs and verification programs (2026), \href{https://github.com/sugish/finite-unitary-theta-stability/tree/7d12a4f}{revision 7d12a4f}.
+\bibitem{TV} N. Thiem and C. R. Vinroot, \emph{On the characteristic map of finite unitary groups}, Adv. Math. \textbf{210} (2007), 707--732. \href{https://doi.org/10.1016/j.aim.2006.07.018}{doi:10.1016/j.aim.2006.07.018}.
+\end{thebibliography}
+\end{document}

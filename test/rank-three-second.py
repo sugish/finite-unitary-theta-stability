@@ -1,7 +1,9 @@
 """Compute S_3/L_{3,4} and check the recovery formula (Python 3.10+, no dependencies)."""
 
 import argparse
+from collections import Counter
 from itertools import chain
+from math import gcd, lcm
 from pathlib import Path
 from runpy import run_path
 
@@ -75,6 +77,35 @@ def stable_basis(degrees, levels, column):
     return stable
 
 
+def check_recovery_cli(q, sources, degrees, images, factors, orientation):
+    """Compare the CLI with orders of explicit sums of normalized indicators in Smith coordinates."""
+    cli = Path(__file__).resolve().parent.parent / "tools" / "rank-three-recovery.py"
+    recover = run_path(str(cli))["recovery"]
+    profiles = [Counter(str(o) for o, _ in source if degrees[o] == 1) for source in sources]
+    reference = sources.index(((degrees.index(3), 1),))
+    require(images[reference][-1] == orientation, "free reference class")
+
+    def compare(terms):
+        coords = [sum(c*images[i][j] for c, i in terms) for j in range(len(factors))]
+        expected_order = None if coords[-1] else lcm(
+            *(d // gcd(d, v) for d, v in zip(factors[:-1], coords[:-1])))
+        free, _, order = recover(q, [(c, profiles[i]) for c, i in terms])
+        require((free, order) == (orientation*coords[-1], expected_order),
+                f"CLI disagrees with Smith coordinates at q={q} on {terms}")
+
+    for i, row in enumerate(images):
+        j = (3*i+1) % len(sources)
+        compare([(1, i)])
+        compare([(1, i), (-orientation*row[-1], reference)])
+        correction = orientation*(row[-1] - 2*images[j][-1])
+        compare([(1, i), (-2, j), (-correction, reference)])
+    compare([])
+    # One regular scalar block per label gives the same nonzero coefficient
+    # on all q+1 labels. An artificial zero reference would give a wrong order.
+    compare([(1, sources.index(((a, 3),))) for a, d in enumerate(degrees) if d == 1])
+    return 3*len(sources)
+
+
 def check(q, show_classes):
     m, modulus = q*q - 1, q*(q*q - 1)
     degrees = arith["orbit_degrees"](q, 6)
@@ -110,6 +141,7 @@ def check(q, show_classes):
 
     # The source parametrization uses inverse labels. Functional evaluation
     # at an actual class C uses the normalized indicator of C^{-1}.
+    class_images = []
     for i, source in enumerate(sources):
         order = arith["centralizer"](q, degrees, source)
         scalar_values = [(-q)**sum(o == a for o, _ in source) for a in labels]
@@ -118,6 +150,7 @@ def check(q, show_classes):
         z = [0]*n
         z[i] = order
         observed = image(z)
+        class_images.append(observed)
         for j, d in enumerate(factors):
             value = free*unit[j] + sum(c*v[j] for c, v in zip(coefficients, blocks))
             require(observed[j] == (value % d if d else value), "class recovery formula")
@@ -136,9 +169,12 @@ def check(q, show_classes):
         if show_classes:
             print(f"  inverse orbit/block labels {source}: free {free}, "
                   f"scalar coefficients {coefficients}")
+    count = check_recovery_cli(q, sources, degrees, class_images, factors, unit[-1])
     print(f"q={q}: {n} source types, {len(levels[4])} rank-four targets, "
           f"{len(levels[6])} rank-six targets; free rank 1, Smith factors {diagonal[-q:]}; "
-          f"recovery verified on all {n} classes", flush=True)
+          f"recovery verified on all {n} classes; {count} CLI comparisons and 2 edge cases",
+          flush=True)
+    return count
 
 
 if __name__ == "__main__":
@@ -146,7 +182,11 @@ if __name__ == "__main__":
     parser.add_argument("q", nargs="*", type=int, help="field sizes from 2, 3, 4, 5")
     parser.add_argument("--classes", action="store_true", help="print all normalized class images")
     args = parser.parse_args()
-    for q in args.q or (2, 3, 4, 5):
+    field_sizes = args.q or (2, 3, 4, 5)
+    total = 0
+    for q in field_sizes:
         if q not in (2, 3, 4, 5):
             parser.error("supported field sizes are 2, 3, 4 and 5")
-        check(q, args.classes)
+        total += check(q, args.classes)
+    print(f"CLI against Smith: {total} class and signed-combination cases, "
+          f"{2*len(field_sizes)} empty-sum and common-shift cases")

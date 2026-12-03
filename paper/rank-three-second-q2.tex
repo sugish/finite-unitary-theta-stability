@@ -1,0 +1,89 @@
+\subsection{The field of size two}\label{sec:q2}
+Take \(q=2\), so \(A=\{a,b,c\}\) consists of three scalar labels and
+there is no degree-two orbit. We replace the repeated-scalar reduction
+and the sum relation in Section~\ref{sec:upper}. The identities
+\([1]=0, [u_a]=x, [v_a]=y_a, [w_a]=0\) from that section still hold,
+using orbits of degrees three and four. Put \(Y=\sum_{a\in A}y_a\).
+For distinct labels the reductions there give
+\[
+ [u_a u_b]=y_a+y_b,\qquad [u_a u_b u_c]=Y-x,\qquad
+ [u_a^2u_b]=2x-y_a-2y_b.
+\]
+For clarity, these three reductions precede any use of \([u_a^2]\).
+The first follows from \(\delta_a\delta_b=0\), the second from
+\(\delta_a(u_b-1)(u_c-1)=0\), and the last from
+\(u_a^2=1-(u_a-1)\) on the support of \(\delta_b=v_b-u_b\).
+The weight-four columns used for these reductions are, respectively,
+\(v_a v_b\), \(v_a u_b u_c\), and \(u_a^2v_b\).
+
+The function \(K=(u_a-1)(u_b-1)(u_c-1)\) is supported only on the
+source with all three simple labels, where \(u_a=-2\). Thus
+\((u_a+2)K=0\). Write \(s_a=[u_a^2]\). Expansion using the preceding
+relations gives \([K]=2x-Y\) and
+\begin{align*}
+ [u_aK]&=-[u_a^2u_b]-[u_a^2u_c]-[u_au_bu_c]
+             +s_a+[u_au_b]+[u_au_c]-x\\
+       &=s_a+y_a+2Y-4x .
+\end{align*}
+The leading term \(u_a^2u_bu_c\) has weight four. It follows that
+\(s_a=-y_a\). The remaining triple calculation and the subtraction of
+the proper Hall terms now give \eqref{eq:second-upper-images} at
+\(q=2\), with the degree-two-orbit types absent. Those calculations
+use no relation on \(Y\). Put \(t_a=y_a-x\) and \(T=Y-3x\).
+
+We show that both \(2Y\) and \(3Y\) vanish. The function
+\(I_{J_2(a)}\) is supported on \(J_3(a),J_2(a)\oplus a\), and
+\(J_2(a)\oplus b\) with \(b\ne a\), in inverse source labels. Its
+values there are \(6,-12,6\), while the signed centralizer orders are
+\(-12,-72,-18\), respectively. The diagonality of the top injections
+therefore gives
+\[
+ 6I_{J_2(a)}=-3I_{J_3(a)}+I_{J_2(a)\oplus a}
+                    -2\sum_{b\ne a}I_{J_2(a)\oplus b}.
+\]
+By \eqref{eq:second-upper-images} the two images are \(6t_a\) and
+\(6x+6t_a+2T\). Hence \(2Y=0\).
+
+Call a type regular if it has one block on every occupied orbit. A
+second identity of functions on the weight-three source is
+\begin{equation}\label{eq:q2-regular}
+ B:=9I_\varnothing+\sum_{a\in A}(I_a+I_{J_2(a)})
+          +\sum_{\{a,b\}\subset A} I_{a\oplus b}
+       =-\sum_{\nu\ {\rm regular}} I_\nu ,
+\end{equation}
+where the pairs on the left are unordered and distinct. The following
+table checks the identity on all types. The three columns headed
+\(S_1,S_2,S_{11}\) give the sums of \(I_a,I_{J_2(a)},I_{a\oplus b}\)
+on the left. They follow from \(I_a=u_a-1\), \(I_{J_2(a)}=v_a-u_a\),
+and \(I_{a\oplus b}=I_aI_b\). The last column is the signed centralizer
+order. There are two simple degree-three types \(R\), since the third
+iterate fixes nine eigenvalues, of which three are scalar.
+\[
+\begin{array}{lrrrrrr}
+ \text{Source type}&\#&S_1&S_2&S_{11}&B&a_\nu\\ \hline
+ J_3(a)              &3&-3&6&0&12&-12\\
+ J_2(a)\oplus a      &3&3&-12&0&0&-72\\
+ a^{\oplus3}         &3&-9&0&0&0&-648\\
+ J_2(a)\oplus b      &6&-6&6&9&18&-18\\
+ a^{\oplus2}\oplus b &6&0&0&-9&0&-54\\
+ a\oplus b\oplus c   &1&-9&0&27&27&-27\\
+ R                   &2&0&0&0&9&-9
+\end{array}
+\]
+There are twelve regular types, and each scalar occurs in six of them,
+once as a single Jordan block, four times among the mixed Jordan types,
+and once in the type with three distinct scalars. Its \(\beta_a\) is
+one when it occurs. Thus \eqref{eq:q2-regular} and
+\eqref{eq:second-upper-images} yield \(3x+3T=12x+6T\), or \(3Y=0\).
+Together the two identities prove \(Y=0\).
+
+The scalar Hall transfer of Section~\ref{sec:upper} applies to the six
+nonscalar weight-two types at \(q=2\): three size-two Jordan blocks and
+three pairs of distinct scalars. Its projected relation reads
+\[
+ 6x-2(3t_a+T)=-12x-2(6t_a+3T).
+\]
+Inserting \(T=-3x\) gives \(6y_a=0\). This proves the presentation
+bound \(\Z\oplus(\Z/6\Z)^2\twoheadrightarrow S_3/L_{3,4}\) for
+\(q=2\). The lower bound of Section~\ref{sec:lower} identifies these
+generators and proves equality.
