@@ -18,6 +18,8 @@ For every prime power $q$, in source rank $r=2$ and every $r\ge5$, the integer q
 
 At rank four the quotient is cyclic of order $q^2(q^2-1)$. Two source types on the same degree-two orbit account for the change in the annihilating relation. Congruences on the stable lattice prove that the entire factor $q^2$ is necessary. [Rank-four theorem](rank-four-all-q.md) · [Symbolic congruence check](test/rank-four-congruences.py) · [Independent computations of the exceptional quotients](test/exceptional-all-q.py)
 
+At rank three the cyclic order is $q(q^2-1)$. Lifting the same identity over a scalar orbit introduces a denominator $q$. Evaluation on a regular Jordan block detects that factor for every prime power, including extension fields. [Rank-three theorem](rank-three-all-q.md) · [Hall transfer and detector checks](test/rank-three-transfer.py)
+
 Run `python -B -S test/all-q-boundary.py --high-rank` to reconstruct the integer quotients from all target columns for $r=2$, $q=2,3,4,5$ and for $r=5$, $q=2$. A second check, `python -B -S test/all-q-high-weights.py`, evaluates the identities used in the proof on 9,976 class types, including odd and nonprime field sizes. [Integer lattice verification](test/all-q-boundary.py) · [High-rank identities and expected output](high-rank-all-q.md#finite-checks-of-the-two-identities)
 
 In odd characteristic, a direct calculation for $U_5(3)$ recovers the cyclic quotient of order eight from all 53,948 target types at rank nine and 163,072 at rank ten, using permutations of orbit labels to reduce the integer membership tests. [Reproduce the odd-characteristic calculation](high-rank-all-q.md#direct-quotient-calculation-in-odd-characteristic)
