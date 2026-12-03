@@ -8,6 +8,24 @@ $$
 
 The actual Weil kernel has the constant column sign $(-1)^{rn}$, so gives the same lattice. Put $S_r=\sum_{n\ge0}L_{r,n}(q)$. This note proves the stable-lattice, congruence and rank-two identities used in computing $S_r/L_{r,2r-1}(q)$. [Guralnick–Larsen–Tiep, published equation (1.1) and Theorem 1.1](https://doi.org/10.1017/fmp.2019.9)
 
+## Boundary theorem
+
+For every prime power $q$ and every $r\in\{2\}\cup\{5,6,\ldots\}$,
+
+$$
+Q_r(q)=L_{r,2r}(q)/L_{r,2r-1}(q)\simeq\mathbb Z/(q^2-1)\mathbb Z .
+$$
+
+Any column of target rank $r-1$ represents the same generator $x$. The normalized indicator $z_C=|C_{G_r}(g_C)|\mathbf1_C$ of each source class represents $(-1)^{r+1}x$. Proposition 1 identifies the numerator, Proposition 2 detects the order from below, and Lemma 3 supplies the annihilating relation. The two proofs establish generation and the images of all the indicators. [Proof for rank two](rank-two-all-q.md) · [Proof for every rank at least five](high-rank-all-q.md)
+
+**Recovery criterion.** Let $a_C$ be integers indexed by the source classes, and fix $n=2r-1$ in the ranks of the theorem. The following identity holds for every ordinary complex character $\chi$ of $G_r$ with a single choice of integers $b_H$ indexed by target classes if and only if $q^2-1$ divides $\sum_C a_C$:
+
+$$
+\sum_C a_C\chi(g_C)=\sum_H b_H(\Theta_{r,n}\chi)(h_H).
+$$
+
+Indeed, pairing $z_{C^{-1}}$ against $\overline\chi$ by group average gives $\chi(g_C)$, while the actual Weil columns give the lifted values by the multiplicity formula. Equality for all $\chi$ is equivalent to equality of the underlying class functions since the irreducible characters span that space. Thus recovery is equivalent to membership of $\sum_C a_C z_{C^{-1}}$ in the boundary lattice. Its class is $(-1)^{r+1}(\sum_Ca_C)x$, which gives the criterion. [Weil kernel and character pairing](paper/integral-unitary-recovery.tex)
+
 ## Stable lattice
 
 **Proposition 1.** For every $r\ge2$ and $n\ge2r$,

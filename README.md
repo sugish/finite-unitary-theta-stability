@@ -14,7 +14,9 @@ For example, in a lift from $`U_4(2)`$ to $`U_7(2)`$, the coefficients of $`\chi
 
 ## Extending the boundary theorem to all prime powers
 
-For every prime power $q$, the Weil columns at target rank three inside the stable lattice for $U_2(q)$ have cyclic quotient of order $q^2-1$. Any target of rank one gives a generator. The linked research note extends the December 1 preprint. The command `python -B -S test/all-q-boundary.py` independently reconstructs the two integer lattices from all target classes at ranks three and four for $q=2,3,4,5$. [Rank-two proof](rank-two-all-q.md) · [Common lemmas](boundary-all-q.md) · [Integer verification](test/all-q-boundary.py)
+For every prime power $q$, in source rank $r=2$ and every $r\ge5$, the integer quotient of the stable Weil columns by the columns available at $2r-1$ is cyclic of order $q^2-1$. Thus every difference of two source character values is recoverable via the lift, and the least positive multiplier for recovering one value is $q^2-1$. The proof is a research supplement to the December 1 preprint. The all-$q$ classification in ranks three and four remains open here. [Theorem and recovery criterion](boundary-all-q.md#boundary-theorem) · [Rank-two proof](rank-two-all-q.md) · [High-rank proof](high-rank-all-q.md)
+
+Run `python -B -S test/all-q-boundary.py --high-rank` to reconstruct the integer quotients from all target columns for $r=2$, $q=2,3,4,5$ and for $r=5$, $q=2$. A second check, `python -B -S test/all-q-high-weights.py`, evaluates the identities used in the proof on 9,976 class types, including odd and nonprime field sizes. [Integer lattice verification](test/all-q-boundary.py) · [High-rank identities and expected output](high-rank-all-q.md#finite-checks-of-the-two-identities)
 
 ## Three targets for the same source
 
@@ -99,7 +101,7 @@ The earlier two- and three-lift examples motivated the four-lift calculation. Th
 
 [統合論文（英語PDF）](paper/integral-unitary-recovery.pdf)・[LaTeX原稿](paper/integral-unitary-recovery.tex)
 
-続稿では、すべての素数冪 $q$ について、$U_2(q)$ の安定直前の整数商が位数 $q^2-1$ の巡回群であることを示しました。[一般の $q$ での証明](rank-two-all-q.md)
+続稿では、すべての素数冪 $q$ について、階数 $r=2$ とすべての $r\ge5$ で、安定直前の整数商が位数 $q^2-1$ の巡回群になることを示しました。したがって二つの指標値の差は整数係数で復元でき、単独の値を復元するのに必要な最小の正の倍率は $q^2-1$ です。[一般の定理と証明](boundary-all-q.md#boundary-theorem)
 
 有限ユニタリ群 $`U_r(2)`$ から $`U_n(2)`$ へのテータ持ち上げで、元の共役類の指標値をどこまで復元できるでしょうか。$`n\ge2r`$ では、どの通常指標にも共通の整数係数を使い、各共役類の値を復元できます。一段手前の $`n=2r-1`$、$`r\ge2`$ では、$`\sum_C a_C\chi(C)`$ をそのように復元できる必要十分条件は $`D_r`$ が $`\sum_Ca_C`$ を割り切ることです。$`D_r`$ は $`r=2,3,4`$ で順に $`3,6,12`$、すべての $`r\ge5`$ で $`3`$ です。[境界での復元条件と証明](https://github.com/sugish/finite-unitary-theta-stability/blob/1d1d5e4a9fdd5b9fd4f73e25436eca33aa7a1f4d/boundary-index.md#which-character-values-can-be-recovered-at-the-boundary) · [安定範囲の証明](proof.md)
 
