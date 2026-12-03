@@ -12,6 +12,10 @@ Which combinations of character values can be recovered from a theta lift? For t
 
 For example, in a lift from $`U_4(2)`$ to $`U_7(2)`$, the coefficients of $`\chi(C)-\chi(C')`$ sum to zero, so every such difference is recoverable. For a single class $`C`$, the least positive multiplier that works is 12. Moving the target to $`U_8(2)`$ recovers each $`\chi(C)`$ itself. [Boundary criterion and proof (fixed version)](https://github.com/sugish/finite-unitary-theta-stability/blob/1d1d5e4a9fdd5b9fd4f73e25436eca33aa7a1f4d/boundary-index.md#which-character-values-can-be-recovered-at-the-boundary) · [Stable recovery](proof.md) · [Reproduce the rank-two example](#reproduce-the-computations)
 
+## Extending the boundary theorem to all prime powers
+
+For every prime power $q$, the Weil columns at target rank three inside the stable lattice for $U_2(q)$ have cyclic quotient of order $q^2-1$. Any target of rank one gives a generator. The linked research note extends the December 1 preprint. The command `python -B -S test/all-q-boundary.py` independently reconstructs the two integer lattices from all target classes at ranks three and four for $q=2,3,4,5$. [Rank-two proof](rank-two-all-q.md) · [Common lemmas](boundary-all-q.md) · [Integer verification](test/all-q-boundary.py)
+
 ## Three targets for the same source
 
 Keep the source $`U_6(2)`$ fixed and lower the target rank $`n`$ from 12 to 10. The quotient in the table is the stable integer lattice of Weil columns divided by the lattice spanned by the columns at rank $`n`$. A trivial quotient means that every stable column combination is available at that target.
@@ -94,6 +98,8 @@ The earlier two- and three-lift examples motivated the four-lift calculation. Th
 ## Japanese summary
 
 [統合論文（英語PDF）](paper/integral-unitary-recovery.pdf)・[LaTeX原稿](paper/integral-unitary-recovery.tex)
+
+続稿では、すべての素数冪 $q$ について、$U_2(q)$ の安定直前の整数商が位数 $q^2-1$ の巡回群であることを示しました。[一般の $q$ での証明](rank-two-all-q.md)
 
 有限ユニタリ群 $`U_r(2)`$ から $`U_n(2)`$ へのテータ持ち上げで、元の共役類の指標値をどこまで復元できるでしょうか。$`n\ge2r`$ では、どの通常指標にも共通の整数係数を使い、各共役類の値を復元できます。一段手前の $`n=2r-1`$、$`r\ge2`$ では、$`\sum_C a_C\chi(C)`$ をそのように復元できる必要十分条件は $`D_r`$ が $`\sum_Ca_C`$ を割り切ることです。$`D_r`$ は $`r=2,3,4`$ で順に $`3,6,12`$、すべての $`r\ge5`$ で $`3`$ です。[境界での復元条件と証明](https://github.com/sugish/finite-unitary-theta-stability/blob/1d1d5e4a9fdd5b9fd4f73e25436eca33aa7a1f4d/boundary-index.md#which-character-values-can-be-recovered-at-the-boundary) · [安定範囲の証明](proof.md)
 
