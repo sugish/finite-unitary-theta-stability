@@ -7,29 +7,27 @@ from runpy import run_path
 
 
 arithmetic = run_path(str(Path(__file__).with_name("all-q-boundary.py")))
-SOURCE_RANK = 5
 
 
-def representatives(targets, degrees, fixed):
+def representatives(targets, degrees, fixed, source_rank):
     """Group equal columns up to the allowed permutations of source coordinates."""
     found = {}
     for target in targets:
         profile = []
         for orbit, parts in groupby(target, key=lambda part: part[0]):
             d = degrees[orbit]
-            if d > SOURCE_RANK:
+            if d > source_rank:
                 continue
             # Larger block sizes have identical minima against every source
             # block on this orbit. Keep separate parts even after truncation.
-            sizes = tuple(min(k, SOURCE_RANK // d) for _, k in parts)
+            sizes = tuple(min(k, source_rank // d) for _, k in parts)
             profile.append((d, orbit if orbit in fixed else -1, sizes))
         found.setdefault(tuple(sorted(profile)), target)
     return found.values()
 
 
-def main():
-    q = 3
-    r = SOURCE_RANK
+def verify_quotient(q, r, expected_index):
+    """The sample uses one orbit of each of the lengths r-1 and r."""
     degrees = arithmetic["orbit_degrees"](q, 2*r)
     levels = arithmetic["class_types"](degrees, 2*r)
     column = arithmetic["column_function"](q, degrees, levels[r])
@@ -73,7 +71,7 @@ def main():
         # The low-weight span is invariant under all equal-degree label
         # permutations. The boundary sample is invariant when its two
         # distinguished labels are fixed: the padding orbits are invisible.
-        reps = representatives(levels[weight], degrees, fixed)
+        reps = representatives(levels[weight], degrees, fixed, r)
         for target in reps:
             require(coordinates(column(target), rows) is not None,
                     f"target outside candidate lattice at weight {weight}: {target}")
@@ -83,13 +81,16 @@ def main():
     matrix = relative(boundary, endpoint)
     require(all(not any(row[:i]) for i, row in enumerate(matrix)), "nontriangular")
     index = abs(prod(row[i] for i, row in enumerate(matrix)))
-    require(index == 8, "unexpected relative index")
+    require(index == expected_index, f"unexpected relative index {index}")
     x = column(levels[r-1][0])
-    require(coordinates([8*a for a in x], boundary) is not None, "8x outside boundary")
-    require(coordinates([4*a for a in x], boundary) is None, "4x inside boundary")
-    print(f"U_5(3): {len(levels[r])} source types, relative index {index}, "
-          "a rank-four column has order 8; quotient Z/8")
+    require(coordinates([index*a for a in x], boundary) is not None,
+            "index fails to annihilate the proposed generator")
+    for prime in arithmetic["prime_divisors"](index):
+        require(coordinates([(index//prime)*a for a in x], boundary) is None,
+                f"the proposed generator misses a factor {prime}")
+    print(f"U_{r}({q}): {len(levels[r])} source types, relative index {index}, "
+          f"a rank-{r-1} column has order {index}; quotient Z/{index}")
 
 
 if __name__ == "__main__":
-    main()
+    verify_quotient(3, 5, 8)
