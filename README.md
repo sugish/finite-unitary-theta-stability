@@ -15,6 +15,10 @@ The same rank-two identity explains the two exceptional factors. In ranks three 
 
 The December 1 preprint treats $q=2$. [Earlier paper (PDF)](paper/integral-unitary-recovery.pdf) · [Zenodo DOI 10.5281/zenodo.24745897](https://doi.org/10.5281/zenodo.24745897)
 
+## What changes two ranks before stability?
+
+For $U_3(q)\times U_4(q)$ the quotient is $\mathbb Z\oplus(\mathbb Z/D\mathbb Z)^q$, with $D=q(q^2-1)$. A rank-four lift loses one irreducible character of degree $q(q-1)$. On the remaining directions, $q$ independent congruences determine integral recovery. For instance, at $q=3$ the value on a single length-three Jordan block is recoverable exactly at multiples of 24, whereas no positive multiplier recovers a value on an irreducible degree-three class. The test for any combination uses only the dimensions of its scalar eigenspaces. [Theorem and recovery criterion](rank-three-second.md) · [Proof of the relations](rank-three-second-presentation.md) · [Independent congruences](rank-three-second-detectors.md) · [Reproduce the Smith factors and all class images](rank-three-second.md#reproduce-the-finite-checks)
+
 ## How to check the classification
 
 From the repository root, Python 3.10 or newer can reproduce the exceptional ranks using only the standard library.
@@ -112,5 +116,7 @@ The earlier two- and three-lift examples motivated the four-lift calculation. Th
 <a name="日本語の概要"></a>
 
 ## Japanese summary
+
+階数3から4への持ち上げでは、一つの既約指標が消えます。残る指標値のどの整数結合が復元できるかは、一つの等式と $q$ 個の合同式で判定できます。[第2境界の定理と計算例](rank-three-second.md)
 
 すべての素数冪 $q$ について、有限ユニタリ群のテータ持ち上げが安定する一段手前で、元の指標値のどの整数結合を復元できるかを決定しました。2個の指標値の差は常に復元できます。単独の値に必要な最小の正の倍率は、階数2と5以上では $q^2-1$、階数3では $q(q^2-1)$、階数4では $q^2(q^2-1)$ です。階数1では係数の和がゼロであることが必要十分です。[統合論文（英語PDF）](paper/unitary-boundary-all-q.pdf) · [階数4の証明](rank-four-all-q.md)
