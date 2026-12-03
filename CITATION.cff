@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the following preprint when using this work."
+title: "Integral stability for finite unitary theta lifts"
+authors:
+  - family-names: Sugishita
+    given-names: Hiroki
+repository-code: "https://github.com/sugish/finite-unitary-theta-stability"
+preferred-citation:
+  type: generic
+  authors:
+    - family-names: Sugishita
+      given-names: Hiroki
+  title: "Integral recovery of character values at the boundary of finite unitary theta lifts"
+  year: 2026
+  date-published: "2026-12-01"
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.24745897"
+  url: "https://doi.org/10.5281/zenodo.24745897"
