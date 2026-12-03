@@ -1,0 +1,161 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,textwidth=5.95in,textheight=8.9in,centering]{geometry}
+\usepackage{amsmath,amssymb}
+\DeclareFontFamily{U}{msb}{}
+\DeclareFontShape{U}{msb}{m}{n}{<-> msbm10}{}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!50!black,citecolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={The integral boundary of finite unitary theta lifts over every finite field},pdfauthor={Hiroki Sugishita}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\avg}{avg}
+\newcommand{\ind}{\mathbf 1}
+\title[The integral boundary of finite unitary theta lifts]{The integral boundary of finite unitary theta lifts\\ over every finite field}
+\author{Hiroki Sugishita}
+\date{December 3, 2026}
+\subjclass[2020]{20G40, 20C33}
+\keywords{finite unitary group, Weil representation, integral lattice, Hall polynomial, theta lift}
+\begin{document}
+\begin{abstract}
+For the full unitary pair \(U_r(q)\times U_n(q)\), fix a target class and regard its Weil kernel as an integer-valued column on the source. We compute the quotient of the stable column lattice by the lattice at \(n=2r-1\). It is infinite cyclic at \(r=1\). For \(r=2,3,4\) its cyclic order is respectively \(q^2-1,\ q(q^2-1),\ q^2(q^2-1)\), and from \(r=5\) onward it is \(q^2-1\). The powers of the defining characteristic at ranks three and four arise when a Hall relation is lifted across a common orbit. Congruences on integral relations show that these factors are necessary over every extension field. This also determines which integer linear combinations of character evaluations can be recovered from one theta lift.
+\end{abstract}
+\maketitle
+
+\section{The boundary and its arithmetic meaning}
+Let \(G_j=U_j(q)\) denote the full isometry group of a nondegenerate Hermitian space of dimension \(j\) over \(\F_{q^2}\), with \(G_0=1\), and let \(q=p^f\) be a prime power. On \(G_r\times G_n\) the Weil character is
+\[
+ K_{r,n}(g,h)=(-1)^{rn}c_h(g),\qquad
+ c_h(g)=(-q)^{\dim_{\F_{q^2}}\ker(g\otimes h-1)} .
+\]
+Here we use the tensor product of the natural modules and the normalization in \cite[(1.1), Theorem 1.1]{GLT}. Let \(L_{r,n}\) be the integer span of these columns on \(G_r\), one for each target class, and \(S_r=\sum_{n\ge0}L_{r,n}\). For a class \(C\) in \(G_r\) put \(z_C=|C_{G_r}(g_C)|\ind_C\), for \(g_C\in C\).
+
+\begin{theorem}\label{th:boundary}
+For every \(r\ge1\), \(S_r=L_{r,n}\) when \(n\ge2r\). At one rank before stability put \(Q_r=S_r/L_{r,2r-1}\). For \(r=1\) this group is \(\Z\). For \(r\ge2\) it is cyclic, with the following order \(D_r(q)\):
+\[
+\begin{array}{c|cccc}
+ r &2&3&4&r\ge5\\ \hline
+ D_r(q)& q^2-1&q(q^2-1)&q^2(q^2-1)&q^2-1 .
+\end{array}
+\]
+Every column of target rank \(r-1\) represents the same generator \(x\). All normalized class indicators \(z_C\) have image \((-1)^{r+1}x\).
+\end{theorem}
+
+For a character \(\chi\) define \((\Theta_{r,n}\chi)(h)=|G_r|^{-1}\sum_g\overline{\chi(g)}K_{r,n}(g,h)\).
+\begin{corollary}\label{cor:eval}
+Let \(n=2r-1\). A combination \(\sum_C a_C\chi(g_C)\), \(a_C\in\Z\), is an integer combination of the values of \(\Theta_{r,n}\chi\), with the same coefficients for all ordinary complex characters \(\chi\), precisely when
+\[
+  \sum_C a_C=0\quad(r=1),\qquad
+  D_r(q)\mid\sum_C a_C\quad(r\ge2)
+\]
+in the respective cases. At \(n\ge2r\) every combination is recoverable.
+\end{corollary}
+\begin{proof}
+Pairing \(\overline{\chi}\) with \(z_{C^{-1}}\) by group average gives \(\chi(g_C)\). Pairing with a Weil column gives a lifted value. Since the irreducible characters span the complex class functions, recovery for every character is equivalent to membership of \(\sum_C a_C z_{C^{-1}}\) in \(L_{r,n}\). The theorem gives the condition.
+\end{proof}
+
+The earlier preprint \cite{old} determines the quotient at \(q=2\). Here the parameter \(q\) varies as well as the rank. The stable range and the character-level results of Guralnick, Larsen and Tiep \cite{GLT} supply context for the choice of a single target. Wall's class parameters and the signed centralizer formula of Thiem and Vinroot \cite{Wall,TV} give the input for Hall interpolation. The relative quotient studied here becomes zero after extension of scalars to \(\mathbb Q\) for \(r\ge2\). Its defining-characteristic factors are especially visible over extension fields: for example the direct calculation for \(U_4(4)\) gives \(240=16\cdot15\), with \(16\) required on a single generator. Our comparison with earlier work concerns the integral span at a \emph{fixed} target rank. Priority for this relative-index formulation has not been established.
+
+Ma, Qiu and Zou \cite{MQZ} determine Hecke modules for corresponding Harish-Chandra series. Their generic coefficient ring has an invertible parameter, so specializing that parameter to a power of \(p\) requires \(p\) to be invertible. Imai and Tsushima \cite{IT} study reductions of Weil representations in characteristic \(\ell\ne p\). Here the quotient compares integral lattices of evaluations before inverting \(p\); its \(p\)-part has order \(p^f\) or \(p^{2f}\) at the exceptional ranks.
+
+\section{Stable columns and an integral mean}\label{sec:stable}
+Target conjugacy types \(\mu\) assign a partition to each orbit \(O\) of \(a\mapsto a^{-q}\) on \(\overline{\F}_q^\times\), with weight \(|\mu|=\sum_O d_O|\mu_O|\), \(d_O=|O|\). On the source use inverse labels \(\nu_O\), recording its partition at \(O^{-1}\). All such types occur \cite{Wall,TV}. With \(X_O=(-q)^{d_O}\), a column is the product over \(O\) of
+\[
+ H_{\lambda,\sigma}(X_O)=X_O^{\sum_{i,j}\min(\lambda_i,\sigma_j)},
+ \qquad \lambda=\mu_O,\quad \sigma=\nu_O .
+\]
+Indeed matching Jordan blocks contribute that minimum to the dimension of the space of intertwiners. Write \(J_k(a)\) for one block of size \(k\) at a scalar \(a\in A=\mu_{q+1}\), or specify the orbit in place of \(a\). Products \(c_hc_{h'}\) below are pointwise products \(c_{h\oplus h'}\) before taking additive quotients.
+
+Over a finite field of auxiliary size \(X\), let \(B_{\lambda\tau}\) count submodules of type \(\tau\) in a nilpotent module of type \(\lambda\). Duality also counts kernels of quotients of type \(\tau\). Let \(I_{\tau,\nu}\) count injections. The submodule counts are integer polynomials by the subgroup formula \cite{Birkhoff}. Counting homomorphisms by their image gives \(H_{\lambda,\nu}=\sum_{\tau\subseteq\lambda}B_{\lambda\tau} I_{\tau,\nu}\), with diagonal coefficient one. Inversion makes \(I_{\tau,\nu}\) an integer polynomial, zero unless \(\tau\subseteq\nu\). Specialize at the \(X_O\) and take products over orbits, using \(I_\tau\) for the resulting function of the source. Thus
+\[
+ c_h=\sum_{\tau\subseteq h}B_{h\tau} I_\tau,\qquad
+ S_r=\sum_{j=0}^r L_{r,j}=\langle I_\tau:|\tau|\le r\rangle_{\Z}.
+\]
+Terms of higher weight vanish. At top weight \(I_\nu=a_\nu\ind_C=(-1)^r z_C\) on its unique matching class, where \(a_\nu\) is the product of the signed local automorphism orders. The local formula is
+\[
+ a_\lambda(X)=X^{\sum_i(\lambda'_i)^2}\prod_j\prod_{k=1}^{m_j(\lambda)}(1-X^{-k}).
+\]
+It gives \(a_\nu=(-1)^{|\nu|}|C_{G_{|\nu|}}(g_\nu)|\) by the unitary centralizer formula \cite[Prop.~3.1(b), author version]{TV}.
+
+\paragraph{The single stable target.}
+An orbit of any degree \(d\ge3\) is furnished by a primitive root of order \(q^d-(-1)^d\), which exceeds \(|(-q)^i-1|\) for \(0<i<d\). The same holds at \(d=2\) if \(q>2\). Appending a simple orbit longer than \(r\) preserves the column on \(G_r\). For \(r\ge2\) this pads every weight \(j\le r\) to \(n>2r\), and all \(j<r\) to \(n=2r\). If a simple type \(P\) of degree \(r\) exists, \(c_P-1\) is supported on one class \(C\), and a block of length two on the orbit has weight \(2r\) and column \(c_P\). For every \(|h|=r\), \(c_h=c_{h\oplus P}-c_h(C)(c_P-1)\) gives the missing columns. In the remaining case \(r=q=2\), set \(u_a=c_{J_1(a)},v_a=c_{J_2(a)}\). The function \(v_a=c_{J_4(a)}\) differs from \(u_a\) only at the matching regular block, with values \(4,-2\). Thus \(u_a^2=v_a^2-2(v_a-u_a)\), and \(u_a u_b=v_a v_b-(v_a-u_a)-(v_b-u_b)\) for \(a\ne b\). This accounts for all weight-two types.
+
+For \(r=1\), \(u_a=1-(q+1)\ind_{\{a^{-1}\}}\), and \(S_1\) is generated by \(1\) and the \(u_a\). At every \(n\ge2\), \(J_n(a)\) realizes \(u_a\) and \(J_{n-1}(a)\oplus J_1(b)\) realizes \(u_a+u_b-1\) for \(a\ne b\). Thus \(S_1=L_{1,n}\). At \(n=1\) the quotient is generated by \([1]\): the sum of coordinates divided by \(q+1\) sends it to one and kills all \(u_a\). Every \(z_C=1-u_a\) has that same image.
+
+\paragraph{An integral detector.}
+On rank \(j\), averaging an injection of weight \(|\tau|\) gives
+\begin{equation}\label{eq:hallmean}
+ \avg_{G_j} I_\tau=
+ \begin{cases}(-1)^{|\tau|},&|\tau|\le j,\\0,&|\tau|>j.\end{cases}
+\end{equation}
+To verify this, locally fix a nilpotent operator of type \(\tau\) on an \(s\)-space and count injections into an \((s+k)\)-space together with an intertwining nilpotent operator there. Divide by \(|\mathrm{GL}_{s+k}(X)|\). Sorting by the ambient type gives \(\sum_{|\nu|=s+k} I_{\tau,\nu}/a_\nu\). For each injection the quotient operator has \(X^{sk}\) lifts; there are \(|\mathrm{GL}_{s+k}(X)|/(X^{sk}|\mathrm{GL}_k(X)|)\) injections of spaces. This gives \(\sum_{|\beta|=k}1/a_\beta\). The identity at positive prime powers is rational in \(X\) and valid at \(X_O\). Taking products and the weight-\(j\) coefficient gives the global sum \(\sum_{|\beta|=j-|\tau|}1/a_\beta=(-1)^{j-|\tau|}\) by the class equation, proving \eqref{eq:hallmean}.
+
+Write \(N_i(h)=\sum_{|\tau|=i}B_{h\tau}\), zero outside \(0\le i\le |h|\). Then \(M_j(h)=\avg_{G_j}c_h=\sum_{i\le j}(-1)^i N_i(h)\). Duality of local submodules gives \(N_i(h)=N_{|h|-i}(h)\) after signed specialization. For \(r\ge2\), on stable columns the integer functional
+\[
+ f\longmapsto (-1)^{r-1}\bigl(\avg_{G_r}f-
+ \avg_{g\in G_{r-2}}f(g\oplus 1_{G_2})\bigr)
+\]
+takes \(c_h\) to \(N_{r-1}(h)-N_r(h)\) modulo \(q^2-1\): the second mean is \(q^{2\dim\ker(h-1)}M_{r-2}(h)\). It therefore vanishes on the boundary and takes every weight-\((r-1)\) column to one. This detects the full factor prime to \(p\) that occurs in the theorem.
+
+\section{One generator at the boundary}\label{sec:generator}
+Use brackets in \(Q_r\). We prove that the images of \(I_\tau\) in weights \(\le r-2,r-1,r\) are \(0,x,-x\), respectively. First take \(r\ge3\), excluding temporarily \(r=3,q=2\). In weights \(j\le r-2\) append an orbit of degree \(2r-1-j>r\) and use triangularity. For \(|h|=r-1\) a simple orbit \(P\) of degree \(r\) gives \(c_{h\oplus P}=c_h+c_P-1\) since \(c_h=1\) on its matching class. Thus \([c_h]=-[c_P]=x=[I_h]\).
+
+Choose an orbit of degree \(d=r-1\). Its simple type has column \(1+DJ\), with \(D=(-q)^d-1\), where \(J\) indicates the \(q+1\) classes \(C_b\) formed by the matching orbit and one scalar. Since \(2d>r\), a double-length block there gives the same column. Append \(J_1(b)\) to the double-length block. On \(J\) the scalar column \(u_b\) equals \(1-(q+1)\ind_{C_b}\). The resulting boundary column implies \([DJu_b]=0\); hence \([DJ]=[(q+1)D\ind_{C_b}]=x\). These are integral functions in \(S_r\), as \((q+1)D\ind_{C_b}=DJ-DJu_b\).
+
+For \(|h|=r\), put \(v_b=c_h(C_b)\equiv1\bmod(q+1)\). Expanding the boundary column \(c_h(1+DJ)\) gives
+\[
+ [c_h]=-\left(1+\sum_b\frac{v_b-1}{q+1}\right)x.
+\]
+Let \(m_b\) count the blocks of \(h\) at the scalar \(b\). A submodule of codimension one is a hyperplane in one scalar head of dimension \(m_b\). Thus \(N_{r-1}(h)=\sum_b(({-q})^{m_b}-1)/(-q-1)\). If \(h\) omits the chosen orbit, \(v_b=(-q)^{m_b}\). If it contains the orbit then one scalar remains, and both \(\sum_b v_b\) and \(\sum_b(-q)^{m_b}\) are zero. Therefore \([c_h]=(N_{r-1}(h)-1)x\). Subtracting the lower Hall terms gives \([I_h]=-x\).
+
+For \(r=2\), write \(u_a=c_{J_1(a)}\) and \(v_a=c_{J_2(a)}=c_{J_3(a)}\), since every source block has length at most two. Padding gives \([1]=0\), and the weight-three realization gives \([v_a]=0\). Its difference from \(u_a\) is supported only on \(J_2(a^{-1})\), where \(v_a=q^2,\ u_a=-q\). For \(a\ne b\),
+\[
+ u_a u_b=v_a u_b-(v_a-u_a),\qquad
+ u_a^2=v_a u_a+q(v_a-u_a).
+\]
+The products on the right are boundary columns. Symmetry gives \([u_a]=[u_b]=x\), \([u_a u_b]=x\) and \([u_a^2]=-qx\). For every simple degree-two orbit \(P\), \(c_Pu_a=c_P+u_a-1\) gives \([c_P]=-x\). Subtract the lower Hall terms for the four possible weight-two types: the number of scalar lines is \(1\) for \(J_2(a)\), \(1-q\) for two equal simples, one of each label for distinct simples, and zero on \(P\). This gives \([I_h]=-x\) in all four cases. The exceptional calculation at \(r=3,q=2\) is given in Section~\ref{sec:checks}. Since the stable injections generate \(S_r\), the common generator and the normalized indicator assertion follow.
+
+\input{unitary-boundary-upper}
+\input{unitary-boundary-characteristic}
+
+\paragraph{Completion of the proof of Theorem~\ref{th:boundary}.}
+For \(r\ge2\) the mean of Section~\ref{sec:stable} detects \(q^2-1\) on \(x\). For \(r=3,4\) Section~\ref{sec:characteristic} also detects the relatively prime factor \(q^{r-2}\). In every case the product equals the corresponding upper bound from Section~\ref{sec:upper} or the two finite certificates below. Cyclicity and the common class-indicator image follow from Section~\ref{sec:generator} with the \(q=2\) verification below. Rank one was treated in Section~\ref{sec:stable}.
+
+\section{Exact finite certificates and reproduction}\label{sec:checks}
+For \(q=2\) there is no orbit of length two. At \(r=3,4\) one can compute the required orders using the integer certificates supplied with \cite{old,archive}. For clarity, these encode the following finite proof. Enumerate the partitions on the inverse orbits in the source and the orbits in the target using the fixed point counts \(|(-2)^d-1|\). The raw column formula in Section~\ref{sec:stable} constructs the stable generators of weights \(0,\ldots,r\) and the generators of weight \(2r-1\). The certificate gives a square integer basis \(H\) for the stable lattice. In its coordinates a linear form modulo \(D=6,12\) annihilates all boundary rows and sends the column \(c_{J_{r-1}(a)}\) to one. A kernel basis is obtained by isolating a coordinate where the form has unit coefficient. The program expresses the stable and boundary rows in their proposed bases, checks the integer coordinates, and verifies that selected full-rank minors in each coordinate matrix have relatively prime determinants. Adjugates and a B\'ezout identity then give the reverse inclusions. This proves the orders and cyclicity. In all 24 source classes of \(U_3(2)\) and all 60 of \(U_4(2)\), the computed image of \(z_C\) is respectively \(1\bmod6\) and \(-1\bmod12\). At \(r=3,q=2\), every weight-two column has image one under both the order-three mean detector and the order-two detector below, so all give the same generator. For the latter compare the \(G_3\) mean with the mean of evaluation at the \(J_3(a)\): each such evaluation is congruent modulo \(q\) to evaluation on the one-dimensional scalar \(a\), since both are \(1\) on a missed label and divisible by \(q\) on a match. The difference is \(N_2-N_3\bmod q\).
+
+Independent calculations of the two integer lattices give the following samples. Each comparison computes the actual index and checks a generator's order, including all its prime-power divisors.
+\[
+ \begin{array}{c|rrrr}
+ &q=2&q=3&q=4&q=5\\ \hline
+ r=3&6&24&60&120\\
+ r=4&12&72&240&\text{--}
+ \end{array}
+\]
+For \(U_4(4)\), there are 470 source types, 31,885 target types at rank seven and 128,290 at rank eight. Equal-degree relabelling reduces the respective target membership tests to 229 and 431 representatives. Two distinguished orbit labels are held fixed for the boundary candidate. The endpoint is checked by both integer inclusions. At rank four a further symbolic certificate computes the local injection polynomials modulo the fourth power of the formal scalar parameter, including every lower type on the selected supports. The archived programs run with Python 3.10 or newer, using only its standard library \cite{archive}. From the repository root:
+\begin{verbatim}
+python -B -S test/exceptional-boundary.py 3 4
+python -B -S test/exceptional-all-q.py
+python -B -S test/rank-three-transfer.py
+python -B -S test/rank-four-congruences.py
+\end{verbatim}
+
+\section*{Authorship and verification}
+The author considered proof strategies and selected the research direction. OpenAI Codex assisted in developing and cross-checking the proofs, implementing the exact calculations, and drafting the manuscript. The author is responsible for the work. The uniform proofs are written mathematical arguments. The available Lean development covers selected steps of the earlier \(q=2\) argument. Independent external review of the present manuscript is pending.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{GLT} R. M. Guralnick, M. Larsen and P. H. Tiep, \emph{Character levels and character bounds}, Forum Math. Pi \textbf{8} (2020), e2. \href{https://doi.org/10.1017/fmp.2019.9}{doi:10.1017/fmp.2019.9}.
+\bibitem{Wall} G. E. Wall, \emph{On the conjugacy classes in the unitary, symplectic and orthogonal groups}, J. Austral. Math. Soc. \textbf{3} (1963), 1--62. \href{https://doi.org/10.1017/S1446788700027622}{doi:10.1017/S1446788700027622}.
+\bibitem{TV} N. Thiem and C. R. Vinroot, \emph{On the characteristic map of finite unitary groups}, Adv. Math. \textbf{210} (2007), 707--732. \href{https://doi.org/10.1016/j.aim.2006.07.018}{doi:10.1016/j.aim.2006.07.018}.
+\bibitem{Birkhoff} G. Birkhoff, \emph{Subgroups of abelian groups}, Proc. London Math. Soc. (2) \textbf{38} (1935), 385--401. \href{https://doi.org/10.1112/plms/s2-38.1.385}{doi:10.1112/plms/s2-38.1.385}.
+\bibitem{MQZ} J.-J. Ma, C. Qiu and J. Zou, \emph{Generic Hecke algebra and theta correspondence over finite fields}, Adv. Math. \textbf{438} (2024), 109444. \href{https://doi.org/10.1016/j.aim.2023.109444}{doi:10.1016/j.aim.2023.109444}.
+\bibitem{IT} N. Imai and T. Tsushima, \emph{Mod \(\ell\) Weil representations and Deligne--Lusztig inductions for unitary groups}, Represent. Theory \textbf{29} (2025), 35--59. \href{https://doi.org/10.1090/ert/685}{doi:10.1090/ert/685}.
+\bibitem{old} H. Sugishita, \emph{Integral recovery of character values at the boundary of finite unitary theta lifts}, preprint (2026). \href{https://doi.org/10.5281/zenodo.24745897}{doi:10.5281/zenodo.24745897}.
+\bibitem{archive} H. Sugishita, \emph{Finite unitary theta stability: proofs and exact verification programs}, \href{https://github.com/sugish/finite-unitary-theta-stability/tree/c9b57aa}{repository revision c9b57aa} (2026).
+\end{thebibliography}
+\end{document}

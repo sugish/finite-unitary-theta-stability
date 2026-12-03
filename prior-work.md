@@ -1,6 +1,14 @@
 # Integral recovery for finite unitary pairs: prior work
 
-For the full unitary groups $`U_r(2)`$, the question concerns integer combinations of evaluations. For each source conjugacy class, can one obtain its indicator multiplied by its centralizer order as an integer combination of Weil kernel columns? The theorem in this note uses target ranks from zero through $`r`$, or the single target rank $`n\ge 2r`$ for positive $`r`$. The coefficients depend on the class and the two ranks and work for every input character.
+The original question for the full unitary groups $`U_r(2)`$ concerns integer combinations of evaluations. For each source conjugacy class, can one obtain its indicator multiplied by its centralizer order as an integer combination of Weil kernel columns? The stable recovery theorem uses target ranks from zero through $`r`$, or the single target rank $`n\ge 2r`$ for positive $`r`$. The coefficients depend on the class and the two ranks and work for every input character.
+
+## The fixed-rank quotient for all prime powers
+
+For every prime power $q=p^f$, the relative quotient $L_{r,2r}(q)/L_{r,2r-1}(q)$ is cyclic. In rank one it is infinite, and a combination of source evaluations is recoverable at the boundary exactly when its coefficients sum to zero. Put $m=q^2-1$. The finite orders are $m,qm,q^2m,m$ in ranks $2,3,4,\ge5$, respectively. The factors $q$ and $q^2$ give the full orders of the defining-characteristic parts in the exceptional ranks. [All ranks and the evaluation criterion](paper/unitary-boundary-all-q.tex) · [Rank three](rank-three-all-q.md) · [Rank four](rank-four-all-q.md)
+
+The Hall numbers used here are classical. With $g^\nu_{\gamma,\tau}(X)$ counting submodules of type $\tau$ with quotient of type $\gamma$, summing over $\gamma$ gives the subgroup count. Multiplication by the automorphism count of $\tau$ then counts injections. Thiem–Vinroot use the signed parameters $X=(-q)^d$ for orbits of degree $d$. The comparison question is whether an earlier integral identity determines the image of the columns at the single target rank $2r-1$, including these two powers of $q$. [Thiem–Vinroot, §§3–4.1](https://arxiv.org/html/math/0511220#S4.SS1)
+
+Ma–Qiu–Zou construct a generic Hecke module for corresponding Harish-Chandra series and describe the irreducible constituents of the lifts in those series. Their coefficient ring is $\mathbb Z[\nu^{1/2},\nu^{-1/2}]$, and their finite-field specialization is over $\mathbb C$. Specializing its invertible parameter to a field size divisible by $p$ requires inverting $p$. Imai–Tsushima use coefficients in characteristic $\ell\ne p$ to study reductions of unitary Weil representations and construct a modular correspondence for a symplectic–orthogonal pair. In the sources examined we found neither a statement of this relative Smith invariant nor an integral specialization deriving it. Priority for the fixed-rank quotient remains open. [Ma–Qiu–Zou, §§1.10–1.13, Theorems 1.3–1.4](https://arxiv.org/html/2208.00431#S1.SS10) · [Imai–Tsushima, §§2.1, 3 and 6](https://arxiv.org/html/2002.05872)
 
 ## Closest precedents
 

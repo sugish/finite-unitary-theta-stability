@@ -1,0 +1,131 @@
+\section{A rank-two identity and the upper bounds}\label{sec:upper}
+
+Put \(m=q^2-1\) and \(A=\mu_{q+1}\). We use \(a\in A\) also for the
+simple type at \(a\), and \(J_k(a)\) for one block of length \(k\).
+Let \(\mathcal T\) consist of the weight-two types other than the
+scalar matrices \(a^{\oplus2}\). The following identity of functions
+on sources of weight two will give all the upper bounds:
+\begin{equation}\label{eq:upper-two}
+ m I_\varnothing-\sum_{a\in A}I_a=\sum_{\sigma\in\mathcal T}I_\sigma .
+\end{equation}
+Here \(I_\varnothing=1\). The table evaluates both sums using inverse
+source labels. In its last row \(P\) is simple on an orbit of length two.
+\[
+\begin{array}{lrrr}
+ \text{source type} & \text{number} & \sum_{a\in A}I_a
+                    & \sum_{\sigma\in\mathcal T}I_\sigma\\ \hline
+ J_2(a)                         & q+1 & -(q+1) & q(q+1)\\
+ a^{\oplus2}                    & q+1 & q^2-1  & 0\\
+ a\oplus b,\ a\ne b             & q(q+1)/2 & -2(q+1)&(q+1)^2\\
+ P                              & (q-2)(q+1)/2 &0&q^2-1
+\end{array}
+\]
+Indeed, \(I_a=c_a-1\), and each top injection equals the centralizer
+order on its matching class and vanishes elsewhere. For the three
+nonscalar types those orders are \(q(q+1),(q+1)^2,q^2-1\),
+respectively. The second iterate of \(z\mapsto z^{-q}\) fixes \(q^2-1\)
+points, of which \(q+1\) are scalars. This gives the last orbit count
+and exhausts weight two. In particular \(|\mathcal T|=q(q+1)\).
+
+In rank two, the images of the injections of weights \(0,1,2\) are
+\(0,x,-x\) by Section~\ref{sec:generator}. Taking images in
+\eqref{eq:upper-two} gives \(-(q+1)x=-q(q+1)x\), hence \(mx=0\).
+For \(r\ge5\) choose a simple type \(\rho\) on an orbit of length
+\(r-2\). Every source on which \(I_\rho\) is nonzero has type
+\(\rho\oplus\beta\) with \(|\beta|=2\). The orbit of \(\rho\)
+is absent from \(\beta\) since \(r-2>2\) and \(2(r-2)>r\).
+Multiply the identity evaluated at \(\beta\) by \(I_\rho\) on these
+sources and extend by zero. By the product formula over disjoint
+orbits each \(I_\sigma\) in \eqref{eq:upper-two} becomes
+\(I_{\rho\oplus\sigma}\). In weights \(r-2,r-1,r\) the images are
+again \(0,x,-x\). The same calculation gives \(mx=0\).
+
+\subsection{Lifting across a common orbit}
+For \(r=3,4\) put \(d=r-2\) and choose a simple type \(\alpha\) on
+an orbit of length \(d\). For the argument below assume \(q>2\), so a
+length-two orbit is available in rank four and the generator calculation
+of Section~\ref{sec:generator} applies in rank three. The chosen orbit
+can now occur in a weight-two type. We compute the effect of taking a
+quotient by a simple submodule at that orbit.
+
+Write \(g^\nu_{\gamma,\alpha}\) for the specialized Hall number of
+submodules of type \(\alpha\) with quotient of type \(\gamma\), and put
+\(a_\sigma=I_\sigma(\sigma)\), with \(a_\varnothing=1\). Both quantities
+are products over the orbits. Define a linear map from rational-valued
+functions on weight-two types to those on weight-\(r\) types by
+\[
+ (T_\alpha f)(\nu)
+     =a_\alpha\sum_{|\gamma|=2}g^\nu_{\gamma,\alpha}f(\gamma).
+\]
+It satisfies
+\begin{equation}\label{eq:upper-transfer}
+ T_\alpha I_\sigma
+   =\sum_{|\kappa|=d+|\sigma|}
+       g^\kappa_{\sigma,\alpha}
+       \frac{a_\alpha a_\sigma}{a_\kappa} I_\kappa
+       \qquad (|\sigma|\le2).
+\end{equation}
+To verify the local formula at a positive field size, choose a submodule
+\(B\) of type \(\alpha\) in the ambient module, then an injection of
+type \(\sigma\) into its quotient by \(B\). Let \(K\) be the inverse
+image of this injection's image. If \(K\) has type \(\kappa\), its
+number of choices is \(I_\kappa(\nu)/a_\kappa\). There are
+\(g^\kappa_{\sigma,\alpha}\) choices of \(B\) in \(K\), then
+\(a_\sigma\) isomorphisms onto \(K/B\). This computes the same count
+in the opposite order. The resulting rational-function identities at
+each orbit specialize at \(X_O=(-q)^{|O|}\), where the automorphism
+counts are nonzero. Multiplying them gives \eqref{eq:upper-transfer}.
+
+If the orbit of \(\alpha\) is absent from \(\sigma\), the only term is
+\(I_{\alpha\oplus\sigma}\) with coefficient one. This includes
+\(T_\alpha I_\varnothing=I_\alpha\). On a shared orbit write
+\(X=(-q)^d\) and suppress its label. For the types in
+\eqref{eq:upper-two}, the local part of \(\sigma\) there can only be
+\(J_1\) or \(J_2\). In rank three the other scalar in a mixed type
+\(\alpha\oplus b\) remains unchanged. In rank four the sole shared
+type is \(\sigma=\alpha\). The local terms of
+\eqref{eq:upper-transfer} are
+\[
+\begin{array}{ccrc}
+ \sigma & \kappa & g^\kappa_{\sigma,J_1}&
+           g^\kappa_{\sigma,J_1}a_{J_1}a_\sigma/a_\kappa\\ \hline
+ J_1 & J_2             &1   &(X-1)/X\\
+ J_1 & J_1^{\oplus2}   &X+1 &1/X\\
+ J_2 & J_3             &1   &(X-1)/X\\
+ J_2 & J_2\oplus J_1   &X   &1/X
+\end{array}
+\]
+For the last row, all but the image line of the nilpotent operator
+among its \(X+1\) kernel lines give quotient \(J_2\).
+The automorphism polynomials used here are
+\(a_{J_k}=X^{k-1}(X-1)\),
+\(a_{J_1^{\oplus2}}=X(X-1)^2(X+1)\), and
+\(a_{J_2\oplus J_1}=X^3(X-1)^2\).
+
+The coefficients for each \(\sigma\) sum to one.
+Put \(D=|X|=q^d\). Then \(D T_\alpha I_\sigma\) is an integral
+combination of injections of weight \(d+|\sigma|\) with coefficient
+sum \(D\). Applying \(D T_\alpha\) to \eqref{eq:upper-two} gives an
+identity in the stable lattice. In the quotient, its term of weight
+\(r-2\) vanishes, its \(q+1\) terms of weight \(r-1\) each contribute
+\(-Dx\) with their signs, and its \(q(q+1)\) terms of weight \(r\)
+each contribute \(-Dx\) on the right. Hence \(Dmx=0\). This proves
+the upper bounds \(q(q^2-1)\) and \(q^2(q^2-1)\), respectively.
+
+In rank four one can also record the correction to the split lift
+explicitly. Set \(P=\alpha\), \(X=q^2\), and
+\[
+ F=mI_P-\sum_{a\in A}I_{P\oplus a}
+            -\sum_{\sigma\in\mathcal T}I_{P\oplus\sigma}.
+\]
+Only \(\sigma=P\) meets the chosen orbit. The first two rows of the
+local table give
+\[
+ XF=(X-1)\bigl(I_{J_2(P)}-I_{P^{\oplus2}}\bigr).
+\]
+The two injections on the right have the same boundary image. Thus the
+factor \(q^2\) clears precisely the shared-orbit correction in this
+relation. For \(q=2\) in ranks three and four the direct integer
+certificates of the earlier \(U_r(2)\) paper give orders \(6\) and
+\(12\), respectively. Section~\ref{sec:checks} identifies those
+certificates and their verification.

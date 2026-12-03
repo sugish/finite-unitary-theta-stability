@@ -1,24 +1,32 @@
 # Integral stability for finite unitary theta lifts
 
-Which combinations of character values can be recovered from a theta lift? For the full finite unitary groups $`U_r(2)`$ and $`U_n(2)`$, every source class value can be recovered from the lifted character when $`n\ge 2r`$. The coefficients are integers and work for every ordinary complex character of $`U_r(2)`$.
+Which integer combinations of character values can be recovered from a single finite unitary theta lift? For $U_r(q)$ over $\mathbb F_{q^2}$, every value is recoverable at target rank $n\ge2r$. At $n=2r-1$ all differences of two values are still recoverable. The table gives the quotient of the stable Weil-column lattice by the columns available at that boundary.
 
-[Read the paper (PDF)](paper/integral-unitary-recovery.pdf) · [Zenodo DOI 10.5281/zenodo.24745897](https://doi.org/10.5281/zenodo.24745897) · [LaTeX source](paper/integral-unitary-recovery.tex) · [日本語の概要](#japanese-summary)
+[Read the all-prime-powers paper (PDF)](paper/unitary-boundary-all-q.pdf) · [LaTeX source](paper/unitary-boundary-all-q.tex) · [Theorem and recovery criterion](boundary-all-q.md#boundary-theorem)
 
-**One rank before stability**, at $`n=2r-1`$ with $`r\ge2`$, the answer depends only on the sum of the coefficients. Write $`\chi(C)`$ for the value on a source conjugacy class $`C`$. An integer combination $`\sum_C a_C\chi(C)`$ can be recovered as an integer combination of target class values, with the same coefficients for every $`\chi`$, **if and only if $`D_r`$ divides $`\sum_C a_C`$**.
+| Source rank | 1 | 2 | 3 | 4 | Every $r\ge5$ |
+|---|---:|---:|---:|---:|---:|
+| Cyclic quotient, given by its order | Infinite | $q^2-1$ | $q(q^2-1)$ | $q^2(q^2-1)$ | $q^2-1$ |
+| Example at $q=2$ | Infinite | 3 | 6 | 12 | 3 |
 
-| Source rank $`r`$ | 2 | 3 | 4 | Every $`r\ge5`$ |
-|---|---:|---:|---:|---:|
-| Divisor $`D_r`$ | 3 | 6 | 12 | 3 |
+For $r\ge2$, an integer combination $\sum_C a_C\chi(g_C)$ is recoverable with the same coefficients for every character exactly when the order in the table divides $\sum_C a_C$. At $r=1$ the condition is $\sum_C a_C=0$. For example, at $U_4(4)\times U_7(4)$ the least positive multiplier for any individual class value is **240**. The direct computation below reconstructs this quotient from integer Weil columns.
 
-For example, in a lift from $`U_4(2)`$ to $`U_7(2)`$, the coefficients of $`\chi(C)-\chi(C')`$ sum to zero, so every such difference is recoverable. For a single class $`C`$, the least positive multiplier that works is 12. Moving the target to $`U_8(2)`$ recovers each $`\chi(C)`$ itself. [Boundary criterion and proof (fixed version)](https://github.com/sugish/finite-unitary-theta-stability/blob/1d1d5e4a9fdd5b9fd4f73e25436eca33aa7a1f4d/boundary-index.md#which-character-values-can-be-recovered-at-the-boundary) · [Stable recovery](proof.md) · [Reproduce the rank-two example](#reproduce-the-computations)
+The same rank-two identity explains the two exceptional factors. In ranks three and four the orbit used to lift it can meet the original type. The two Hall coefficients on that orbit have denominator $q$ or $q^2$. Integer congruences show these factors are necessary even over extension fields. [Rank two](rank-two-all-q.md) · [Rank three](rank-three-all-q.md) · [Rank four](rank-four-all-q.md) · [All ranks from five](high-rank-all-q.md)
 
-## Extending the boundary theorem to all prime powers
+The December 1 preprint treats $q=2$. [Earlier paper (PDF)](paper/integral-unitary-recovery.pdf) · [Zenodo DOI 10.5281/zenodo.24745897](https://doi.org/10.5281/zenodo.24745897)
 
-For every prime power $q$, in source rank $r=2$ and every $r\ge5$, the integer quotient of the stable Weil columns by the columns available at $2r-1$ is cyclic of order $q^2-1$. Thus every difference of two source character values is recoverable via the lift, and the least positive multiplier for recovering one value is $q^2-1$. The proof is a research supplement to the December 1 preprint. [Theorem and recovery criterion](boundary-all-q.md#boundary-theorem) · [Rank-two proof](rank-two-all-q.md) · [High-rank proof](high-rank-all-q.md)
+## How to check the classification
 
-At rank four the quotient is cyclic of order $q^2(q^2-1)$. Two source types on the same degree-two orbit account for the change in the annihilating relation. Congruences on the stable lattice prove that the entire factor $q^2$ is necessary. [Rank-four theorem](rank-four-all-q.md) · [Symbolic congruence check](test/rank-four-congruences.py) · [Independent computations of the exceptional quotients](test/exceptional-all-q.py)
+From the repository root, Python 3.10 or newer can reproduce the exceptional ranks using only the standard library.
 
-At rank three the cyclic order is $q(q^2-1)$. Lifting the same identity over a scalar orbit introduces a denominator $q$. Evaluation on a regular Jordan block detects that factor for every prime power, including extension fields. [Rank-three theorem](rank-three-all-q.md) · [Hall transfer and detector checks](test/rank-three-transfer.py)
+```sh
+python -B -S test/exceptional-boundary.py 3 4
+python -B -S test/exceptional-all-q.py
+python -B -S test/rank-three-transfer.py
+python -B -S test/rank-four-congruences.py
+```
+
+The first two commands compute or verify the relative integer lattices. The last two check the local identities in the proofs. For $U_4(4)$ the second command covers all 31,885 rank-seven target types and all 128,290 rank-eight types, and checks that a rank-three column has order 240. [Integral quotient verifier](test/exceptional-all-q.py) · [Rank-four symbolic verification](test/rank-four-congruences.py) · [Scope of the literature comparison](prior-work.md#the-fixed-rank-quotient-for-all-prime-powers)
 
 Run `python -B -S test/all-q-boundary.py --high-rank` to reconstruct the integer quotients from all target columns for $r=2$, $q=2,3,4,5$ and for $r=5$, $q=2$. A second check, `python -B -S test/all-q-high-weights.py`, evaluates the identities used in the proof on 9,976 class types, including odd and nonprime field sizes. [Integer lattice verification](test/all-q-boundary.py) · [High-rank identities and expected output](high-rank-all-q.md#finite-checks-of-the-two-identities)
 
@@ -38,11 +46,9 @@ Keep the source $`U_6(2)`$ fixed and lower the target rank $`n`$ from 12 to 10. 
 
 Guralnick, Larsen and Tiep describe irreducible characters by level and express a Lusztig induction of the regular character as a polynomial in the normalized Weil character. Thiem and Vinroot give the class parameters and centralizer orders used here. The question in this note fixes the target rank and asks for integral coefficients that recover a specified source evaluation. Whether an earlier integral Hall-algebra formula already implies the boundary criterion is open. [Guralnick–Larsen–Tiep, Theorem 1.1 and published Propositions 3.5–3.7](https://doi.org/10.1017/fmp.2019.9) · [Thiem–Vinroot, Proposition 3.1](https://www.math.wm.edu/~vinroot/charunitary.pdf#page=6) · [Literature comparison and question for specialists](prior-work.md#does-the-hall-calculation-already-give-the-boundary-quotient)
 
-The paper asks whether an existing integral Hall identity identifies the kernel of the rank-$`(2r-1)`$ congruence. Its two ingredients for $`r\ge5`$ are an integer-valued difference of group averages which detects index three, and a rank-two identity which gives the matching upper bound. [Comparison and question for specialists](prior-work.md#does-the-hall-calculation-already-give-the-boundary-quotient)
+For $r\ge5$, a difference of two group averages detects $q^2-1$ and lifting an identity from rank two gives the matching upper bound. For ranks three and four, integral relations additionally detect $p^f$ and $p^{2f}$, where $q=p^f$. Is there an earlier fixed-target Hall identity that also gives these full powers in the relative integer lattice? [Comparison for all prime powers](prior-work.md#the-fixed-rank-quotient-for-all-prime-powers) · [Question for specialists about the earlier paper](prior-work.md#does-the-hall-calculation-already-give-the-boundary-quotient)
 
-At the boundary the quotient of the stable column lattice by the columns available at rank $`2r-1`$ is cyclic, of order $`D_r`$ for $`r\ge2`$ and infinite at $`r=1`$. The proof shows that the evaluation at every source class gives the same generator in the quotient after the centralizer normalization. Integer certificates give the exceptional indices in ranks three and four. [Boundary theorem](boundary-index.md) · [Exceptional-rank certificates](boundary-index.md#integer-certificates-for-the-exceptional-ranks)
-
-## Results
+## Further results for the field size two
 
 Let $`L_{r,s}`$ be the integer span of the columns of the unitary Weil character for the tensor pair $`U_r(2)\times U_s(2)`$. A column fixes one target element and varies the source element. Include the trivial target of rank zero.
 
@@ -67,7 +73,7 @@ uv run tools/boundary-index.py 2
 uv run test/boundary-certificate.py 2
 ```
 
-To check the four entries in the table at ranks two through five, pass `2 3 4 5` to either command. Passing `6` gives a further check with expected index 3. The proof for all $`r\ge5`$ is in the [boundary theorem](boundary-index.md).
+To check the $q=2$ entries at ranks two through five, pass `2 3 4 5` to either command. Passing `6` gives a further check with expected index 3. [Boundary proof at field size two](boundary-index.md)
 
 Lean 4.33.1 checks the identity on the nine rank-two classes, the deduction of $`3x=0`$ from the stated column relations, and the modular arithmetic of the detector. The written proof supplies those column relations, the Hall average formula and their interpretation for the unitary groups. [Lean source](lean/Boundary.lean) · [Mathematical proof](boundary-index.md)
 
@@ -97,7 +103,9 @@ The stable theorem supplies generators from target ranks 0 through 6. The script
 
 ## Project history and review
 
-For the unified account, cite Hiroki Sugishita, *Integral recovery of character values at the boundary of finite unitary theta lifts*, research manuscript dated 1 December 2026. [Paper](paper/integral-unitary-recovery.pdf) · [Source](paper/integral-unitary-recovery.tex). The tagged release records the cyclic boundary quotient in all ranks. The later fixed version includes the criterion for individual evaluations and their integer combinations. [Boundary-index release](https://github.com/sugish/finite-unitary-theta-stability/releases/tag/boundary-index-v1.0.0) · [Class-value criterion](https://github.com/sugish/finite-unitary-theta-stability/blob/1d1d5e4a9fdd5b9fd4f73e25436eca33aa7a1f4d/boundary-index.md#which-character-values-can-be-recovered-at-the-boundary)
+For the all-prime-powers result, cite Hiroki Sugishita, *The integral boundary of finite unitary theta lifts over every finite field*, 3 December 2026, with the repository revision consulted. To rebuild the paper, run `tectonic paper/unitary-boundary-all-q.tex` from the repository root. [Manuscript](paper/unitary-boundary-all-q.pdf) · [Source and bibliography](paper/unitary-boundary-all-q.tex)
+
+For the December 1 preprint on $q=2$, cite Hiroki Sugishita, *Integral recovery of character values at the boundary of finite unitary theta lifts*, research manuscript dated 1 December 2026. [Paper](paper/integral-unitary-recovery.pdf) · [Source](paper/integral-unitary-recovery.tex). The tagged release records the cyclic boundary quotient in all ranks. The later fixed version includes the criterion for individual evaluations and their integer combinations. [Boundary-index release](https://github.com/sugish/finite-unitary-theta-stability/releases/tag/boundary-index-v1.0.0) · [Class-value criterion](https://github.com/sugish/finite-unitary-theta-stability/blob/1d1d5e4a9fdd5b9fd4f73e25436eca33aa7a1f4d/boundary-index.md#which-character-values-can-be-recovered-at-the-boundary)
 
 The earlier two- and three-lift examples motivated the four-lift calculation. The note and verification programs were developed with AI assistance. External review is welcome, especially a reference establishing the integral recovery theorem or a correction to a specific proof step. [Earlier computational note](https://github.com/sugish/cubic-lattice-oscillations/blob/v0.1/finite/README.md) · [Issue tracker](https://github.com/sugish/finite-unitary-theta-stability/issues)
 
@@ -105,12 +113,4 @@ The earlier two- and three-lift examples motivated the four-lift calculation. Th
 
 ## Japanese summary
 
-[統合論文（英語PDF）](paper/integral-unitary-recovery.pdf)・[LaTeX原稿](paper/integral-unitary-recovery.tex)
-
-続稿では、すべての素数冪 $q$ について、階数 $r=2$ とすべての $r\ge5$ で、安定直前の整数商が位数 $q^2-1$ の巡回群になることを示しました。したがって二つの指標値の差は整数係数で復元でき、単独の値を復元するのに必要な最小の正の倍率は $q^2-1$ です。[一般の定理と証明](boundary-all-q.md#boundary-theorem)
-
-有限ユニタリ群 $`U_r(2)`$ から $`U_n(2)`$ へのテータ持ち上げで、元の共役類の指標値をどこまで復元できるでしょうか。$`n\ge2r`$ では、どの通常指標にも共通の整数係数を使い、各共役類の値を復元できます。一段手前の $`n=2r-1`$、$`r\ge2`$ では、$`\sum_C a_C\chi(C)`$ をそのように復元できる必要十分条件は $`D_r`$ が $`\sum_Ca_C`$ を割り切ることです。$`D_r`$ は $`r=2,3,4`$ で順に $`3,6,12`$、すべての $`r\ge5`$ で $`3`$ です。[境界での復元条件と証明](https://github.com/sugish/finite-unitary-theta-stability/blob/1d1d5e4a9fdd5b9fd4f73e25436eca33aa7a1f4d/boundary-index.md#which-character-values-can-be-recovered-at-the-boundary) · [安定範囲の証明](proof.md)
-
-例えば $`U_4(2)`$ から $`U_7(2)`$ への持ち上げでは、任意の差 $`\chi(C)-\chi(C')`$ を復元でき、単独の値を復元するための最小の正の倍率は12です。整数係数の境界商と既存の Hall 代数の公式との関係について、先行文献との照合を続けています。[先行研究との比較](prior-work.md#does-the-hall-calculation-already-give-the-boundary-quotient) · [階数2の再現手順](#reproduce-the-computations)
-
-入力を $`U_6(2)`$ に固定すると、安定な列格子を標的の列格子で割った商は、標的階数12では自明、11では $`\mathbf Z/3`$ です。この二行は一般定理から従います。階数10では全7,020標的共役類から商を計算すると $`\mathbf Z/3\oplus(\mathbf Z/6)^2`$ になり、指数は108です。[三つの階数の比較表](#three-targets-for-the-same-source) · [階数10の計算と期待出力](#rank-six-replay)
+すべての素数冪 $q$ について、有限ユニタリ群のテータ持ち上げが安定する一段手前で、元の指標値のどの整数結合を復元できるかを決定しました。2個の指標値の差は常に復元できます。単独の値に必要な最小の正の倍率は、階数2と5以上では $q^2-1$、階数3では $q(q^2-1)$、階数4では $q^2(q^2-1)$ です。階数1では係数の和がゼロであることが必要十分です。[統合論文（英語PDF）](paper/unitary-boundary-all-q.pdf) · [階数4の証明](rank-four-all-q.md)
