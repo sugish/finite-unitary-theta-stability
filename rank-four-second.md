@@ -74,3 +74,15 @@ Run `python -B -S test/rank-four-second.py` from the repository root. Only the P
 | 4 | 470 | 7,900 and 128,290 | 796,262,400,000 | $240,240,240,240,240$ |
 
 The program constructs bases of the two integral column lattices, uses symmetries of equal-degree labels to check the full target spans, and computes the relative index. It verifies that the proposed generators span modulo the boundary and have orders dividing $D$. The index $D^{q+1}$ then identifies all the invariant factors. For each source class it also tests the predicted normalized indicator against the actual boundary lattice. The case $q=2$ supplies a finite part of the proof. The cases $q=3,4$ check both the general presentation and the class formula independently. [Integer verifier](test/rank-four-second.py)
+
+## Apply the criterion
+
+The calculator takes one term per source class, with an integer coefficient and the dimensions of its scalar eigenspaces. Use the same labels across terms. Write `none` for a class with no scalar eigenvalues. For example, these commands give least multipliers 24, 240 and 1, respectively.
+
+```sh
+python -B -S tools/second-boundary-recovery.py 4 3 --term 1 a=1,b=1,c=1,d=1
+python -B -S tools/second-boundary-recovery.py 4 4 --term 1 none
+python -B -S tools/second-boundary-recovery.py 4 3 --term 1 a=1,b=1 --term -1 a=1,b=1
+```
+
+The last line applies to the difference between the two distinct classes in the example above. The program takes eigenspace dimensions as input and assumes each profile comes from an actual class. The integer verifier compares the calculator with the Weil-column lattice for all 718 source classes above and three combinations per field. It tests the reported multiplier for membership and divides it by each of its prime factors to check minimality. [Recovery calculator](tools/second-boundary-recovery.py)
