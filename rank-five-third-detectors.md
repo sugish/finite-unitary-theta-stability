@@ -25,7 +25,7 @@ There are \(m^2\) displayed factors. In rank five a further calculation below im
  \oplus\ (\mathbb Z/(qM))^{(q-2)(q+1)/2}.
 \]
 
-For \(q=2\) these nine factors have orders \(30,12,\ldots,12\). The actual group has a further factor of three in its order.
+For \(q>2\) a two-orbit certificate raises all the remaining degree-two factors from \(qM\) to \(q^2M\). For \(q=2\) there are no degree-two orbits, and the resulting nine factors have orders \(30,12,\ldots,12\). The actual group then has a further factor of three in its order. [Single-orbit certificate and strengthened rank-five bound](rank-five-third-local-mark.md)
 
 ## Pure removal of a submodule of weight two
 

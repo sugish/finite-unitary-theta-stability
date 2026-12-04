@@ -99,6 +99,28 @@ Let \(\mathcal T\) denote the nonscalar types of weight two, omitting only the s
 
 Here \(|\mathcal T|=qm\), and \(\sum_{\sigma\in\mathcal T}\beta_a(\sigma)=m\) for every \(a\). In \(Q\) the left side equals \((M+m)u=qm\,u\). By the definition of \(z_\sigma\) the right side equals \(-qm\,x-m\sum_a y_a-\sum_{\sigma\in\mathcal T}z_\sigma\). Substitution of the first generator relation gives the asserted second relation. This evaluation uses only the lower-weight calculations, so both sum relations hold also when \(r=5,q=2\).
 
+<a id="minimum-generator-count"></a>
+
+### The exact minimum number of generators
+
+**Corollary.** The least number of generators of \(S_r/L_{r,2r-3}\) is exactly \((q+1)^2\) for every \(r\ge5\). For each prime \(\ell\mid q^2-1\), its reduction modulo \(\ell\) has dimension \((q+1)^2\). At \(r=5\) this dimension holds also in the defining characteristic.
+
+Put \(A_\mu=[I_P I_\mu]=-x-\sum_a\beta_a(\mu)y_a-z_\mu\). For every \(a\) there is an additional integral identity on the rank-two source,
+
+\[
+ qm I_a=-m I_{J_2(a)}+I_{a\oplus a}
+                     -q\sum_{b\ne a} I_{a\oplus b}.
+\]
+
+At a top type \(\mu\) the required coefficient is \(qm(-m)\beta_a(\mu)/I_\mu(\mu)\). It vanishes outside the three displayed families. Their positive centralizer orders are \(qm,\ qmM,\ m^2\), respectively, and their simple-line counts are \(1,\ 1-q,\ 1\). These give exactly the displayed coefficients. Multiply this identity by \(I_P\), whose support has a residual source of rank two, and use \([I_P I_a]=-u\). This gives
+
+\[
+ A_{a\oplus a}=-qm\,u+m A_{J_2(a)}
+                         +q\sum_{b\ne a}A_{a\oplus b}.
+\]
+
+Thus each \(z_{a\oplus a}\) is eliminated integrally with coefficient one. Neither of the two original sum relations involves any of these double indices. They eliminate one \(y_a\) and one of the remaining \(z_\mu\), leaving \(2+m+m^2-m-2=m^2\) generators. At \(r=5,q=2\) the [direct calculation](test/rank-five-third.py) supplies the same upper bound. Conversely, the [independent marked coordinates and the two unmarked coordinates](rank-five-third-detectors.md) give \(m^2\) cyclic factors, all of order divisible by \(M\), in a quotient. Reducing this surjection modulo any prime dividing \(M\) proves both optimality and the dimension assertion. In rank five the strengthened lower bound there has all \(m^2\) orders divisible by \(q\), so it gives the defining-characteristic dimension as well.
+
 <a id="restriction-and-degree-two-marks"></a>
 
 ## Independent restriction and degree-two orbit coordinates
@@ -133,7 +155,7 @@ Multiplying by \(c_{J_j(H)}\) adds \(j\) to the local target size; modulo \(q^2\
 
 For a type \(\tau\), its simple-line count at \(H\) is \(B_{\tau H}\equiv\mathbf1_{\tau_H\ne\varnothing}\pmod{q^2}\), and similarly for \(K\). Define \(W_i(h)=\sum_{|\tau|=i}B_{h\tau}(B_{\tau H}-B_{\tau K})\). The displayed coefficient, multiplied by \((-1)^{r-1}\), is \(W_{r-1}(h)-W_r(h)\) modulo \(q^2\). At boundary weight \(2r-3\) these flag sums agree integrally, since their remaining submodules inside a quotient by the weight-two mark have complementary weights \(r-3,r-2\) in \(2r-5\). This gives a homomorphism on the actual quotient.
 
-**Compatibility and the joint lower bound.** The pure weight-two transfer for the array \(\mathbf1_H-\mathbf1_K\) in the linked construction has zero scalar-double corrections and gives the very same integer \(W_{r-1}(h)-W_r(h)\) modulo \(d_{r-2}\), by counting the marked submodule first. Thus reducing this integer modulo \(\operatorname{lcm}(d_{r-2},q^2)\) descends to the quotient: every relation gives zero modulo both moduli, which need not be coprime. Each marked witness \(Y_H\) has one weight-two submodule of type \(H\) and no other such type, interpreted by linearity. Keep the original coordinates for mixed and scalar-Jordan marks. Among the previously used residual coordinates indexed by degree-two orbits, keep the row for one \(K\) relative to the old base, and replace the other \(k-1\) rows by the differences \(H-K\), now with the larger modulus. On their witnesses the matrix is triangular with a unit on each diagonal: assign the coordinate at \(K\) first and correct each difference using \(Y_H\). These replacements preserve joint surjectivity with the other marked coordinates, as in the linked witness proof. The restriction and four-dimensional mean coordinates can then be adjusted independently by \(u,x\) as above. This yields the displayed group, which has \((q+1)^2\) cyclic factors.
+**Compatibility and the joint lower bound.** The pure weight-two transfer for the array \(\mathbf1_H-\mathbf1_K\) in the linked construction has zero scalar-double corrections and gives the very same integer \(W_{r-1}(h)-W_r(h)\) modulo \(d_{r-2}\), by counting the marked submodule first. Thus reducing this integer modulo \(\operatorname{lcm}(d_{r-2},q^2)\) descends to the quotient: every relation gives zero modulo both moduli, which need not be coprime. Each marked witness \(Y_H\) has one weight-two submodule of type \(H\) and no other such type, interpreted by linearity. Keep the original coordinates for mixed and scalar-Jordan marks. If \(k>0\), among the previously used residual coordinates indexed by degree-two orbits keep the row for one \(K\) relative to the old base, and replace the other \(k-1\) rows by the differences \(H-K\), now with the larger modulus. At \(q=2\) there are no such orbits and this replacement is empty. On the new witnesses the matrix is triangular with a unit on each diagonal: assign the coordinate at \(K\) first and correct each difference using \(Y_H\). These replacements preserve joint surjectivity with the other marked coordinates, as in the linked witness proof. The restriction and four-dimensional mean coordinates can then be adjusted independently by \(u,x\) as above. This yields the displayed group, which has \((q+1)^2\) cyclic factors. The same replacements apply to the stronger rank-five surjection in the linked note, preserving its modulus \(q(q^4-1)\) and its enhanced mixed-pair coordinates.
 
 <a id="rank-five-primes-away-from-qm"></a>
 
@@ -192,3 +214,110 @@ Take a simple degree-four orbit, and then \(J_4(a)\) at each scalar, to obtain \
 At weight three it remains that \(\sum_\mu B_{\lambda\mu}z_\mu=-\sum_a\beta_a(\lambda)y_a\). For \(q>2\), there is a simple degree-two orbit \(H\). Taking \(H\oplus b\) shows that every \(y_b\) has a common value \(y\) and \(z_H=-y\) for every such orbit. The choices \(J_3(a)\), \(J_2(a)\oplus b\) with \(b\ne a\), and \(J_2(a)\oplus a\), successively give \(z_{J_2(a)}=z_{a\oplus b}=z_{a\oplus a}=-y\). For the last step, at the scalar parameter \(X=-q\) the two-box counts are \(X\) for \(J_2(a)\) and one for \(a\oplus a\), and the line count is \(1+X\). The rank-two class equation gives \(P=-y\sum_{\mu}1/c_\mu=-y\). Hence all the \(y_a,z_\mu\) vanish, \(W=x\) is constant, and \(u=-x\). A character is therefore determined by \(x\).
 
 If \(d>5\), then \(\Delta=0\) and the constant column, killed by \(\chi\), gives \(x=0\). If \(d=5\), then \(\Delta\) kills the weight-one injections, on which \(\chi\) vanishes and \(\langle x,J_a\rangle=x\); again \(x=0\). If \(d=3\), then \(\chi(J_\lambda)=x=\langle x,J_\lambda\rangle\) for every weight-two type. The images of those injections generate the residual quotient, so \(\Delta=0\) and the constant column gives \(x=0\). In the remaining case \(d=4\), \(L\Delta=0\); evaluation at the constant column gives \(Lx=0\). The common coordinate modulo \(q^4-1\) attains this bound. Thus the \(\ell\)-primary character group is cyclic of exactly the asserted order, and so is the \(\ell\)-primary part of the quotient.
+
+<a id="all-ranks-primes-away-from-qm"></a>
+
+## The same cyclic factor in every higher rank
+
+**Theorem.** In every rank \(r\ge6\), the part of \(S_r/L_{r,2r-3}\) at primes \(\ell\nmid qM\) is the same cyclic group of order \(C_0=(q^2+1)/\gcd(2,q^2+1)\) as in rank five. Each positive normalized source indicator is a generator of this cyclic group; in the four-dimensional mean coordinate they all have value one. Thus the part of the least multiplier prime to \(qM\) equals \(C_0/\gcd(C_0,\sum_C n_C)\) in these ranks as well.
+
+**A transfer with kernel \(\lambda\).** Let \(k=r-|\lambda|\). Use the normalized Hall transfer from functions on the rank-\(k\) source to functions on the rank-\(r\) source, with
+
+\[
+ (T_\lambda f)(\nu)=a_\lambda\sum_\gamma g^\nu_{\gamma,\lambda} f(\gamma),
+ \qquad
+ T_\lambda I_\sigma=\sum_\kappa
+ g^\kappa_{\sigma,\lambda}\frac{a_\sigma a_\lambda}{a_\kappa}I_\kappa,
+ \qquad a_\lambda=I_\lambda(\lambda).
+\]
+
+Indeed one first chooses the preimage of an injection into the quotient by a submodule of type \(\lambda\). This gives the second formula before signed specialization. Its coefficients are \(\ell\)-integral for \(\ell\nmid q\). At a positive local field size \(X\) the Riedtmann counting argument gives
+
+\[
+ X^{\dim\operatorname{Hom}(\sigma,\lambda)}
+ g^\kappa_{\sigma,\lambda}(X)
+        \frac{a_\sigma(X)a_\lambda(X)}{a_\kappa(X)}
+ =\#\big\{\text{extension classes of }\sigma\text{ by }\lambda
+                      \text{ with middle type }\kappa\big\}.
+\]
+
+In fact there are \(g^\kappa_{\sigma,\lambda}a_\sigma a_\lambda\) labeled exact sequences with this middle term, and changing middle coordinates has stabilizer \(\operatorname{Hom}(\sigma,\lambda)\). On the left the numerator is an integer polynomial and \(a_\kappa(X)\) is monic. Polynomial division leaves a proper fraction tending to zero at arbitrarily large positive prime powers. The fraction is an integer there by the count, so its numerator is identically zero. Specialization thus introduces only powers of the orbit parameter in the denominator. Products over all orbits prove the assertion. In addition \(T_\lambda1=I_\lambda\), and \(T_\lambda\) sends a weight-\(j\) injection to a combination of injections of weight \(r-k+j\).
+
+Let \(\mathcal T_r\) denote the \(\mathbb Z_\ell\)-span of the normalized top indicators. Use \(d=\operatorname{ord}_\ell(-q)\ge3\). We need three consequences of the transfer:
+
+1. If \(k<d\), then \(I_\lambda\in\mathcal T_r\). In rank \(k\) every centralizer is an \(\ell\)-unit, so the constant function belongs to \(\mathcal T_k\). Transfer it.
+2. If \(k=d=4\) and \(L=\ell^{v_\ell(q^4-1)}\), then \(L I_\lambda\in\mathcal T_r\). In rank four every centralizer has \(\ell\)-part dividing \(L\), by the automorphism formula, so \(L\cdot1\in\mathcal T_4\).
+3. If \(k=4,d=3\), then \(I_\lambda\) belongs to the sum of \(\mathcal T_r\) and the \(\mathbb Z_\ell\)-span of the injections of weight \(r-3\). Indeed on the rank-four source
+   \[
+   1+\frac1m\sum_{a\in A}I_a\ \in\ \mathcal T_4.
+   \]
+   The only nonunit centralizers contain one packet of three dimensions as in the preceding rank-five proof. Their \(\ell\)-part is exactly \(\ell^{v_\ell((-q)^3-1)}\). Remove the packet; the remaining scalar \(b\) contributes \(I_b=-m\) and all other \(I_a=0\) modulo that power. Since \(m\) is a unit, the displayed function is divisible on each class by the \(\ell\)-part of its centralizer. Transfer this relation.
+
+**The character calculation.** Normalize the generator values by the common sign \((-1)^{r+1}\); thus \(x,u,y_a,z_\mu\) in this calculation are that sign times the character on the four families. With \(W,\Delta,T_0,T_a,P\) as in the rank-five proof, the top injection row again says that \(\Delta\) kills \(\mathcal T_r\). By point 1 it vanishes on injections of weights \(r-2,r-1\). At the former weight the Gram sum (3) is untruncated, and at the latter it drops only the empty intersection with a weight-two input. The desired values of \(\chi(J_\lambda)\) in those weights are respectively \(-u-\sum_a\beta_a(\lambda)y_a\) and \(-u+\sum_\mu B_{\lambda\mu}z_\mu\). The same equations as before give \(T_0=-u,\ P=T_a=0\) (use a simple of each weight and \(J_{r-1}(a)\)), and
+
+\[
+ \sum_{|\mu|=2} B_{\lambda\mu}z_\mu=-\sum_a\beta_a(\lambda)y_a
+                      \qquad (|\lambda|=r-2).
+\]
+
+Take \(\lambda\) to be a simple of degree \(r-3\) plus \(a\). It has just one scalar line and no weight-two submodule, proving \(y_a=0\). If \(r\ge7\), adjoining a simple of degree \(r-4\ge3\) to each \(\mu\) gives \(z_\mu=0\). In rank six take \(J_4(a)\), then \(J_3(a)\oplus b\) (\(b\ne a\)), then \(J_3(a)\oplus a\); these successively force the coordinates for \(J_2(a),a\oplus b,a^{\oplus2}\) to vanish. In the third test the semisimple plane is unique. Finally \(H\oplus a^{\oplus2}\) kills the coordinate for any simple degree-two orbit \(H\); at \(q=2\) this set is empty. Consequently \(W=x\), \(u=-x\), and the character is determined by \(x\).
+
+For \(|\lambda|=r-3\), \(\chi(J_\lambda)=x=\langle x,J_\lambda\rangle\), so \(\Delta(J_\lambda)=0\). In weight \(r-4\) the desired value is zero, whereas the constant pairing is \(x\). Point 1 therefore forces \(x=0\) if \(d>4\); point 3 forces the same conclusion for \(d=3\). Point 2 forces \(Lx=0\) if \(d=4\). The surjective four-dimensional mean coordinate realizes the remaining bound. Its value on a normalized top indicator is one by triangularity, proving also the assertion for integral combinations of class values.
+
+<a id="rank-five-defining-upper"></a>
+
+## The defining-characteristic group in rank five
+
+**Theorem.** Let \(q=p^f\). The \(p\)-primary part of \(S_5/L_{5,7}\) is isomorphic to
+\[
+ \mathbb Z/q\ \oplus\ (\mathbb Z/q^2)^{m^2-1}.
+\]
+The image of \(x\) in the \(p\)-primary part has order \(q\). For \(q=2\) the [integer verification](test/rank-five-third.py) gives the result. For \(q>2\), the [marked lower bound](rank-five-third-detectors.md) and its [single-orbit certificate](rank-five-third-local-mark.md) give a quotient with the stated \(p\)-primary factors: one factor comes from the modulus \(q(q^4-1)\) and each of the other \(m^2-1\) moduli is \(q^2M\). It remains to prove the matching upper bound; equality of orders then gives the isomorphism.
+
+**Transferring the rank-two identity.** Use the transfer just defined, now with a kernel \(\alpha\) of weight three. For its application to \(I_\sigma\) let \(\mathcal E_{\alpha,\sigma}\) denote summation against the transfer coefficients on middle types \(\kappa\). The coefficients sum to one. Their marked sums are
+\[
+\begin{aligned}
+ \mathcal E_{\alpha,\sigma}\beta_b(\kappa)&=\beta_b(\alpha)+\beta_b(\sigma),\\
+ \mathcal E_{\alpha,\sigma} B_{\kappa\mu}
+ &=B_{\alpha\mu}+B_{\sigma\mu}
+   +\sum_{b,c\in A} H^\mu_{bc}\beta_b(\alpha)\beta_c(\sigma),
+ \qquad
+ H^\mu_{bc}=m^2g^\mu_{c,b}/a_\mu .
+\end{aligned}
+\]
+Here \(|\mu|=2\), and \(g^\mu_{c,b}\) is the Hall polynomial for a simple submodule \(b\) with simple quotient \(c\). These follow from the [extension-average formula](rank-five-third-detectors.md#pure-removal-of-a-submodule-of-weight-two): divide its formula on \(I_\mu\) by \(a_\mu\). At positive field size it counts an embedding into the middle term by the kernel of its projection, the resulting embedding into the quotient, and the lifts along a uniformly chosen extension. It applies equally when the kernel and the marked input have a common orbit. For fixed \(b\), the only nonzero coefficients \(q\sum_c H^\mu_{bc}\) are \(m\) for \(J_2(b)\), \(-1\) for \(b^{\oplus2}\), and \(q\) for each mixed type \(b\oplus c\), \(c\ne b\). Indeed the relevant Hall numbers are one, \(1-q\), and one and the centralizers are \(qm,qmM,m^2\).
+
+Take \(\alpha=J_3(a)\), \(J_2(a)\oplus b\) with \(b\ne a\), or \(H\oplus b\) with \(H\) simple of degree two. On each input of the rank-two identity
+\(M I_\varnothing-\sum_c I_c=\sum_{\sigma\in\mathcal T} I_\sigma\),
+the transfer denominator divides \(q^2\). Indeed the weighted dimension \(\sum_O |O|\dim\operatorname{Hom}(\sigma_O,\alpha_O)\) is at most two on these inputs. At a scalar, a cyclic block pair contributes the smaller length; a mixed scalar input meeting both components contributes one at each. For \(H\oplus b\) the input \(H\) contributes two on its degree-two orbit, and every scalar input contributes at most one. A repeated scalar double is absent from the input set. The counting-polynomial argument for the transfer, before specializing, proves that multiplication by \(q^2\) clears these denominators, prime by prime.
+
+We record the arithmetic of the projection. Write \(N=|\mathcal T|=qm\). The unmarked contributions after transferring and taking the left side minus the right side, before the common scale \(q^2\), are \(N(u+x)\). The simple marks contribute \((M+N)\sum_b\beta_b(\alpha)y_b+m\sum_b y_b\). For each \(\mu\) the two-box coefficient is
+\[
+ (N-m)B_{\alpha\mu}+\mathbf1_{\mu\in\mathcal T}
+               +q\sum_b\beta_b(\alpha)\sum_c H^\mu_{bc}.
+\]
+Here \(\sum_{\sigma\in\mathcal T}\beta_c(\sigma)=m\), whereas \(\sum_{a\in A}\beta_c(a)=1\). The constant terms cancel by \(\sum y_b=-m(u+x)\) and \(\sum_{\mathcal T}z_\mu=m(u+x)\). Expanding the scalar-double elimination above and substituting \(\sum y_b=-m(u+x)\) gives
+\[
+ m z_{J_2(b)}-z_{b^{\oplus2}}+q\sum_{c\ne b}z_{b\oplus c}=-N y_b .
+\]
+Hence \(N-m=M\) and the weighted transfer gives an exact relation in \(Q\):
+\[
+ q^2 M\left(\sum_b\beta_b(\alpha)y_b
+                       +\sum_{|\mu|=2}B_{\alpha\mu}z_\mu\right)=0. \tag{4}
+\]
+All projected coefficients in (4) are obtained after applying the integral multiple of the transfer to the pointwise rank-two identity.
+
+Localize at \(p\), where \(m,M\) are units, and temporarily divide the group by its subgroup killed by \(q^2\). For \(J_3(a)\) equation (4) gives \(z_{J_2(a)}=-y_a\). For \(J_2(a)\oplus b\) it now gives \(z_{a\oplus b}=-y_b\). Reversing the two labels proves that every \(y_a\) has one common value \(y\). Finally \(H\oplus b\) gives \(z_H=-y\). These are all \(N\) nonscalar types. Their sum relation is \(-Ny=-my\); as \(N-m=M\) is a unit, \(y=0\). The double eliminations dispose of the remaining \(z_\mu\), and the first sum relation gives \(u+x=0\) in this temporary quotient. We have proved in the actual localized group that \(q^2 y_a=q^2z_\mu=q^2(u+x)=0\).
+
+**One long block on each orbit.** Take a target \(K\) having one block of length five on each orbit of degree at most five. This is a finite target. On every rank-five source its fixed tensor dimension is exactly five, so its column is the constant \((-q)^5\); in particular \([c_K]=0\). In its Hall expansion, \(B_{K\lambda}=1\) for types having at most one block per orbit and zero otherwise. Call such types regular. The number \(R_j\) of regular types of weight \(1\le j\le5\) is \(m q^{j-1}\), and \(R_0=1\). Indeed
+\[
+ \prod_O(1-T^{|O|})^{-1}=\frac{1+T}{1-qT}:
+\]
+the logarithmic coefficients count the \(q^k-(-1)^k\) fixed points of the \(k\)-th power of \(v\mapsto v^{-q}\), divided by \(k\). The choices in \(K\) suffice through weight five.
+
+On the regular types of weight \(j\), the sum of \(\beta_a\) is \(R_{j-1}\), since removing a box at \(a\) is a bijection from those containing it to all regular types of weight \(j-1\). For each \(\mu\in\mathcal T\) the sum of \(B_{\lambda\mu}\) is similarly \(R_{j-2}\): remove two boxes on one scalar block, one at each of two scalar blocks, or one degree-two box. The scalar double never occurs inside a regular type. In the relation \([c_K]=0\) the four coefficients of \(x,u,\sum y_a,\sum_{\mathcal T}z_\mu\) from the table are thus \(R_2-R_5,\ R_3-R_4,\ R_2-R_4,\ R_2-R_3\). Substitution of the sum relations gives
+\[
+ \big(R_2-R_5+m(R_4-R_3)\big)x+(m-1)(R_4-R_3)u=0,
+ \qquad\text{i.e.}\quad qM(x-q^2u)=0 . \tag{5}
+\]
+In the localized group, \(qx=q^3u=-q^3x\), and \(1+q^2\) is a unit. Consequently \(qx=0\) and \(q^2u=0\). The elimination down to \(m^2\) generators retains \(x\), establishing the claimed upper bound.

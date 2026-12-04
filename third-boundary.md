@@ -1,6 +1,6 @@
 # Three ranks before stability
 
-For the lift from $U_5(2)$ to $U_7(2)$, one character value can require a multiplier of 180. Two values that each require 180 can have a difference recoverable with integer coefficients. This note gives the least multiplier of **any** integral linear combination, for every prime power $q$ and every source rank $r\ge5$. The invariant factors are given by finite determinants on the source. In rank five, the part prime to $q(q^2-1)$ also has a short closed formula.
+For the lift from $U_5(2)$ to $U_7(2)$, one character value can require a multiplier of 180. Two values that each require 180 can have a difference recoverable with integer coefficients. This note gives the least multiplier of **any** integral linear combination, for every prime power $q$ and every source rank $r\ge5$. The quotient always has exactly $(q+1)^2$ nontrivial invariant factors. Their orders are given by finite determinants on the source. In every rank the part prime to $q(q^2-1)$ also has a short closed formula.
 
 ## The quotient and the recovery test
 
@@ -59,11 +59,20 @@ No term is truncated because $r\ge5$. The matrix $B$ on these types is unitriang
 
 For $r=5$, $f$ kills weights zero and one and takes one common value $x$ on the weight-two injections. Write $V=\sum w_\mu J_\mu$. In the Gram factorization above the equations at weights zero and one kill the corresponding entries of $\operatorname{diag}(c)B^{\mathsf T}w$. The equations at weight two now read $w_\mu=x/c_\mu$. Thus $\sum_{|\mu|=2}w_\mu=x$ by the class equation of $U_2(q)$. A simple degree-three orbit $P$ is disjoint from every type of weight at most two. Equation (3) gives $\langle J_P,J_\mu\rangle=1=\langle1,J_\mu\rangle$ for these types. Hence $f(J_P)=f(1)=0$, while the table gives $f(J_P)=-f(U)$, writing $f(U)$ for the value on its class. A simple degree-four orbit $D$ has the same pairings for $|\mu|\le1$ and pairing zero for $|\mu|=2$, since the combined weight exceeds five. Consequently $f(J_D)=-x$. The table gives $f(J_D)=-f(U)=0$. Thus $x=0$ and the small Gram matrix forces $V=0$. Simple orbits of both specified degrees exist for every $q\ge2$. This proves finiteness and excludes all primes outside $H$.
 
-## What simplifies in rank five?
+## Which parts have a short formula?
 
-Put $M=q^2-1$ and $C_0=(q^2+1)/\gcd(2,q^2+1)$. The part of $Q_5$ prime to $qM$ is **cyclic of order $C_0$**. On any combination with coefficients $b_C$, this part of the least multiplier is $C_0/\gcd(C_0,\sum_C b_C)$. This is a closed formula for every prime power, including extension fields. A family of independent congruences also gives at least $(q+1)^2$ nontrivial invariant factors in $Q_r$ for every $r\ge5$: the displayed cyclic quotients all have order divisible by $M$. [Rank-five local proof](rank-five-third-presentation.md#rank-five-primes-away-from-qm) · [Simultaneous coordinates](rank-five-third-presentation.md#restriction-and-degree-two-marks) · [Witnesses](rank-five-third-detectors.md)
+Put $M=q^2-1$ and $C_0=(q^2+1)/\gcd(2,q^2+1)$. For **every $r\ge5$** the part of $Q_r$ prime to $qM$ is cyclic of order $C_0$. On any combination with coefficients $b_C$, this part of the least multiplier is $C_0/\gcd(C_0,\sum_C b_C)$. The four-dimensional mean coordinate also gives the elementary necessary condition $q^4-1\mid\sum_C b_C$ for integral recovery: it vanishes on every boundary column and takes value one on every normalized top indicator. [Rank-five proof](rank-five-third-presentation.md#rank-five-primes-away-from-qm) · [Transfer to all higher ranks](rank-five-third-presentation.md#all-ranks-primes-away-from-qm)
 
-The table records the **nonunit invariant factors**, with multiplicities in parentheses. Each row is an exact calculation. For rank five the pattern suggests $qM,\ q^2M\ ((q+1)^2-2\text{ copies}),\ q^2M(q^4-1)$. The remaining conjecture is that this shorter expression always equals the determinantal formula at the primes dividing $qM$.
+Exactly $(q+1)^2$ generators are necessary and sufficient for $Q_r$. The lower bound comes from simultaneous cyclic quotients whose orders all contain $M$. For the upper bound, a relation on the residual $U_2(q)$ eliminates each scalar-double coordinate with coefficient one. Two independent sum relations eliminate two more of the original $2+(q+1)+(q+1)^2$ coordinates. Hence the determinantal formula has precisely $(q+1)^2$ factors greater than one. [Minimal-generator proof](rank-five-third-presentation.md#minimum-generator-count) · [Simultaneous coordinates](rank-five-third-presentation.md#restriction-and-degree-two-marks) · [Witnesses](rank-five-third-detectors.md)
+
+In **rank five**, for $q=p^f$, the complete $p$-primary part is
+$$
+(Q_5)_{(p)}\simeq \mathbb Z/q\mathbb Z\ \oplus\
+       (\mathbb Z/q^2\mathbb Z)^{(q+1)^2-1}.
+$$
+Thus one characteristic factor has order $p^f$ and all the others have order $p^{2f}$. To obtain the upper bound, Hall transfer clears the mark denominators with $q^2$. A target with one long Jordan block on each orbit gives the separate bound $q$ on the image of a weight-two column. For the matching lower bound, the certificate for an individual degree-two orbit verifies 504 **polynomial identities** before specializing $q$. The small field with no degree-two orbit is covered by the direct integer computation. [Upper bound and matching orders](rank-five-third-presentation.md#rank-five-defining-upper) · [Single-orbit proof](rank-five-third-local-mark.md) · [Verify the identities](test/rank-five-third-local-mark.py)
+
+The table records the **nonunit invariant factors**, with multiplicities in parentheses. Each row is an exact calculation. For rank five the pattern suggests $qM,\ q^2M\ ((q+1)^2-2\text{ copies}),\ q^2M(q^4-1)$. The remaining conjecture is that this shorter expression always equals the determinantal formula at primes dividing $q^2-1$. At every other prime the two descriptions agree by the theorems above.
 
 | Source rank | $q$ | Invariant factors |
 |---:|---:|---|
@@ -89,6 +98,8 @@ python -B -S tools/third-boundary.py 2 --rank 7
 
 The signed combination in the third command gives multiplier 1. At a prime $p\mid H$, the calculator intersects the lower-coefficient congruences modulo $p^{v_p(H)}$. For a single congruence it takes a coefficient of least valuation, clears the other coefficients with that pivot and multiplies its generator by the order of its residue. Adding period multiples of the coordinate vectors lifts the resulting kernel. Dividing the projected rows by this period differs from division by $H$ by a local unit. Local Smith elimination increases precision until every pivot is visible and applies its column operations to the requested class combination. The finiteness proof ensures termination. Runtime and memory grow with the number of source types.
 
+The source calculation at $q=7,8,9$ also gives the rank-five pattern above. The largest factors are respectively 5,644,800, 16,511,040 and 42,508,800. The operations in this calculation are exact; the target-side checks below cover $q=2,3,4,5$.
+
 An independent calculation builds the **actual target columns**, the stable lattice and the relative Smith form. The following runs verify all marked class images, test minimality of their individual multipliers by exact lattice membership, and reproduce the first, second and fifth rows of the table.
 
 ~~~sh
@@ -97,8 +108,8 @@ python -B -S test/rank-five-third.py 3
 python -B -S test/rank-five-third.py 2 --rank 6
 ~~~
 
-For $q=4,5$, run the separate target-side projection check below. It takes actual columns for all 31,885 and 129,000 boundary types, respectively, grouped by label symmetries. The images of stable functions in the product of the projected quotients give the full lists in the table as **lower bounds**. The source calculation supplies the matching upper bounds.
+For $q=4,5$, the independent projection check takes actual columns for all 31,885 and 129,000 boundary types, grouped by label symmetries. The images of stable functions in the product of the projected quotients give the full lists in the table as **lower bounds**. The source calculation supplies the matching upper bounds. Thus the map to the joint image is injective. Its single-class orders give an independent calculation of the recovery multiplier for all 1,935 and 5,088 classes respectively. At $q=4$ the four possible multipliers are 12,240 (75 classes), 15,300 (204), 20,400 (930) and 61,200 (726). At $q=5$ they are 74,880 (624), 124,800 (1,674) and 374,400 (2,790).
 
 ~~~sh
-python -B -S test/rank-five-third-projections.py
+python -B -S test/rank-five-third-projections.py --classes
 ~~~

@@ -3,7 +3,7 @@
 import argparse
 from collections import Counter, defaultdict
 from itertools import combinations, groupby
-from math import gcd
+from math import gcd, lcm
 from pathlib import Path
 from runpy import run_path
 
@@ -128,19 +128,30 @@ def impose_congruence(kernel, modulus, column):
     return third["echelon"](kernel, n)[0]
 
 
-def check(q):
+def check(q, check_classes=False):
     degrees = arith["orbit_degrees"](q, 7)
     levels = arith["class_types"](degrees, 7)
     column = arith["column_function"](q, degrees, levels[5])
     gen, sizes, simple = generator_classes(q, degrees, levels, column)
     n = len(gen)+1
+    class_shapes = defaultdict(list)
+    if check_classes:
+        for source in levels[5]:
+            class_shapes[profile(source, degrees, {})].append(source)
+    probes = [group[0] for group in class_shapes.values()]
+    probe_sizes = [arith["centralizer"](q, degrees, t) for t in probes]
+    orders = [1]*len(probes)
     kernel = [[int(i == j) for i in range(n)] for j in range(n)]
     print(f"U_5({q}): {len(levels[5])} source classes, {len(levels[7])} actual boundary targets")
     for degree, length in ((2, 1), (1, 2)):
         labels = [a for a, d in enumerate(degrees) if d == degree]
-        for modulus, col in projected_maps(q, degrees, levels, column, gen, sizes, simple,
+        for modulus, col in projected_maps(q, degrees, levels, column, gen + probes,
+                                           sizes + probe_sizes, simple,
                                            labels, length):
-            kernel = impose_congruence(kernel, modulus, col)
+            # The last entry belongs to the shared simple-column witness.
+            kernel = impose_congruence(kernel, modulus, col[:len(gen)] + (col[-1],))
+            for j, v in enumerate(col[len(gen):-1]):
+                orders[j] = lcm(orders[j], modulus//gcd(v, modulus))
     # The chosen elements of the actual stable lattice generate a subgroup
     # of the joint image, presented by exactly this congruence kernel.
     rows, pivots = third["echelon"](kernel, n)
@@ -150,13 +161,23 @@ def check(q):
     require(list(factors) == expected, f"unexpected subquotient factors {factors}")
     print(f"  subgroup of joint image: {factors[0]}, {factors[1]} repeated {len(factors)-2} "
           f"times, {factors[-1]}", flush=True)
+    if check_classes:
+        histogram = Counter()
+        for order, group in zip(orders, class_shapes.values()):
+            histogram[order] += len(group)
+        expected_orders = ({12240: 75, 15300: 204, 20400: 930, 61200: 726} if q == 4 else
+                           {74880: 624, 124800: 1674, 374400: 2790})
+        require(histogram == expected_orders, f"joint-image class orders {histogram}")
+        print(f"  individual orders in the joint image: {dict(sorted(histogram.items()))}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("q", nargs="*", type=int, help="field sizes from 4, 5")
+    parser.add_argument("--classes", action="store_true",
+                        help="check single-class orders for every inverse label")
     args = parser.parse_args()
     for field in args.q or (4, 5):
         if field not in (4, 5):
             parser.error("supported field sizes are 4 and 5")
-        check(field)
+        check(field, args.classes)

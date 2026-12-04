@@ -29,7 +29,7 @@ For $U_3(q)\times U_4(q)$ the quotient is $\mathbb Z\oplus(\mathbb Z/D\mathbb Z)
 
 ## Three ranks before stability
 
-For $U_5(2)\to U_7(2)$, a single character value can need a multiplier of 60, 90 or 180, yet two values that each need 180 can have an integrally recoverable difference. For every prime power $q$ and every $r\ge5$, the quotient at target $2r-3$ and the least multiplier for any combination are given by finite determinants on the source. In rank five its part prime to $q(q^2-1)$ is cyclic of order $(q^2+1)/\gcd(2,q^2+1)$. The full invariant factors have been checked by independent routes at $q=2,3,4,5$. [Theorem, examples and recovery calculator](third-boundary.md) · [Marked Hall presentation](rank-five-third-presentation.md) · [Independent congruences](rank-five-third-detectors.md)
+For $U_5(2)\to U_7(2)$, a single character value can need a multiplier of 60, 90 or 180, yet two values that each need 180 can have an integrally recoverable difference. For every prime power $q$ and every $r\ge5$, the quotient at target $2r-3$ and the least multiplier for any combination are given by finite determinants on the source. In every such rank it has exactly $(q+1)^2$ nontrivial invariant factors, and its part prime to $q(q^2-1)$ is cyclic of order $(q^2+1)/\gcd(2,q^2+1)$. In rank five the defining-characteristic part consists of one cyclic factor of order $q$ and $(q+1)^2-1$ of order $q^2$. The full invariant factors have been checked by independent routes at $q=2,3,4,5$. [Theorem, examples and recovery calculator](third-boundary.md) · [Marked Hall presentation](rank-five-third-presentation.md) · [Independent congruences](rank-five-third-detectors.md)
 
 ## How to check the classification
 
@@ -129,7 +129,7 @@ The earlier two- and three-lift examples motivated the four-lift calculation. Th
 
 ## Japanese summary
 
-階数5から7への持ち上げでは、$q=2$ で単独の指標値に必要な倍率は60、90、180に分かれます。階数5以上の三段手前について、全素数冪で、任意の指標値の整数結合に必要な最小倍率を持ち上げ元のデータだけで求める式を証明しました。[定理・計算例・検算手順](third-boundary.md)
+階数5から7への持ち上げでは、$q=2$ で単独の指標値に必要な倍率は60、90、180に分かれます。階数5以上の三段手前について、全素数冪で、任意の指標値の整数結合に必要な最小倍率を持ち上げ元のデータだけで求める式を証明しました。商の非自明な不変因子の個数は、すべての階数でちょうど $(q+1)^2$ です。[定理・計算例・検算手順](third-boundary.md)
 
 階数5から8への持ち上げでは、$q=3$ の単独の指標値に必要な倍率は、固有空間に応じて8、24、72のいずれかです。すべての素数冪で整数係数による復元条件を決定し、階数6以上ではスカラー方向の因子が $q^2(q^2-1)$ から $q(q^2-1)$ に変わることも証明しました。[一般定理と復元条件](high-rank-second.md)
 
