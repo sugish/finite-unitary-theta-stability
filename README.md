@@ -35,6 +35,10 @@ For $U_5(q)\to U_7(q)$, write $M=q^2-1$ and $D=q^2M$. For every prime power $q$ 
 
 For every $r\ge5$, the quotient at target $2r-3$ has exactly $(q+1)^2$ nontrivial invariant factors. A separate determinant formula on the source computes all factors and the least multiplier in every rank. [Source presentation and independent computations](third-boundary.md)
 
+## Four ranks before stability
+
+The lift $U_6(q)\to U_8(q)$ loses precisely one irreducible character, of degree $q^4(q-1)^2(q^2+1)(q^3-1)$. At $q=2$, 243 of the 324 individual class values cannot be recovered at any positive multiple. A single integer equation decides whether a multiplier exists for a given combination. A source-type determinant formula gives the finite invariant factors and the least multiplier for every prime power. From rank seven on, every fourth-boundary class value admits a multiplier. [Fourth-boundary theorem and examples](fourth-boundary.md) · [Proof of the rank transition](fourth-boundary-rational.md)
+
 ## How to check the classification
 
 From the repository root, Python 3.10 or newer can reproduce the exceptional ranks using only the standard library.
@@ -132,6 +136,8 @@ The earlier two- and three-lift examples motivated the four-lift calculation. Th
 <a name="日本語の概要"></a>
 
 ## Japanese summary
+
+安定域の四段手前では、$U_6(q)$ から $U_8(q)$ への持ち上げで既約指標がちょうど一つ消えます。任意の指標値の整数結合について、何倍すれば復元できるか、あるいは何倍しても復元できないかを全素数冪で判定できます。源の階数が7以上なら、四段手前でもすべての値が有限倍率で復元できます。[失われる指標・不変因子・検算手順](fourth-boundary.md)
 
 安定域の三段手前では、全素数冪 $q$ で、どの共役類の指標値も階数6と8では単独で $q^2(q^4-1)$ 倍を要します。階数7とすべての階数9以上では共通の生成元の位数が $q^4-1$ に下がり、各共役類に必要な倍率をジョルダンブロックから判定できます。[不変因子・復元条件・階数8が例外になる理由](high-rank-third.md)
 

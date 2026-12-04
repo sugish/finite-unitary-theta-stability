@@ -59,24 +59,25 @@ def mark_row(weight, rank, counts, marks):
     return result
 
 
-def source_data(q, rank):
+def source_data(q, rank, mark_sizes=(1, 2), row_function=mark_row):
     degrees = arithmetic["orbit_degrees"](q, rank)
     levels = arithmetic["class_types"](degrees, rank)
-    marks = [(size, t) for size in (1, 2) for t in levels[size]]
+    marks = [(size, t) for size in mark_sizes for t in levels[size]]
     lower = [(j, t) for j in range(rank) for t in levels[j]]
     index = {t: i for i, (_, t) in enumerate(lower)}
     aut = [(-1)**j * arithmetic["centralizer"](q, degrees, t) for j, t in lower]
     group_order = q**(rank*(rank-1)//2) * prod(q**j - (-1)**j for j in range(1, rank+1))
     relations = []
     for j, t in lower:
-        row = mark_row(j, rank, subgroup_counts(t, degrees, q), marks)
+        row = row_function(j, rank, subgroup_counts(t, degrees, q), marks)
         relations.append([group_order*x for x in row])
     constraints, indicators = [], []
     for source in levels[rank]:
         counts = subgroup_counts(source, degrees, q)
         centralizer = arithmetic["centralizer"](q, degrees, source)
-        indicator = [(-1)**rank * x for x in mark_row(rank, rank, counts, marks)]
+        indicator = [(-1)**rank * x for x in row_function(rank, rank, counts, marks)]
         indicators.append(indicator)
+        nonzero = [(j, v) for j, v in enumerate(indicator) if v]
         coeff = {}
         for t, count in counts.items():
             if t == source:
@@ -84,9 +85,8 @@ def source_data(q, rank):
             i = index[t]
             coeff[i] = count * aut[i]
             multiple = (group_order // centralizer) * coeff[i]
-            for j, value in enumerate(indicator):
-                if value:
-                    relations[i][j] -= multiple * value
+            for j, value in nonzero:
+                relations[i][j] -= multiple * value
         constraints.append((centralizer, coeff))
     return group_order, constraints, relations, indicators, levels[rank]
 
@@ -186,9 +186,9 @@ def local_diagonal(rows, modulus, width):
     return changes
 
 
-def recovery_data(q, rank):
-    """Reduce the source presentation once, including transformations of class values."""
-    group_order, constraints, relations, indicators, sources = source_data(q, rank)
+def finite_recovery(q, rank, data):
+    """Reduce a full-rank relation lattice with torsion supported on primes of |U_r|."""
+    group_order, constraints, relations, indicators, sources = data
     width = len(relations[0])
     factors, reductions = [1] * width, []
     primes = {p for j in range(1, rank+1)
@@ -223,6 +223,11 @@ def recovery_data(q, rank):
         return order
 
     return [v for v in factors if v != 1], sources, multiplier
+
+
+def recovery_data(q, rank):
+    """Reduce the source presentation once, including transformations of class values."""
+    return finite_recovery(q, rank, source_data(q, rank))
 
 
 if __name__ == "__main__":
