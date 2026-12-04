@@ -17,6 +17,8 @@ The December 1 preprint treats $q=2$. [Earlier paper (PDF)](paper/integral-unita
 
 ## What changes two ranks before stability?
 
+For $U_4(q)\times U_6(q)$, all character values can be recovered over the rationals. The integral obstruction is $(\mathbb Z/D\mathbb Z)^{q+1}$ with $D=q^2(q^2-1)$. Its exponent is the same as at target rank seven, where the obstruction is cyclic. For $q\ge4$ every individual value needs exactly the multiplier $D$, while some differences are integrally recoverable. [Theorem and recovery test](rank-four-second.md) · [Recompute the quotient from Weil columns](rank-four-second.md#reproduce-the-finite-checks)
+
 For $U_3(q)\times U_4(q)$ the quotient is $\mathbb Z\oplus(\mathbb Z/D\mathbb Z)^q$, with $D=q(q^2-1)$. A rank-four lift loses one irreducible character of degree $q(q-1)$. On the remaining directions, $q$ independent congruences determine integral recovery. For instance, at $q=3$ the value on a single length-three Jordan block is recoverable exactly at multiples of 24, whereas no positive multiplier recovers a value on an irreducible degree-three class. The test for any combination uses only the dimensions of its scalar eigenspaces. [Theorem and recovery criterion](rank-three-second.md) · [Proof of the relations](rank-three-second-presentation.md) · [Independent congruences](rank-three-second-detectors.md) · [Reproduce the Smith factors and all class images](rank-three-second.md#reproduce-the-finite-checks)
 
 [Read the rank-three follow-up (PDF)](paper/rank-three-second.pdf) · [LaTeX source](paper/rank-three-second.tex) · [Calculate the least multiplier](rank-three-second.md#apply-the-criterion)
@@ -118,6 +120,8 @@ The earlier two- and three-lift examples motivated the four-lift calculation. Th
 <a name="日本語の概要"></a>
 
 ## Japanese summary
+
+階数4から6への持ち上げでは、すべての指標値を有理係数で復元できます。整数係数での復元を妨げる商は、すべての素数冪 $q$ で、位数 $q^2(q^2-1)$ の巡回群 $q+1$ 個の直和です。[復元条件と小さい体での例外](rank-four-second.md#how-much-does-a-single-value-cost)
 
 階数3から4への持ち上げでは、一つの既約指標が消えます。残る指標値のどの整数結合が復元できるかは、一つの等式と $q$ 個の合同式で判定できます。[第2境界の定理と計算例](rank-three-second.md)
 
