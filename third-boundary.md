@@ -102,13 +102,16 @@ The signed combination in the third command gives multiplier 1. At a prime $p\mi
 
 The source calculation at $q=7,8,9$ also gives the rank-five pattern above. The largest factors are respectively 5,644,800, 16,511,040 and 42,508,800. The operations in this calculation are exact; the target-side checks below cover $q=2,3,4,5$.
 
-An independent calculation builds the **actual target columns**, the stable lattice and the relative Smith form. The following runs verify all marked class images, test minimality of their individual multipliers by exact lattice membership, and reproduce the first, second and fifth rows of the table.
+An independent calculation builds the **actual target columns**, the stable lattice and the relative Smith form. The following runs verify all marked class images, test minimality of their individual multipliers by exact lattice membership, and reproduce the two small-field rank-five rows and both higher-rank rows of the table.
 
 ~~~sh
 python -B -S test/rank-five-third.py 2 --term 1 6 --term -1 109
 python -B -S test/rank-five-third.py 3
 python -B -S test/rank-five-third.py 2 --rank 6
+python -B -S test/rank-five-third.py 2 --rank 7
 ~~~
+
+The last command is the longer check. It covers all 14,622 rank-eleven targets and 126,522 stable rank-fourteen targets in 1,583 and 7,084 symmetry representatives. At rank six all 324 classes need multiplier 60. At rank seven, 33 classes need 15, 69 need 30 and 615 need 60.
 
 For $q=4,5$, the independent projection check takes actual columns for all 31,885 and 129,000 boundary types, grouped by label symmetries. The images of stable functions in the product of the projected quotients give the full lists in the table as **lower bounds**. The source calculation supplies the matching upper bounds. Thus the map to the joint image is injective. Its single-class orders give an independent calculation of the recovery multiplier for all 1,935 and 5,088 classes respectively. At $q=4$ the four possible multipliers are 12,240 (75 classes), 15,300 (204), 20,400 (930) and 61,200 (726). At $q=5$ they are 74,880 (624), 124,800 (1,674) and 374,400 (2,790).
 

@@ -19,7 +19,7 @@ The generators satisfy the relations
 \sum_{\mu\in\mathcal P_2\setminus\{a\oplus a:a\in A\}}z_\mu=m(u+x).
 \]
 
-The proposition reduces the source ranks, of arbitrarily large size, to at most \(2+m+m^2\) marked generators, or at most \(m+m^2\) after the two displayed eliminations. It does not determine the orders or independence of the remaining generators. In rank five at \(q=2\) the first four rows and both relations still hold; the degree-two simple used to establish the last row is absent.
+The proposition gives \(2+m+m^2\) marked generators before eliminations. In rank five at \(q=2\) the argument below proves the first four rows and both relations. The [direct certificate](test/rank-five-third.py) supplies the last row on all 141 classes in this case, where the degree-two simple used in the general proof is absent. The [minimal-generator corollary](#minimum-generator-count) gives the exact count \(m^2\) and the [rank-five classification](rank-five-third-classification.md) gives their invariant factors.
 
 ## Generation in weights below the source rank
 

@@ -1,4 +1,4 @@
-"""Exact third-boundary Smith groups and class-value recovery for U_5(2), U_5(3), U_6(2)."""
+"""Exact third-boundary Smith groups and class images at ranks five through seven."""
 
 import argparse
 from collections import Counter
@@ -166,6 +166,9 @@ def check(q, r, show_classes, show_columns, terms):
     sources = levels[r]
     column = arith["column_function"](q, degrees, sources)
     stable, endpoint_reps = stable_basis(levels, degrees, r, column)
+    if r >= 7:
+        print(f"  stable basis verified against {endpoint_reps} endpoint representatives",
+              flush=True)
 
     def coords(v):
         row = arith["coordinates"](v, stable)
@@ -249,16 +252,17 @@ def check(q, r, show_classes, show_columns, terms):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("q", nargs="?", type=int, choices=(2, 3), help="rank-five field size")
-    parser.add_argument("--rank", type=int, choices=(5, 6), default=5)
+    parser.add_argument("q", nargs="?", type=int, choices=(2, 3),
+                        help="field size (2 or 3 in rank five, 2 in higher ranks)")
+    parser.add_argument("--rank", type=int, choices=(5, 6, 7), default=5)
     parser.add_argument("--classes", action="store_true", help="list every inverse-class indicator")
     parser.add_argument("--columns", action="store_true", help="list all low-weight column images")
     parser.add_argument("--term", action="append", nargs=2, type=int, metavar=("COEFF", "CLASS_ID"),
                         help="add a signed multiple of a class evaluation; IDs are in --classes")
     args = parser.parse_args()
     fields = [args.q] if args.q else ([2, 3] if args.rank == 5 else [2])
-    if args.rank == 6 and fields != [2]:
-        parser.error("the rank-six verification supports q=2")
+    if args.rank > 5 and fields != [2]:
+        parser.error("the higher-rank verification supports q=2")
     if args.term and len(fields) != 1:
         parser.error("choose one field size when requesting a signed combination")
     for field in fields:

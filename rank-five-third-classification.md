@@ -9,7 +9,7 @@ $$
  \ \oplus\ \bigl(\mathbb Z/(q^2M)\bigr)^{m^2-2}
  \ \oplus\ \mathbb Z/(q^2 M B).
 $$
-The group has $m^2$ nontrivial invariant factors. The smallest integer recovering all source character values at this target is $q^2(q^2-1)(q^4-1)$. A source class with a single scalar Jordan block of length five already requires this multiplier.
+The group has $m^2$ nontrivial invariant factors. The least positive integer recovering all source character values at this target is $q^2(q^2-1)(q^4-1)$. A source class with a single scalar Jordan block of length five already requires this multiplier.
 
 [Closed recovery test for any signed combination](#closed-recovery-test) · [Calculator](tools/rank-five-third-recovery.py) · [Independent checks and higher ranks](third-boundary.md)
 
