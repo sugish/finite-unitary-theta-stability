@@ -1,10 +1,11 @@
-"""At q=2 reconstruct the rank-seven quotient using every weight-ten target.
+"""At q=2 reconstruct the fourth boundary using every target in rank seven or eight.
 
 The target columns are expanded in the full injection basis. No small-mark
 presentation, guessed invariant factor, or proposed recovery test enters the
 Smith calculation. The separate source calculation is compared at the end.
 """
 
+import argparse
 from collections import Counter
 from itertools import chain
 from math import gcd, lcm, prod
@@ -19,14 +20,17 @@ source = hall["source"]
 arith = hall["arith"]
 
 
-def replay():
-    q, r, n = 2, 7, 10
+def replay(r=7):
+    q, n = 2, 2*r-4
     degrees = arith["orbit_degrees"](q, n)
     levels = arith["class_types"](degrees, n)
     index = {t: j for j, t in enumerate(chain.from_iterable(levels[:r + 1]))}
     subgroups = source["subgroup_counts"]
+    # Start with few-block targets. Their sparse unit pivots keep later
+    # substitutions small while using every target exactly once.
+    targets = sorted(levels[n], key=lambda h: (len(h), sum(degrees[i]*k <= r for i,k in h), h))
     columns = ({index[s]: z for s, z in subgroups(h, degrees, q).items() if s in index}
-               for h in levels[n])
+               for h in targets)
     basis, target_relations = hall["unit_pivots"](columns, len(index))
     width = len(basis[0])
     classes = levels[r]
@@ -34,7 +38,7 @@ def replay():
     print(f"{len(classes)} sources, {len(levels[n])} targets, {width} residual coordinates",
           flush=True)
 
-    group_order = q**21 * prod(q**j - (-1)**j for j in range(1, r + 1))
+    group_order = q**(r*(r-1)//2) * prod(q**j - (-1)**j for j in range(1, r + 1))
     signed = [(-1)**j * arith["centralizer"](q, degrees, t)
               for j in range(r) for t in levels[j]]
     lifts = [[group_order * z for z in row] for row in basis[:lower]]
@@ -46,15 +50,15 @@ def replay():
         constraints.append((c, coeff))
         top = [(k, value) for k, value in enumerate(basis[index[t]]) if value]
         for j, z in coeff.items():
-            # Top injection equals minus the normalized indicator in odd rank.
-            multiple = (group_order // c) * z
+            # The signed top injection is (-1)^r times the normalized indicator.
+            multiple = (-1)**(r+1) * (group_order // c) * z
             for k, value in top:
                 lifts[j][k] += multiple * value
 
     factors = [1] * width
     moduli = []
     coordinates = [[] for t in classes]
-    # Torsion is supported on the primes in |U7| by the rational Gram argument.
+    # The rational Gram argument confines torsion to the primes in the group order.
     for p in arith["prime_divisors"](group_order):
         period = source["primary_part"](group_order, p)
         relations = list(target_relations) + source["local_relations"](constraints, lifts, p, period)
@@ -96,4 +100,6 @@ def replay():
 
 
 if __name__ == "__main__":
-    replay()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--rank", type=int, choices=(7, 8), default=7)
+    replay(parser.parse_args().rank)
