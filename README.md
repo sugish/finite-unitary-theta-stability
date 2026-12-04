@@ -41,6 +41,8 @@ The lift $U_6(q)\to U_8(q)$ loses one irreducible character, the cuspidal unipot
 
 The rank-six quotient has one free summand and exactly $q^3+2q^2+3q+2$ nontrivial torsion factors. Their orders and multiplicities have closed formulas for every $q$. For example, swapping the lengths of a size-four and a size-two block at two distinct scalars gives a difference with least multiplier $q^4(q^2-1)^2$. At source ranks seven and above, every fourth-boundary class value admits a multiplier. [Full invariant-factor table and proof](rank-six-fourth-classification.md) · [Independent checks at seven field sizes](rank-six-fourth-characteristic.md) · [Rank transition](fourth-boundary-rational.md)
 
+At $U_7(q)\to U_{10}(q)$ the quotient is finite. Its defining-characteristic part has one factor of order $q$ and $q^3+2q^2+3q$ further factors of order divisible by $q^2$. The order-$q$ factor splits on the injection of a simple quartic orbit. The prime-to-characteristic part has a closed formula, including the least multiplier on each signed combination. [First two characteristic layers](rank-seven-fourth-layers.md) · [Coprime factors and recovery](rank-seven-fourth-coprime.md)
+
 ## How to check the classification
 
 From the repository root, Python 3.10 or newer can reproduce the exceptional ranks using only the standard library.

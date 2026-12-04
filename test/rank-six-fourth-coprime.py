@@ -12,12 +12,12 @@ fast = run_path(str(root / "tools" / "rank-six-fourth-coprime.py"))
 fourth = fast["fourth"]
 
 
-def check(q, limit):
-    _, types, full_recovery = fourth["recovery_data"](q)
-    degrees = fourth["third"]["arithmetic"]["orbit_degrees"](q, 6)
+def check(q, limit, rank=6):
+    _, types, full_recovery = fourth["recovery_data"](q, rank)
+    degrees = fourth["third"]["arithmetic"]["orbit_degrees"](q, rank)
     first = {d: degrees.index(d) for d in set(degrees)}
     blocks = [[(degrees[a], a-first[degrees[a]], k) for a,k in t] for t in types]
-    correction = blocks.index([(3,0,2)])
+    correction = blocks.index([(3,0,2)]) if rank == 6 else 0
     rng = Random(60810+q)
     indices = range(len(types)) if limit >= len(types) else rng.sample(range(len(types)), limit)
 
@@ -28,14 +28,15 @@ def check(q, limit):
             while divisor > 1:
                 expected //= divisor
                 divisor = gcd(expected, q)
-        answer = fast["recovery"](q, [(n, blocks[i]) for n,i in terms], choices)
+        answer = fast["recovery"](q, [(n, blocks[i]) for n,i in terms], choices, rank)
         if answer != (free, expected):
             raise ArithmeticError((q, terms, choices, answer, (free, expected)))
 
     for i in indices:
         f, _ = full_recovery([(1, i)])
         compare([(1, i)])
-        compare([(1, i), (-f, correction)])
+        if rank == 6:
+            compare([(1, i), (-f, correction)])
     compare([])
     compare([(4, correction), (-4, correction)], (0, 1))
     for j in range(24):
@@ -46,7 +47,8 @@ def check(q, limit):
         # even on sparse inputs, whose default chooses absent scalars.
         choices = (j % (q+1), (j+1) % (q+1))
         compare([(u, a), (v, b), (-f, correction)], choices)
-    print(f"q={q}: {len(indices)} individual and {len(indices)} free-corrected class orders, "
+    adjusted = f" and {len(indices)} free-corrected" if rank == 6 else ""
+    print(f"rank {rank}, q={q}: {len(indices)} individual{adjusted} class orders, "
           "24 signed combinations, empty and cancelling inputs agree with full arithmetic")
 
 
@@ -54,8 +56,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("q", nargs="*", type=int, help="prime powers (default 2,3)")
     p.add_argument("--limit", type=int, default=64, help="number of source classes tested per field")
+    p.add_argument("--rank", choices=(6,7), type=int, default=6)
     args = p.parse_args()
     for q in args.q or (2, 3):
         if not fourth["third"]["prime_power"](q) or args.limit < 1:
             p.error("expected prime powers and a positive sample size")
-        check(q, args.limit)
+        check(q, args.limit, args.rank)

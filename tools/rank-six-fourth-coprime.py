@@ -1,4 +1,4 @@
-"""Prime-to-characteristic recovery for U_6(q) -> U_8(q) from inverse class labels."""
+"""Prime-to-characteristic fourth-boundary recovery in source ranks six and seven."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -178,17 +178,19 @@ def choose_scalars(q, terms):
 
 
 class Alphabet:
-    def __init__(self, q, terms, base, eliminated):
+    def __init__(self, q, terms, base, eliminated, rank=6):
         self.q, self.base, self.eliminated = q, base, eliminated
-        self.counts = labels["orbit_inventory"](q, 6)
+        self.rank = rank
+        self.counts = labels["orbit_inventory"](q, rank)
         self.active = {(d,i) for n, t in terms if n for d,i,_ in t}
         self.special = None
 
     def eliminated_series(self):
         # Recover the removed scalar alphabet from the product of all orbit alphabets.
-        mass = [one] + [{((0,1,j),): 1} for j in range(1, 7)]
+        rank = self.rank
+        mass = [one] + [{((0,1,j),): 1} for j in range(1, rank+1)]
         result = [one]
-        for j in range(1, 7):
+        for j in range(1, rank+1):
             value = {((0,1,j),): (-self.q)**j-1}
             for k in range(1, j):
                 add(value, multiply(result[k], mass[j-k]), -1)
@@ -196,8 +198,8 @@ class Alphabet:
         for d, count in self.counts.items():
             # All scalar alphabets except the eliminated one contribute B.
             exponent = count - int(d == 1)
-            s = [adams_h(d,j//d) if j%d == 0 else {} for j in range(7)]
-            result = series_product(result, power_series(inverse_series(s), exponent), 6)
+            s = [adams_h(d,j//d) if j%d == 0 else {} for j in range(rank+1)]
+            result = series_product(result, power_series(inverse_series(s), exponent), rank)
             if d > 3:
                 continue
             used = {i for e,i in self.active if e == d}
@@ -211,8 +213,8 @@ class Alphabet:
             available.extend(i for _,i in zip(range(3//d), unseen))
             for i in available:
                 s = [one] + [{((d,i,j//d),): 1} if j%d == 0 and j <= 3 else {}
-                             for j in range(1, 7)]
-                result = series_product(result, inverse_series(s), 6)
+                             for j in range(1, rank+1)]
+                result = series_product(result, inverse_series(s), rank)
         return result
 
     def generator(self, d, i, j):
@@ -244,8 +246,8 @@ class Alphabet:
 
 
 @cache
-def core_order_map(q, rank):
-    stable, boundary = core["matrices"](q, rank)
+def core_order_map(q, rank, gap=2):
+    stable, boundary = core["matrices"](q, rank, gap)
     width = len(stable[0])
     basis, _ = smith["echelon"](stable, width)
     coords = smith["arith"]["coordinates"]
@@ -271,14 +273,16 @@ def core_order_map(q, rank):
     return order
 
 
-def recovery(q, terms, choices=None):
+def recovery(q, terms, choices=None, rank=6):
     """Return (free coordinate, prime-to-q least multiplier), with None at nonzero free value."""
     terms = list(terms)
-    free = sum(n*fourth["free_coordinate"](q,t) for n,t in terms if n)
+    if rank not in (6, 7):
+        raise ValueError("source rank must be six or seven")
+    free = sum(n*fourth["free_coordinate"](q,t) for n,t in terms if n) if rank == 6 else 0
     if free or not any(n for n,_ in terms):
         return free, None if free else 1
     b,c = choices or choose_scalars(q, terms)
-    alphabet = Alphabet(q, terms, b, c)
+    alphabet = Alphabet(q, terms, b, c, rank)
     total = {}
     for n,t in terms:
         if n:
@@ -290,22 +294,23 @@ def recovery(q, terms, choices=None):
         coeffs[inv][core_key] = v
     orders = []
     for inv, poly in coeffs.items():
-        rank = 6 - sum(d*k for d,_,k in inv)
-        orders.append(core_order_map(q, rank)(poly))
+        core_rank = rank - sum(d*k for d,_,k in inv)
+        orders.append(core_order_map(q, core_rank, rank-4)(poly))
     return 0, lcm(*orders)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("q", type=int)
+    parser.add_argument("--rank", type=int, choices=(6, 7), default=6)
     parser.add_argument("--term", nargs=2, action="append", default=[], metavar=("COEFFICIENT", "CLASS"))
     args = parser.parse_args()
     if not hall["prime_power"](args.q):
         parser.error("q must be a prime power")
     try:
-        inv = labels["orbit_inventory"](args.q, 6)
+        inv = labels["orbit_inventory"](args.q, args.rank)
         terms = [(int(a), labels["parse_class"](t, inv)) for a,t in args.term]
-        free, order = recovery(args.q, terms)
+        free, order = recovery(args.q, terms, rank=args.rank)
     except ValueError as exc:
         parser.error(str(exc))
     print(f"free coordinate {free}; positive multiplier exists: {not free}")

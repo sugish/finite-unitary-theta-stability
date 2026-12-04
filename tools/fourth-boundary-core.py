@@ -39,9 +39,9 @@ def product(a, b, bound):
     return {k: v for k, v in out.items() if v}
 
 
-def matrices(q, rank=6):
+def matrices(q, rank=6, gap=2):
     """Rows for the stable span and the single target, in a common ambient basis."""
-    target = rank + 2
+    target = rank + gap
     x = -q
     mass = [{(): 1}] + [{(-j,): 1} for j in range(1, rank+1)]
     g = [{(): 1}]
@@ -80,9 +80,9 @@ def matrices(q, rank=6):
     return stable, boundary
 
 
-def invariants(q, rank):
+def invariants(q, rank, gap=2):
     smith = run_path(str(Path(__file__).resolve().parents[1] / "test" / "rank-five-third.py"))
-    stable, boundary = matrices(q, rank)
+    stable, boundary = matrices(q, rank, gap)
     basis, pivots = smith["echelon"](stable, len(types(rank)))
     assert len(basis) == len(pivots) == len(types(rank))
     reduced = [smith["arith"]["coordinates"](row, basis) for row in boundary]
@@ -104,9 +104,10 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("q", type=int)
-    parser.add_argument("--rank", type=int, choices=range(3, 7), default=6)
+    parser.add_argument("--rank", type=int, choices=range(3, 8), default=6)
+    parser.add_argument("--gap", type=int, choices=(2, 3), default=2)
     args = parser.parse_args()
     prime_power = run_path(str(Path(__file__).with_name("second-boundary-recovery.py")))["prime_power"]
     if not prime_power(args.q):
         parser.error("q must be a prime power")
-    print(dict(Counter(invariants(args.q, args.rank))))
+    print(dict(Counter(invariants(args.q, args.rank, args.gap))))
