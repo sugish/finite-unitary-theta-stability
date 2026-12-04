@@ -35,7 +35,13 @@ Consider arbitrary integers $n_C$ and the functional $\sum_C n_C\chi(g_C)$. Put 
 $$
 w_\tau=\sum_C n_C B_{\lambda(C),\tau},
 $$
-where $\lambda(C)$ is the inverse-labelled matching type and $B_{\lambda,\tau}$ is the signed Hall count (orbit parameter $(-q)^d$ at degree $d$). Compute
+where $\lambda(C)$ is the inverse-labelled matching type and $B_{\lambda,\tau}$ is the signed Hall count. These counts can be read off the Jordan blocks of $C$. Put $X=-q$. At scalar $i$ let $k_i$ be the number of blocks and $\ell_i$ the number with length at least two. Write $A_i=(X^{k_i}-1)/(X-1)$. The simple, Jordan-plane and mixed counts are
+$$
+B_{\lambda,i}=A_i,\qquad B_{\lambda,J_i}=\frac{X^{k_i+\ell_i}-X^{k_i}}{X(X-1)},\qquad
+B_{\lambda,ij}=A_i A_j .
+$$
+The scalar-double count is zero for $k_i<2$, and otherwise equals
+$(X^{k_i}-1)(X^{k_i-1}-1)/((X^2-1)(X-1))$. At a degree-two orbit $H$ with $k_H$ blocks the count is $(q^{2k_H}-1)/(q^2-1)$. These are the weight-one and weight-two cases of the Hall subgroup formula. Compute
 $$
 \begin{aligned}
 s_i &= w_i+qm w_{D_i},\\
@@ -73,9 +79,19 @@ The calculator uses only the Jordan blocks in the supplied classes. [Calculator]
 
 ## What changes in rank seven?
 
-The simple degree-six class in rank six and the simple degree-seven class in rank seven each represent their respective common generator $x$ up to sign. Their least multipliers are **$q^2B$ and $B$**, respectively, for every $q$. Thus there is a rank change even when all the small marked counts vanish. The part prime to $p$ is identical in both ranks; in fact it has the same description in every rank $r\ge6$.
+**Theorem.** For every prime power $q$ the invariant factors for $U_7(q)\to U_{11}(q)$ are
+$$
+S_7/L_{7,11}\ \cong\
+\mathbb Z/M\ \oplus\ (\mathbb Z/(qM))^m\ \oplus\
+(\mathbb Z/(q^2M))^{qm-2}\ \oplus\ \mathbb Z/(q^2B).
+$$
+In the marked coordinates above, the sole change is the order of $x$, from $q^2B$ to $B$. The simple degree-six and degree-seven classes each represent their respective $x$ up to sign. The quotient order drops by exactly $q^2$, while the exponent stays $q^2B$. The part prime to $p$ has the same description for every $r\ge6$.
 
 The characteristic difference can be seen on a cubic orbit. Rank six admits a source supported entirely on that orbit ($6=2\cdot3$). Rank seven always has source dimension outside it. Use a target with many long blocks at every orbit except that cubic one. All its rank-seven column entries then contain sufficiently high powers of $q$ to make its localized class zero. Its signed Hall expansion gives $-x$ in the characteristic component. In rank six the rank-two mean constructed above instead takes a unit value on $x$ modulo $q^2$. [Proof of the disappearance in rank seven](rank-six-third-upper.md#why-the-common-generator-disappears-in-rank-seven) · [Independent rank-seven examples](third-boundary.md#reproduce-the-results)
+
+To see exactly what survives, three arrays on pairs of specified orbits detect every independent two-box difference modulo $q^2$. A certificate verifies the required local identities as Laurent polynomials in $X$ before setting $X=-q$. A restriction to a specified scalar detects the $m$ remaining residues modulo $q$. Their witnesses have different weights, so the residues can be prescribed independently. This gives the orders in the marked coordinates. To arrange them in divisibility order, combine the prime-to-$p$ factors $M,\ldots,M,B$ with the $p$-parts $1,q,\ldots,q,q^2,\ldots,q^2$ in increasing order. [Rank-seven proof and certificate](rank-seven-third-detectors.md)
+
+**Rank-seven recovery.** Apply the same three tests and least-multiplier formula above, replacing $q^2B$ by $B$ in the total coefficient test. The scalar and two-box tests are unchanged. The classes $P_7$, $P_6\oplus a$ and $P_5\oplus J_2(a)$ exhibit the multipliers $B,qB,q^2B$ at every $q$. For $q=3$ these are 80, 240 and 720. For the second class a single scalar coefficient is one, and for the third class a two-box coefficient is one. Since $M\mid B$ and $p\nmid B$, the formula gives the stated multipliers.
 
 ## Reproduce the calculation
 
@@ -99,3 +115,11 @@ python -B -S test/rank-six-third-check.py 4
 ~~~
 
 These cover 3,330, 53,948 and 514,540 target classes, respectively, by grouping columns under orbit relabellings that fix specified labels. Each projection also quotients by the proved exponent times the stable lattice, so its image gives a lower bound. The combined image has the same invariant factors as the independent source presentation. The check also compares the multiplier of every single source class (324, 1,888 and 7,900 classes) and 35 signed combinations per field. At $q=5$ the source-relation check above covers all 25,704 source classes.
+
+The following commands verify 1,262 symbolic equalities, compare the rank-seven recovery formula with integer source relations on all 38,418 classes at $q=2,3,4$, and evaluate the simple degree-seven example.
+
+~~~sh
+python -B -S test/rank-seven-third-marks.py
+python -B -S test/third-boundary-recovery.py --rank 7
+python -B -S tools/rank-six-third-recovery.py 3 --rank 7 --term 1 7.0:1
+~~~
