@@ -37,11 +37,9 @@ For every $r\ge5$, the quotient at target $2r-3$ has exactly $(q+1)^2$ nontrivia
 
 ## Four ranks before stability
 
-The lift $U_6(q)\to U_8(q)$ loses precisely one irreducible character, the cuspidal unipotent character indexed by $(3,2,1)$. At $q=2$, 243 of the 324 individual class values cannot be recovered at any positive multiple. A single integer equation decides whether a multiplier exists for a given combination. A source-type determinant formula gives the finite invariant factors and the least multiplier for every prime power. From rank seven on, every fourth-boundary class value admits a multiplier. [Fourth-boundary theorem and examples](fourth-boundary.md) · [Identification of the missing character](fourth-boundary-detectors.md#identification-with-the-cuspidal-unipotent-character) · [Proof of the rank transition](fourth-boundary-rational.md)
+The lift $U_6(q)\to U_8(q)$ loses one irreducible character, the cuspidal unipotent character indexed by $(3,2,1)$. At $q=2$, 243 of the 324 individual class values admit no positive recovery multiplier. For every prime power a single integer equation decides existence, and the least multiplier on its kernel is given by four defining-characteristic tests and four coprime core lattices. [Recovery formula and examples](rank-six-fourth-classification.md#least-multiplier-for-a-character-value-combination) · [The missing character](fourth-boundary-detectors.md#identification-with-the-cuspidal-unipotent-character)
 
-For $U_6(q)\to U_8(q)$, put $M=q^2-1$, $B=q^4-1$ and $k_3=q^3+2q^2+3q+2$. The torsion of order prime to the field characteristic has $k_3-q-2$ factors of order $M$, one of order $(q+1)B$, and $q$ of order $MB$. [Proof and polynomial certificate](rank-six-fourth-coprime.md)
-
-In the defining characteristic there are exactly $k_3$ nontrivial factors for every $q$, all divisible by $q$. The least recovery multipliers for differences on length-two blocks at two cubic orbits and on length-three blocks at two quadratic orbits are $qM$ and $q^2M$, respectively. A family of $q$ independent scalar tests detects divisibility by $q^4$. [Number of factors](rank-six-fourth-generator-count.md) · [Cubic differences](rank-six-fourth-cubic.md#exact-summands-of-order-q) · [Quadratic differences](rank-six-fourth-quadratic.md#least-multiplier-for-a-quadratic-class-difference) · [Fourth-power tests](rank-six-fourth-characteristic-fourth-power.md) · [Exact multiplicities at seven field sizes](rank-six-fourth-characteristic.md)
+The rank-six quotient has one free summand and exactly $q^3+2q^2+3q+2$ nontrivial torsion factors. Their orders and multiplicities have closed formulas for every $q$. For example, swapping the lengths of a size-four and a size-two block at two distinct scalars gives a difference with least multiplier $q^4(q^2-1)^2$. At source ranks seven and above, every fourth-boundary class value admits a multiplier. [Full invariant-factor table and proof](rank-six-fourth-classification.md) · [Independent checks at seven field sizes](rank-six-fourth-characteristic.md) · [Rank transition](fourth-boundary-rational.md)
 
 ## How to check the classification
 
@@ -141,11 +139,7 @@ The earlier two- and three-lift examples motivated the four-lift calculation. Th
 
 ## Japanese summary
 
-階数6の四段手前では、標数と互いに素なねじれ部分の不変因子と重複度が全素数冪で決まりました。奇数標数の場合は2進成分も含みます。[閉じた式と証明](rank-six-fourth-coprime.md)
-
-標数側にも全素数冪でちょうど $q^3+2q^2+3q+2$ 個の非自明な因子があり、そのすべてが $q$ で割り切れます。三次軌道と二次軌道から作った二種類の指標値の差では、最小復元倍率がそれぞれ $q(q^2-1)$、$q^2(q^2-1)$ です。[因子数の証明](rank-six-fourth-generator-count.md) · [位数ごとの計算表](rank-six-fourth-characteristic.md)
-
-安定域の四段手前では、$U_6(q)$ から $U_8(q)$ への持ち上げで既約指標がちょうど一つ消えます。任意の指標値の整数結合について、何倍すれば復元できるか、あるいは何倍しても復元できないかを全素数冪で判定できます。源の階数が7以上なら、四段手前でもすべての値が有限倍率で復元できます。[失われる指標・不変因子・検算手順](fourth-boundary.md)
+$U_6(q)$ から $U_8(q)$ への持ち上げについて、全素数冪で商の不変因子と重複度が決まりました。自由成分は一つで、有限部分には六種類の位数が現れます。指標値の任意の整数結合について最小復元倍率を求められます。たとえば、異なる二つのスカラーで長さ4と長さ2のブロックを交換した指標値の差は、ちょうど $q^4(q^2-1)^2$ 倍で復元できます。[分類定理と検算手順](rank-six-fourth-classification.md) · [失われる指標](fourth-boundary.md#the-missing-character)
 
 安定域の三段手前では、全素数冪 $q$ で、どの共役類の指標値も階数6と8では単独で $q^2(q^4-1)$ 倍を要します。階数7とすべての階数9以上では共通の生成元の位数が $q^4-1$ に下がり、各共役類に必要な倍率をジョルダンブロックから判定できます。[不変因子・復元条件・階数8が例外になる理由](high-rank-third.md)
 

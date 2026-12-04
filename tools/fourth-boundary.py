@@ -2,7 +2,7 @@
 
 import argparse
 from collections import Counter
-from math import gcd
+from math import comb, gcd, lcm
 from pathlib import Path
 from runpy import run_path
 
@@ -65,6 +65,17 @@ def away_multiplier(q, terms):
     return modulus // divisor
 
 
+def closed_factors(q):
+    """Nontrivial invariant factors with multiplicities at U_6(q) to U_8(q)."""
+    m, M, B = q + 1, q**2 - 1, q**4 - 1
+    cubic_orbits = (q**3 - q) // 3
+    cubes = comb(q, 2) + 2 * int(q == 2)
+    count = q**3 + 2*q**2 + 3*q + 2
+    squares = count - cubic_orbits - 1 - cubes - q
+    return [(q, 1), (q*M, cubic_orbits), (q**2*M, squares),
+            (q**3*M, cubes - 1), (q**3*m*B, 1), (q**4*M*B, q)]
+
+
 def recovery_data(q, rank=6):
     if rank < 6 or not third["prime_power"](q):
         raise ValueError("a prime power and source rank at least six are required")
@@ -111,23 +122,38 @@ if __name__ == "__main__":
                       help="test rational recovery using block labels without enumerating the groups")
     fast.add_argument("--away", action="store_true",
                       help="compute the multiplier part coprime to q(q^2-1) in rank six from block labels")
+    fast.add_argument("--closed", action="store_true",
+                      help="give the closed rank-six invariant factors and the full least multiplier")
     args = parser.parse_args()
     if args.rank < 6 or not third["prime_power"](args.q):
         parser.error("a prime power and source rank at least six are required")
     inventory = labels["orbit_inventory"](args.q, args.rank)
-    if args.free_only or args.away:
-        if args.away and args.rank != 6:
-            parser.error("--away requires source rank six")
+    if args.free_only or args.away or args.closed:
+        if (args.away or args.closed) and args.rank != 6:
+            parser.error("--away and --closed require source rank six")
         if args.classes or any(s.isdecimal() for _, s in args.term):
             parser.error("the fast recovery tests take block labels; class indices need the full enumeration")
         try:
             marked = [(int(n), labels["parse_class"](s, inventory)) for n, s in args.term]
         except ValueError as error:
             parser.error(str(error))
+        if args.closed:
+            print("free rank 1; finite invariant factors (order: multiplicity):",
+                  dict(closed_factors(args.q)))
+            if not marked:
+                raise SystemExit
         value = sum(n*free_coordinate(args.q, t) for n, t in marked) if args.rank == 6 else 0
         print(f"free coordinate {value}; positive multiplier exists: {value == 0}")
         if args.away and value == 0:
             print(f"part of the least multiplier coprime to q(q^2-1): {away_multiplier(args.q, marked)}")
+        if args.closed and value == 0:
+            defining = run_path(str(here / "rank-six-fourth-local-tests.py"))
+            coprime = run_path(str(here / "rank-six-fourth-coprime.py"))
+            _, local_orders = defining["recovery"](args.q, marked)
+            _, other_order = coprime["recovery"](args.q, marked)
+            local_order = lcm(*local_orders)
+            print(f"defining part {local_order}; coprime part {other_order}")
+            print(f"least positive uniform multiplier {local_order * other_order}")
         raise SystemExit
     try:
         factors, types, recovery = recovery_data(args.q, args.rank)
