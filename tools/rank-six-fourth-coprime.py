@@ -1,4 +1,4 @@
-"""Prime-to-characteristic fourth-boundary recovery in source ranks six and seven."""
+"""Prime-to-characteristic fourth-boundary recovery in source ranks six through eight."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -276,8 +276,8 @@ def core_order_map(q, rank, gap=2):
 def recovery(q, terms, choices=None, rank=6):
     """Return (free coordinate, prime-to-q least multiplier), with None at nonzero free value."""
     terms = list(terms)
-    if rank not in (6, 7):
-        raise ValueError("source rank must be six or seven")
+    if rank not in (6, 7, 8):
+        raise ValueError("source rank must be six, seven or eight")
     free = sum(n*fourth["free_coordinate"](q,t) for n,t in terms if n) if rank == 6 else 0
     if free or not any(n for n,_ in terms):
         return free, None if free else 1
@@ -302,7 +302,7 @@ def recovery(q, terms, choices=None, rank=6):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("q", type=int)
-    parser.add_argument("--rank", type=int, choices=(6, 7), default=6)
+    parser.add_argument("--rank", type=int, choices=(6, 7, 8), default=6)
     parser.add_argument("--term", nargs=2, action="append", default=[], metavar=("COEFFICIENT", "CLASS"))
     args = parser.parse_args()
     if not hall["prime_power"](args.q):

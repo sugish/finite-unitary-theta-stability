@@ -146,7 +146,7 @@ def unit_index(p):
     return len(p)-1 if abs(p[-1]) == 1 and not any(p[:-1]) else None
 
 
-def clear_units(rows, columns):
+def clear_units(rows, columns, on_pivot=None):
     rows = [r for r in rows if r]
     while True:
         options = [(len(row), unit_index(p), i, j) for i, row in enumerate(rows) for j, p in row.items()
@@ -156,6 +156,8 @@ def clear_units(rows, columns):
         _, k, i, j = min(options)
         pivot = rows.pop(i)
         columns.remove(j)
+        if on_pivot is not None:
+            on_pivot(j, pivot)
         out = []
         for row in rows:
             if j in row:

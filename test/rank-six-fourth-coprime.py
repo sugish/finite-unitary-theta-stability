@@ -56,7 +56,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("q", nargs="*", type=int, help="prime powers (default 2,3)")
     p.add_argument("--limit", type=int, default=64, help="number of source classes tested per field")
-    p.add_argument("--rank", choices=(6,7), type=int, default=6)
+    p.add_argument("--rank", choices=(6,7,8), type=int, default=6)
     args = p.parse_args()
     for q in args.q or (2, 3):
         if not fourth["third"]["prime_power"](q) or args.limit < 1:

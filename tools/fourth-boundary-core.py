@@ -104,8 +104,8 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("q", type=int)
-    parser.add_argument("--rank", type=int, choices=range(3, 8), default=6)
-    parser.add_argument("--gap", type=int, choices=(2, 3), default=2)
+    parser.add_argument("--rank", type=int, choices=range(3, 9), default=6)
+    parser.add_argument("--gap", type=int, choices=(2, 3, 4), default=2)
     args = parser.parse_args()
     prime_power = run_path(str(Path(__file__).with_name("second-boundary-recovery.py")))["prime_power"]
     if not prime_power(args.q):
