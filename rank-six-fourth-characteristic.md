@@ -34,7 +34,7 @@ It uses the intermediate quotients $Q_5^{(3)}$ and $Q_4^{(2)}$. On a target of w
 
 All these columns vanish under the previous removal maps at $a-b$, at differences of quadratic orbits, and at differences of cubic orbits. The pre-existing free coordinate can be adjusted by a column $c_{P_0}$ with $P_0$ a simple cubic. Its value on the free coordinate is $-1$ and every $C_{ijk}$ is zero there. First realize the [previous joint quotient](fourth-boundary-detectors.md#independent-directions-in-rank-six), then correct all the flag coordinates by the columns $c_{h_T}$, and finally correct the free coordinate with $c_{P_0}$. This proves the proposition.
 
-**Six Smith calculations.** The computed multiplicities of exact defining-characteristic orders are shown below. In these rows the number of factors of order $q$ equals $n_3+1$ and the number of factors of order $q^4$ equals $q$. The number of factors of order $q^3$ equals $\binom q2$ at $q=3,4,5,7,8$ and equals three at $q=2$. For every $q$ the [fourth-power detectors](rank-six-fourth-characteristic-fourth-power.md) prove that $q$ independent factors have orders divisible by $q^4$. The [cubic](rank-six-fourth-cubic.md) and [quadratic](rank-six-fourth-quadratic.md) relations split off specified summands of exact orders $q$ and $q^2$. [Determinantal formula and complete small-field orders](fourth-boundary.md#evaluation-and-independent-checks) · [Rank-six primary Smith verification](test/rank-six-fourth-primary.py)
+**Seven Smith calculations.** Each entry counts factors of the indicated exact order in the full source quotient. The number of factors of order $q^4$ equals $q$ at every field size in the table. [Determinantal formula](fourth-boundary.md#evaluation-and-independent-checks) · [Local Smith check](test/rank-six-fourth-primary.py)
 
 | $q$ | $q$ | $q^2$ | $q^3$ | $q^4$ |
 |---:|---:|---:|---:|---:|
@@ -44,6 +44,9 @@ All these columns vanish under the previous removal maps at $a-b$, at difference
 | 5 | 41 | 136 | 10 | 5 |
 | 7 | 113 | 323 | 21 | 7 |
 | 8 | 169 | 461 | 28 | 8 |
+| 9 | 241 | 634 | 36 | 9 |
+
+There are exactly $(q^3-q)/3+1$ factors of order $q$ and every remaining one is divisible by $q^2$. In addition, $\binom q2$ direct summands of exact order $q^3$ and $q$ direct summands of exact order $q^4$ have explicit witnesses for every prime power. At $q=2$ the direct Smith calculation supplies two further factors of order eight. [Exact first two layers](rank-six-fourth-second-layer.md) · [Exact cube-order witnesses](rank-six-fourth-cube-edges.md) · [Exact fourth-power witnesses](rank-six-fourth-q4-split.md) · [Additional square-order witnesses](rank-six-fourth-regular-flags.md)
 
 The sum of the four columns is $k_3=q^3+2q^2+3q+2$ by the [generator-count theorem](rank-six-fourth-generator-count.md), valid for every prime power. The [local Smith calculation](test/rank-six-fourth-primary.py) eliminates the top injection block using the Gram matrix of marks of weight at most three. It retains each top-source integrality congruence and rejects any diagonal entry that reaches the requested precision. At $q=7,8$ it uses 164,224 and 348,948 rank-six classes. On a free-null input at the defining prime it combines the local order with the [coprime calculation](rank-six-fourth-coprime.md#least-multiplier-of-a-combination) to give the full least multiplier.
 
@@ -51,9 +54,10 @@ The sum of the four columns is $k_3=q^3+2q^2+3q+2$ by the [generator-count theor
 python -B -S test/rank-six-fourth-primary.py 7 7 --power 5
 python -B -S test/rank-six-fourth-primary.py 8 2 --power 13
 python -B -S test/rank-six-fourth-primary.py 2 2 --power 5 --term 1 1.0:4,1.1:2
+python -B -S test/rank-six-fourth-primary.py 9 3 --power 9 --term 1 1.0:4,1.1:2
 ~~~
 
-The third command gives $16\cdot45=720$ for the indicated single class.
+The third command gives $16\cdot45=720$ for the indicated single class. The last checks 682,600 classes in characteristic three with extension degree two and gives $6,561\cdot524,800=3,443,212,800$.
 
 Run the [flag checker](test/rank-six-fourth-scalar-flags.py) with the following commands. The first compares the flag divisibility against the full recovery lattice on all 324 and 1,888 normalized indicators, after removing their free components. The second checks the integer witness matrices at four further field sizes.
 

@@ -61,4 +61,37 @@ Fix $R$ and localize at $p$. The $n_3-1$ differences $t_P-t_R$ are killed by $q$
 
 Over the integers each individual difference has exact order $qM$. If there is a third cubic orbit $S$, the array $v=\mathbf1_P-\mathbf1_S$ lies in $A_3$ because both simple orbits have the same centralizer and only the empty proper submodule. Its pure-removal coordinate modulo $qM$ takes value one on $t_P-t_R$. Fixing $S,R$ gives a diagonal retraction on the $n_3-2$ differences with $P\ne S,R$, which split off integrally. At $q=2$ there are exactly two cubic orbits. The array $\mathbf1_P-\mathbf1_R$ takes value two on their difference, a unit modulo $M=3$, and the individual mark already detects its defining part of order two. Finally, $J_2(P)$ has just one nonempty mark of dimension at most three, namely $P$. Its normalized indicator has class $-x-t_P$. This identifies the order of the difference with the least multiplier for the two original character values.
 
+## A separate exact summand for every cubic orbit
+
+In the $p$-primary torsion, the elements $t_P-u$ over **all** $n_3=(q^3-q)/3$ cubic orbits generate a direct summand $(\mathbb Z/q)^{n_3}$. To prove the absolute upper bound, use the pointwise identity $N_2=N_1$ on rank three. Here $N_j(\lambda)$ counts submodules of dimension $j$ at the signed Hall parameters; duality pairs submodule dimensions one and two. In terms of signed injections this gives the localized relation
+$$
+ \sum_{|\mu|=2}\frac{q}{c_\mu}I_\mu
+       +\frac{q}{m}\sum_i I_i=0,\qquad m=q+1.
+$$
+Indeed the signed line centralizer is $-m$ and every plane centralizer has positive sign and $p$-part at most $q$. All coefficients therefore belong to $\mathbb Z_{(p)}$.
+
+Multiply by $I_P$ on the rank-six source. On any class carrying a simple constituent at $P$, removing one such constituent leaves exactly rank three and preserves all the marks in this relation, which omit the cubic orbit. Thus the product vanishes also on a class supported entirely at $P$. Products on disjoint orbits are the injections $I_{P\oplus\mu}$ and $I_{P\oplus i}$. Their marked rows are respectively $t_P-u-\sum_i B_{\mu i}v_i$ and $v_i$. The rank-two class equation gives $\sum_\mu 1/c_\mu=1$, and the rank-two mean of $B_{\mu i}$ is $1/m$: the signed injection $I_i=-mB_{\cdot i}$ has mean $-1$. Hence every $v_i$ coefficient cancels and the localized relation reads
+$$
+                         q(t_P-u)=0 .
+$$
+This also forces the integral free coordinate of $t_P-u$ to vanish, since its value is an integer and $q$ times that value is zero in $\mathbb Z_{(p)}$. The individual cubic detectors in this note vanish on $u$ and take value $\mathbf1_{P=R}$ on $t_R$. They give a retraction modulo $q$ for all $n_3$ witnesses. When a simple quadratic orbit $H$ exists, $t_P-u$ is itself the class of $I_{P\oplus H}$, since $H$ has no scalar mark. The proof also applies at $q=2$, where there is no such orbit. The [integral orders of pairwise differences](#exact-summands-of-order-q) retain the factor $M$ away from the defining characteristic.
+
+## One additional summand from regular types
+
+The defining-characteristic torsion admits a direct summand $(\mathbb Z/q)^{n_3+1}$. For the extra witness, put one Jordan block of length six at every orbit of degree at most six in a target $K$. On every rank-six source, $c_K=(-q)^6$ is a constant, whose class in the fourth boundary is zero. Its submodules of weight at most six have at most one Jordan block per orbit; call these types regular. Each occurs with coefficient one. The number $R_j$ of regular types in weight $j$ has generating function $(1+s)/(1-qs)$ through degree six, so $R_0=1$, $R_j=mq^{j-1}$ for $j\ge1$. A fixed regular mark of weight $d$ occurs inside exactly $R_{j-d}$ regular types in weight $j$ with coefficient one, by removing its boxes orbit by orbit. A nonregular mark never occurs. [Regular-target count](rank-five-third-presentation.md#the-defining-characteristic-group-in-rank-five)
+
+In the [marked presentation](fourth-boundary-presentation.md#the-six-families-of-coordinates), the coefficient on a regular mark paired at weights $j,j'$ is $R_{j-d}-R_{j'-d}$. Every index $j-d,j'-d$ in the table is at least two, so every coefficient is divisible by $q$. Let $V$ be the integral vector obtained by dividing this entire marked row by $q$. Its class satisfies $qV=0$ over the integers. On each regular triple mark its coefficient is $(R_2-R_3)/q=m(1-q)$, a unit at $p$.
+
+Fix a scalar $a$, a cubic simple $P$, and put $X=-q$, $T=1+X+X^2$. Take an array on the four triple types $J=J_3(a)$, $K_a=J_2(a)\oplus a$, $D=a^{\oplus3}$ and $P$, with
+$$
+ \left(\frac{v_J}{c_J},\frac{v_{K_a}}{c_{K_a}},
+        \frac{v_D}{c_D},\frac{v_P}{c_P}\right)
+       =\frac{1}{X^3}(XT,-T,1,-X^3).
+$$
+All other entries are zero. The array $v$ is $p$-integral: the $p$-parts of $c_J,c_{K_a},c_D$ are $q^2,q^3,q^3$, respectively, and $v_J$ is a unit. It belongs to the localized [pure-removal lattice $A_3$](rank-six-fourth-split-primes.md#pure-submodule-removal). Indeed the plane counts at $J_2(a)$ and $a^{\oplus2}$ on the three scalar types are $(1,X,0)$ and $(0,1,T)$, both orthogonal to $(XT,-T,1)$. Their sum is the line count by $N_2=N_1$; every other nonempty proper mark vanishes. The empty count gives $(X-1)T+1-X^3=0$.
+
+Let $L_v$ be the pure-removal coordinate given by $A_3$ reduced modulo $q$, and $\phi_P$ the individual cubic coordinate above. The functional $L_v-v_P\phi_P$ kills every $t_R-u$. It sees only the three displayed scalar triple marks, of which just $J$ is regular. Therefore it takes the unit $m(1-q)v_J$ on $V$. The individual cubic evaluations of $V$ can be removed by subtracting multiples of $t_R-u$. Together these $q$-annihilated witnesses have an invertible evaluation matrix modulo $q$, giving the claimed splitting.
+
+This splitting is simultaneous with the [quadratic summands](rank-six-fourth-quadratic.md). The new functional is zero on their witnesses, whose marks involve a quadratic orbit. Conversely, $V$ is invariant under every permutation of the quadratic labels, so every quadratic removal difference sends it to zero. At $q=2$ the quadratic family is empty.
+
 The [finite check](test/rank-six-fourth-cubic.py) evaluates the lifted means on columns, the signed flags and Möbius formula, and the rank-six relation for two distinct cubic orbits. Run `python -B -S test/rank-six-fourth-cubic.py 2 3` from the repository root.

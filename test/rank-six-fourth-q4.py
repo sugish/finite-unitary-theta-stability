@@ -10,8 +10,8 @@ import argparse
 import json
 
 
-# Degree 21 is the largest coefficient needed after clearing 120*q^15.
-LIMIT = 22
+# The direct-summand certificate uses coefficients through 15+4+4.
+LIMIT = 24
 ZERO = ()
 ONE = (1,)
 
@@ -192,7 +192,7 @@ PAIRS = {"y": (3, 6), "v": (4, 5), "z": (4, 6), "t": (5, 6)}
 WEIGHT = {"y": 1, "v": 1, "z": 2, "t": 3}
 
 
-def check(data):
+def check(data, power=4):
     marks = [(name, t, tuple(data["marks"].get(f"{name}:{key(t)}", [])))
              for name, k in WEIGHT.items() for t in profiles(k)]
 
@@ -208,27 +208,29 @@ def check(data):
     keys = {key(s) for s in sources}
     if len(keys) != 211 or len(marks) != 16:
         raise ArithmeticError("unexpected signed orbit enumeration")
-    # Both normalized indicators are free-null; exchanging the distinguished
-    # scalars negates the second value.
-    on_diagonal = projected(6, ((4,), (2,), ()))
-    off_diagonal = projected(6, ((2,), (), ((1, (4,)),)))
-    if not on_diagonal or on_diagonal[0] != -1 or (off_diagonal and off_diagonal[0]):
-        raise ArithmeticError("failure of the scalar witness determinant")
-
     for cert in data["certificates"]:
         mark_values = data["marks"] | cert.get("additional_marks", {})
         marks = [(name, t, tuple(mark_values.get(f"{name}:{key(t)}", [])))
                  for name, k in WEIGHT.items() for t in profiles(k)]
-        on_diagonal = projected(6, ((4,), (2,), ()))
-        off_diagonal = projected(6, ((2,), (), ((1, (4,)),)))
-        if not on_diagonal or on_diagonal[0] != -1 or (off_diagonal and off_diagonal[0]):
-            raise ArithmeticError("failure of the local scalar witness determinant")
+        if power == 4:
+            on_diagonal = projected(6, ((4,), (2,), ()))
+            long_only = projected(6, ((4,), (), ((1, (2,)),)))
+            short_only = projected(6, ((2,), (), ((1, (4,)),)))
+            if (not on_diagonal or on_diagonal[0] != -1 or not long_only or long_only[0] != -1
+                    or (short_only and short_only[0])):
+                raise ArithmeticError("failure of the scalar witness determinant")
+        else:
+            corner = mark_values.get("t:11/1", [0])[0]
+            double_only = mark_values.get("t:11/-/1:1", [0])[0]
+            line_only = mark_values.get("t:1/-/1:11", [0])[0]
+            if corner - double_only + line_only != -1:
+                raise ArithmeticError("failure of the triangle witness determinant")
         denominator = cert["denominator"]
         residue = cert["residue"]
         if set(residue) - keys:
             raise ArithmeticError("unknown source profile")
         numerator = {s: add(multiply((denominator,), projected(6, s)),
-                            multiply(term(4), tuple(residue.get(key(s), [])))) for s in sources}
+                            multiply(term(power), tuple(residue.get(key(s), [])))) for s in sources}
         count = 0
         for j in range(6):
             for t in profiles(j):
@@ -245,15 +247,16 @@ def check(data):
                     coeff = multiply(tu, inverse(su))
                     z = multiply(multiply(z, coeff), numerator[s])
                     w = add(w, multiply(term(term_shift, (-1)**j), z))
-                if any(w[:19]):
-                    raise ArithmeticError(("surviving degree below q^4", cert["primes"], key(t)))
+                cutoff = 15+power
+                if any(w[:cutoff]):
+                    raise ArithmeticError(("surviving coefficient", power, cert["primes"], key(t)))
                 for h in range(3):
-                    coeff = w[19+h] if len(w)>19+h else 0
+                    coeff = w[cutoff+h] if len(w)>cutoff+h else 0
                     for p in cert["primes"]:
                         if denominator % p == 0:
                             raise ArithmeticError("a certificate denominator is a nonunit")
-                        power = {2:3, 3:1, 5:1}[p]
-                        if coeff % p**max(0, power-h):
+                        valuation = {2:3, 3:1, 5:1}[p]
+                        if coeff % p**max(0, valuation-h):
                             raise ArithmeticError(("small-prime coefficient", p, h, key(t)))
                 count += 1
         print(f"211 source profiles, 16 marks, {count} lower profiles; primes {cert['primes'] or 'above five'}")
@@ -261,9 +264,10 @@ def check(data):
         raise ArithmeticError("incomplete small-prime coverage")
     if not any(not cert["primes"] and 120 % cert["denominator"] == 0 for cert in data["certificates"]):
         raise ArithmeticError("incomplete large-prime coverage")
-    print("The q scalar maps have witness matrix -I modulo q.")
+    print(("The q scalar maps" if power == 4 else "The scalar triangle maps")
+          + " have witness matrix -I modulo q.")
 
-def direct(data, q):
+def direct(data, q, power=4):
     """Use actual labelled classes and ordinary integer arithmetic at one field size."""
     third = run_path(str(Path(__file__).resolve().parents[1] / "tools" / "third-boundary.py"))
     if not third["prime_power"](q):
@@ -300,14 +304,14 @@ def direct(data, q):
                     result += (1 if j == fr else -1)*count*sign*at(marks.get(name+":"+ident, ()))
         return result
 
-    period = q**19
+    period = q**(15+power)
     accum = Counter()
     for s in levels[6]:
         signs, ident = actual(s)
         if not signs:
             continue
         subs = third["subgroup_counts"](s, degrees, q)
-        num = denominator*proj(6,subs)+q**4*signs*at(cert["residue"].get(ident, []))
+        num = denominator*proj(6,subs)+q**power*signs*at(cert["residue"].get(ident, []))
         c = arith["centralizer"](q, degrees, s)
         cp = third["primary_part"](c, p)
         scaled = num*(q**15//cp)*pow(c//cp, -1, period)%period
@@ -321,14 +325,17 @@ def direct(data, q):
             if (accum[t]*e-expected)%period:
                 raise ArithmeticError(("direct labelled-source verification",q,t))
     print(f"q={q}: {len(levels[6])} labelled source classes, "
-          f"{sum(len(v) for v in levels[:6])} lower injections agree modulo q^4")
+          f"{sum(len(v) for v in levels[:6])} lower injections agree modulo q^{power}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--direct", nargs="*", type=int, default=[])
+    parser.add_argument("--cube", action="store_true", help="check the three-line-cycle certificate modulo q^3")
     args = parser.parse_args()
-    data = json.loads(Path(__file__).with_suffix(".json").read_text(encoding="utf-8"))
-    check(data)
+    power = 3 if args.cube else 4
+    filename = f"rank-six-fourth-q{power}.json"
+    data = json.loads(Path(__file__).with_name(filename).read_text(encoding="utf-8"))
+    check(data, power)
     for field in args.direct:
-        direct(data, field)
+        direct(data, field, power)
