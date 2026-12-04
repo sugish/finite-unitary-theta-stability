@@ -45,6 +45,16 @@ All these columns vanish under the previous removal maps at $a-b$, at difference
 | 7 | 113 | 323 | 21 | 7 |
 | 8 | 169 | 461 | 28 | 8 |
 
+The sum of the four columns is $k_3=q^3+2q^2+3q+2$ by the [generator-count theorem](rank-six-fourth-generator-count.md), valid for every prime power. The [local Smith calculation](test/rank-six-fourth-primary.py) eliminates the top injection block using the Gram matrix of marks of weight at most three. It retains each top-source integrality congruence and rejects any diagonal entry that reaches the requested precision. At $q=7,8$ it uses 164,224 and 348,948 rank-six classes. On a free-null input at the defining prime it combines the local order with the [coprime calculation](rank-six-fourth-coprime.md#least-multiplier-of-a-combination) to give the full least multiplier.
+
+~~~sh
+python -B -S test/rank-six-fourth-primary.py 7 7 --power 5
+python -B -S test/rank-six-fourth-primary.py 8 2 --power 13
+python -B -S test/rank-six-fourth-primary.py 2 2 --power 5 --term 1 1.0:4,1.1:2
+~~~
+
+The third command gives $16\cdot45=720$ for the indicated single class.
+
 Run the [flag checker](test/rank-six-fourth-scalar-flags.py) with the following commands. The first compares the flag divisibility against the full recovery lattice on all 324 and 1,888 normalized indicators, after removing their free components. The second checks the integer witness matrices at four further field sizes.
 
 ~~~sh
