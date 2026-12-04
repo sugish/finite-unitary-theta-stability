@@ -1,0 +1,286 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9.05in,centering]{geometry}
+\usepackage{amsmath,amssymb}
+\DeclareFontFamily{U}{msb}{}
+\DeclareFontShape{U}{msb}{m}{n}{<-> msbm10}{}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!50!black,citecolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Integral character recovery from U4(q) to U6(q)},pdfauthor={Hiroki Sugishita}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\DeclareMathOperator{\avg}{avg}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\title[Integral character recovery from rank four to rank six]{Integral character recovery from \(U_4(q)\) to \(U_6(q)\)}
+\author{Hiroki Sugishita}
+\date{December 4, 2026}
+\subjclass[2020]{20G40, 20C33}
+\keywords{finite unitary group, theta lift, Weil character, Hall polynomial, integral recovery}
+\begin{document}
+\begin{abstract}
+Let \(q\) be a prime power and put \(D=q^2(q^2-1)\). For the unitary
+theta lift from rank four to rank six, we prove that the stable lattice
+of Weil columns modulo the columns at this target is \((\Z/D\Z)^{q+1}\).
+Thus every ordinary character value can be recovered rationally, and
+integral recovery is governed by \(q+1\) independent congruences. We
+give these congruences explicitly in terms of the scalar eigenspace
+dimensions of a representative of each source class. Every individual
+class requires multiplier \(D\) for \(q\ge4\). For \(q=2,3\) we determine
+the classes for which a smaller multiplier suffices. The proof combines
+Hall identities, integral group means, and an exact integer-lattice
+calculation for the field of size two.
+\end{abstract}
+\maketitle
+
+\section{The quotient at a single target}
+For each \(j\ge0\) let \(G_j=U_j(q)\) be the full isometry group of a
+nondegenerate Hermitian space over \(\F_{q^2}\). The target is one
+fixed group, \(G_6\). Given values there of the lift of an unknown
+ordinary character of \(G_4\), which integer combinations of its values
+on \(G_4\) can one recover by integer coefficients independent of the
+character?
+
+For \(h\in G_n\) write its Weil column on \(G_r\) as
+\[
+ c_h(g)=(-q)^{\dim_{\F_{q^2}}\ker(g\otimes h-1)}.
+\]
+The Weil character on the tensor pair is \((-1)^{rn}c_h(g)\) in the
+normalization of \cite[(1.1)]{GLT}. This sign is positive for our source
+\(r=4\). Let \(L_{4,n}\) be the integer span of the columns of \(G_n\)
+on \(G_4\), and write \(S_4=\sum_{n\ge0}L_{4,n}\). The first-boundary
+theorem gives \(L_{4,n}=S_4\) for \(n\ge8\) and
+\(S_4/L_{4,7}\simeq\Z/D\Z\) with \(D=q^2(q^2-1)\) \cite{first}.
+Two ranks before stability the exponent stays the same and the number
+of independent residues grows with the size of the field.
+
+\begin{theorem}\label{th:four-second}
+Let \(A=\mu_{q+1}\subset\F_{q^2}^{\times}\) be the group of norm-one
+scalars. For every prime power \(q\) the quotient has the presentation
+\[
+ S_4/L_{4,6}\ \simeq\ (\Z/D\Z)x\ \oplus\
+      \big((\Z/D\Z)^A/\langle(1,\ldots,1)\rangle\big)
+      \ \simeq\ (\Z/D\Z)^{q+1}.
+\]
+Every weight-two target column represents \(x\). For \(a\in A\), the
+column of the single Jordan block \(J_3(a)\) represents the scalar
+coordinate vector \(z_a\) in the second summand. In particular
+\(\sum_a z_a=0\), and \(x\) and any \(q\) of the \(z_a\) give a basis
+over \(\Z/D\Z\).
+\end{theorem}
+
+The proof for \(q>2\) uses a degree-two orbit for the upper presentation
+in Section~\ref{sec:upper}. Section~\ref{sec:lower} constructs a
+surjection in the opposite direction over every field. An integer
+certificate in Section~\ref{sec:q2} supplies the missing upper bound
+at \(q=2\). The source-rank-three quotient two ranks before stability
+has a free summand \cite{rankthree}. In source rank four the quotient is
+finite. The stable lattice contains every centralizer-normalized class
+indicator, so the rank-six columns span all complex class functions on
+\(G_4\) after extension of scalars, and the lift on complex class
+functions is injective.
+
+\subsection{Comparison with the literature}
+The character-level theory of Guralnick, Larsen and Tiep relates
+irreducible characters to finite dual pairs \cite{GLT}. Ma, Qiu and Zou
+study the theta correspondence and Hecke algebras over finite fields
+\cite{MQZ}. Our invariant keeps the integral span of all columns at
+one target. The calculation determines its elementary divisors and
+locates the individual source evaluations in the quotient. The author
+has not identified an earlier calculation of this integral quotient.
+
+\subsection{Conventions and the Hall formulas}
+Parametrize unitary conjugacy classes by partitions \(\lambda_O\) on the
+orbits \(O\) of \(a\mapsto a^{-q}\) in \(\overline\F_q^{\times}\)
+\cite{Wall,TV}. Their weight is \(|\lambda|=\sum_O |O|\,|\lambda_O|\).
+Use inverse orbit labels on the source, so equal labels contribute
+fixed tensors. For one orbit put \(X=(-q)^{|O|}\). At positive
+prime-power values of an indeterminate \(X\), \(B_{h\lambda}(X)\)
+counts submodules of type \(\lambda\) in a nilpotent module of type
+\(h\), equivalently quotients of that type. Also \(I_\lambda(\nu;X)\)
+counts injections of type \(\lambda\) into type \(\nu\). The subgroup
+formula and counting homomorphisms by their image give integral
+polynomials. Use their signed specializations and take products over
+orbits. With \(N_i(h)=\sum_{|\lambda|=i}B_{h\lambda}\), the formulas
+from \cite{first} used below are
+\[
+ c_h=\sum_{|\lambda|\le r} B_{h\lambda}I_\lambda,
+ \qquad N_i(h)=N_{|h|-i}(h),\qquad
+ \avg_{g\in G_r}c_h(g)=\sum_{i=0}^r(-1)^i N_i(h).
+\]
+Coefficients outside the possible interval are zero. The first identity
+is unitriangular in the target type at its own weight; the injections
+of weights at most \(r\) consequently generate the stable lattice.
+At weight \(r\), \(I_\nu\) is supported on its one matching class, on
+which its value is \((-1)^r|C_{G_r}(g_\nu)|\) \cite[Prop.~3.1]{TV}.
+We use \(J_k(a)\) for a block of size \(k\) at a scalar \(a\), and an
+orbit letter by itself for its simple type.
+
+\input{rank-four-second-upper}
+\input{rank-four-second-lower}
+
+\section{The field of size two and proof of the presentation}\label{sec:q2}
+For \(q>2\) the presentation in Section~\ref{sec:upper} surjects onto the
+actual quotient. After fixing \(b\) and eliminating \(z_b\), the map
+back from Section~\ref{sec:lower} sends \(x\) to \((1,0)\) and each
+\(z_s\), \(s\ne b\), to \((1,-e_s)\). These vectors form a basis of
+\((\Z/D\Z)^{q+1}\), so the two groups are isomorphic.
+
+At \(q=2\) we compute \([S_4:L_{4,6}]=1728=12^3\). Here are the data
+and the integer procedure for this step. The numbers of eigenvalue orbits
+of degrees one through eight are \(3,0,2,3,6,9,18,30\). They follow
+successively by subtracting shorter orbits from the \(2^d-(-1)^d\)
+fixed points of the \(d\)th iterate. Enumerate a partition at each orbit
+up to the total weight under consideration. This gives 60 source types,
+324 target types of weight six, and 1,560 of weight eight. For each
+target \(h\), compute the integer vector indexed by the source types as
+\[
+ v_h(\nu)=(-2)^{\sum_O |O|\sum_{i,j}\min(h_{O,i},\nu_{O,j})}.
+\]
+The exponent is the dimension of the space of intertwiners between
+matching Jordan blocks. The verifier carries out these steps:
+\begin{enumerate}
+\item Compute a triangular integer row basis \(H\) of the span of the
+\(v_h\) for \(|h|\le4\). This is \(S_4\) by the stable theorem. The
+program checks equality with the weight-eight span in both directions.
+For the upper inclusion it groups equivalent targets under relabelings
+of equal-degree orbits and ignores blocks invisible to the source;
+this yields 224 membership checks at weight eight.
+\item Compute a triangular integer row basis \(B\) of the 324 vectors
+of weight six. These reductions use integer row additions and swaps,
+with exact Euclidean division. Express every row of \(B\) in the basis
+\(H\), checking that all coordinates are integral and reconstruct that
+row. The resulting square matrix is triangular of size 60. In the
+verifier's ordering its absolute diagonal entries are 12 at positions
+56, 57 and 60, and one elsewhere. Their product gives the asserted index.
+\end{enumerate}
+The program also tests the common image of the weight-two columns, the
+vanishing sum of the three scalar generators and the images of all
+60 normalized source indicators. It can be run from the repository
+root using the Python standard library:
+\begin{center}\texttt{python -B -S test/rank-four-second.py 2}.\end{center}
+The lower-bound map already surjects onto a group of order \(12^3\).
+Equality of orders proves it is an isomorphism at \(q=2\). Under that map
+the image of \(z_b\) is \((1-(q+1),\boldsymbol{1})\), which is the
+negative of the sum of the other \(q\) scalar images. This also proves
+the symmetric presentation at \(q=2\) and completes the proof of
+Theorem~\ref{th:four-second}. The same integer procedure independently
+gives four factors of 72 over \(q=3\) and five factors of 240 over \(q=4\),
+and checks the class formula of Section~\ref{sec:four-recovery} on all
+188 and 470 source classes respectively. See \cite{replay} for the implementation.
+
+\section{The denominators of source character values}\label{sec:four-recovery}
+For a source conjugacy class \(C\) let \(g_C\in C\) and define
+\begin{equation}\label{eq:four-data}
+ d_a(C)=\dim_{\F_{q^2}}\ker(g_C-a),\qquad
+ t_a(C)=\frac{1-(-q)^{d_a(C)}}{q+1},\qquad
+ k(C)=1-\sum_{a\in A}t_a(C).
+\end{equation}
+Define the lift by
+\((\Theta_{4,6}\chi)(h)=\avg_{g\in G_4}\overline{\chi(g)}c_h(g)\).
+\begin{corollary}\label{cor:four-criterion}
+For integers \(n_C\), put \(K=\sum_C n_C k(C)\) and
+\(T_a=\sum_C n_C t_a(C)\). For a fixed \(b\in A\) the least positive
+integer \(u\) for which \(u\sum_C n_C\chi(g_C)\) is an integer combination
+of values of \(\Theta_{4,6}\chi\), with one choice of coefficients for
+every ordinary complex character \(\chi\), is
+\[
+ \frac{D}{\gcd\bigl(D,K,(T_a-T_b)_{a\ne b}\bigr)}.
+\]
+Thus integral recovery with multiplier one is equivalent to
+\(K\equiv0\pmod D\) and equality of all \(T_a\) modulo \(D\).
+\end{corollary}
+
+\begin{proof}
+Write \(Z=|C_{G_4}(g_C)|\mathbf1_{C^{-1}}\), a positive top injection.
+Its group-average pairing with \(\overline\chi\) is \(\chi(g_C)\).
+We compute its coordinates under the lower-bound map, including the
+normalization in \eqref{eq:four-second-T}. Put \(s_a=(-q)^{d_a(C)}\).
+Multiplication by \(c_a\) scales \(Z\) by \(s_a\), using the inverse
+class in the pairing. The first-boundary map sends \(Z\) to \(-1\);
+hence \(F_a(Z)=-s_a\). The coordinate \(P_a(Z)\) modulo \(q^2\) is
+therefore \(t_a(C)-t_b(C)\).
+
+In \eqref{eq:four-second-E}, the difference of the first means is
+\(-(s_a-s_b)\). The difference of the second means is \((s_a-s_b)R\),
+where \(R=\avg_{g\in G_2} Z(g\oplus B_v)\). If the class \(C^{-1}\)
+admits the prescribed scalar plane, removing its two simple blocks
+leaves a unique type in \(G_2\), represented by \(g'\). In this case
+\(R=|C_{G_4}(g_C)|/|C_{G_2}(g')|\). The block-diagonal subgroup
+\(C_{G_2}(g')\times G_2\) in the larger centralizer shows that
+\(|G_2|=q(q+1)(q^2-1)\) divides \(R\). With no such plane \(R=0\).
+After division by \(q+1\), the coordinate \(T_a(Z)\) of
+\eqref{eq:four-second-T} is also \(t_a(C)-t_b(C)\) modulo \(M\).
+Together with \eqref{eq:four-second-F} this identifies the class as
+\[
+ [Z]=-k(C)x-\sum_{a\in A} t_a(C)z_a.
+\]
+The signs here account for the first-boundary image \(-1\) of a positive
+top injection in even rank. Since the ordinary irreducible characters
+span all class functions, uniform integral recovery of the proposed
+combination is equivalent to membership of the corresponding combination
+of indicators in the target lattice. The order of its image in the
+presentation of Theorem~\ref{th:four-second} is the stated multiplier.
+\end{proof}
+
+\begin{corollary}\label{cor:four-single}
+Every individual source class requires exactly the multiplier \(D\),
+except for the classes over \(q=2,3\) having every norm-one scalar as
+an eigenvalue. In those cases the exact multiplier is \(D/q\).
+\end{corollary}
+\begin{proof}
+If some scalar label is missing, the corresponding \(t_a(C)\) is zero.
+Any common divisor of \(D,k(C)\) and all the scalar differences must
+therefore divide every \(t_a(C)\). It divides \(k(C)+\sum_a t_a(C)=1\),
+proving the full multiplier. For \(q\ge4\) there are at least five labels
+and the source dimension is four, so some label is always missing.
+
+For \(q=3\), if all four labels occur, their eigenspaces each have
+dimension one. All \(t_a(C)=1\) and \(k(C)=-3\); the multiplier is
+\(72/3=24\). For \(q=2\), all three positive eigenspace dimensions are
+either \((1,1,1)\) or a permutation of \((2,1,1)\). The corresponding
+vectors of \(t_a(C)\) are \((1,1,1)\) and \((-1,1,1)\); the values
+of \(k(C)\) are respectively \(-2\) and zero. The gcd is two in both
+cases, giving multiplier \(12/2=6\).
+\end{proof}
+There is one exceptional class among the 188 at \(q=3\). At \(q=2\)
+one of the three labels has algebraic multiplicity two. Its two possible
+Jordan partitions give six exceptional classes among the 60.
+
+For a recoverable difference with multiplier one, take distinct labels
+\(a,b\). The two types \(J_3(a)\oplus b\) and \(a\oplus J_3(b)\)
+have the same scalar eigenspace dimensions. Their values can therefore
+be subtracted integrally at the specified target.
+
+\paragraph{Authorship.}
+Hiroki Sugishita considered the proof strategy and chose the research
+direction. OpenAI Codex assisted in developing and checking the arguments,
+writing the verification programs, and drafting the manuscript. The
+author takes responsibility for the work. External review is pending.
+
+\enlargethispage{2\baselineskip}
+\begin{thebibliography}{9}\raggedright
+\bibitem{GLT} R. M. Guralnick, M. Larsen and P. H. Tiep,
+\emph{Character levels and character bounds}, Forum Math. Pi \textbf{8}
+(2020), e2. \href{https://doi.org/10.1017/fmp.2019.9}{doi:10.1017/fmp.2019.9}.
+\bibitem{MQZ} J.-J. Ma, C. Qiu and J. Zou, \emph{Generic Hecke algebra
+and theta correspondence over finite fields}, Adv. Math. \textbf{438}
+(2024), 109444. \href{https://doi.org/10.1016/j.aim.2023.109444}{doi:10.1016/j.aim.2023.109444}.
+\bibitem{first} H. Sugishita, \emph{The integral boundary of finite
+unitary theta lifts over every finite field}, preprint (2026),
+\href{https://github.com/sugish/finite-unitary-theta-stability/blob/7172a36/paper/unitary-boundary-all-q.pdf}{fixed manuscript}.
+\bibitem{rankthree} H. Sugishita, \emph{Character recovery two ranks
+before stability for finite unitary groups of rank three}, preprint
+(2026), \href{https://github.com/sugish/finite-unitary-theta-stability/blob/f7480dc/paper/rank-three-second.pdf}{fixed manuscript}.
+\bibitem{replay} H. Sugishita, \emph{Rank-four second-boundary integer
+verification}, accompanying implementation (2026),
+\href{https://github.com/sugish/finite-unitary-theta-stability/blob/29f626d/test/rank-four-second.py}{verification program at revision 29f626d}.
+\bibitem{TV} N. Thiem and C. R. Vinroot, \emph{On the characteristic
+map of finite unitary groups}, Adv. Math. \textbf{210} (2007),
+707--732. \href{https://doi.org/10.1016/j.aim.2006.07.018}{doi:10.1016/j.aim.2006.07.018}.
+\bibitem{Wall} G. E. Wall, \emph{On the conjugacy classes in the
+unitary, symplectic and orthogonal groups}, J. Austral. Math. Soc.
+\textbf{3} (1963), 1--62. \href{https://doi.org/10.1017/S1446788700027622}{doi:10.1017/S1446788700027622}.
+\end{thebibliography}
+\end{document}

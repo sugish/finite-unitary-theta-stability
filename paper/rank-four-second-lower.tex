@@ -1,0 +1,102 @@
+\section{Independent scalar detectors}\label{sec:lower}
+
+Put \(m=q+1\), \(M=q^2-1\), \(D=q^2M\), and \(A=\mu_{q+1}\).
+We construct \(q+1\) independent coordinates of order \(D\) on
+\(S_4/L_{4,6}\) for every prime power \(q\). Fix \(b\in A\).
+Use \(x\) for the image of a fixed column of weight two and \(z_s\)
+for the image of \(c_{J_3(s)}\). The columns themselves may be used
+for these symbols before passing to the quotient. Write \(c_a\) for
+the column of a simple scalar target and \(M_j(h)\) for the ordinary
+mean of the signless column of \(h\) on \(U_j(q)\).
+
+\subsection{The first-boundary coordinates}
+Let \(\psi:S_4\to\Z/D\Z\) be the first-boundary map of \cite{first},
+normalized to send every weight-three column to one. Its values on the
+Hall injections of weights at most two, exactly three, and exactly four
+are respectively \(0,1,-1\). Thus, for every target \(h\),
+\[
+ \psi(c_h)=N_3(h)-N_4(h)\pmod D,
+ \qquad N_i(h)=\sum_{|\lambda|=i}B_{h\lambda}.
+\]
+For \(a\in A\) set \(F_a(f)=\psi(c_a f)\). Pointwise multiplication by
+\(c_a\) is defined on the stable lattice since it appends a simple
+target to every column. It carries weight six to weight seven. Hence
+each \(F_a\) vanishes on \(L_{4,6}\). The formula on the chosen columns is
+\begin{equation}\label{eq:four-second-F}
+ F_a(x)=1,\qquad F_a(z_s)=1-m\mathbf 1_{a=s}\pmod D.
+\end{equation}
+Indeed the enlarged target for \(x\) has weight three. The target
+\(J_3(s)\oplus a\) has weight four, so \(N_4=1\). Its codimension-one
+submodules give \(N_3=2\) at two different labels and \(N_3=1-q\)
+at a repeated label, by counting hyperplanes in the head.
+We retain \(F_b\) modulo \(D\). For \(a\ne b\) define
+\[
+ P_a=m^{-1}(F_a-F_b)\pmod{q^2}.
+\]
+The inverse exists since \(m\) is prime to \(q\). These coordinates
+vanish on \(x\) and send \(z_s\), \(s\ne b\), to \(-\mathbf 1_{a=s}\).
+
+\subsection{Integer differences of group means}
+For the modulus \(M\) the factor \(m\) must be removed before taking
+residues. Recall the integral Hall mean formula
+\(M_j(h)=\sum_{i=0}^j(-1)^iN_i(h)\) of \cite{first}. For any labels
+\(a,b\), every weight \(i\) satisfies
+\begin{equation}\label{eq:four-second-label}
+ N_i(h\oplus a)\equiv N_i(h\oplus b)\pmod m.
+\end{equation}
+In fact every local Hall parameter \((-q)^d\) is one modulo \(m\).
+For an orbit of degree \(d\) with partition \(\lambda\), specialization
+at one gives
+\[
+ \sum_{\tau\subseteq\lambda} B_{\lambda\tau}(1)T^{d|\tau|}
+  =\prod_{j=1}^{\ell(\lambda)}(1+T^d+\cdots+T^{d\lambda_j}).
+\]
+To see this, truncate each labeled block to some length between zero
+and its original length. To obtain positive lengths of type \(\tau\),
+choose in decreasing order the \(\tau'_i-\tau'_{i+1}\) blocks of
+assigned length \(i\) among the \(\lambda'_i-\tau'_{i+1}\) still
+available. The product of the resulting binomials is precisely the
+subgroup formula for \(B_{\lambda\tau}(1)\). Appending a simple
+scalar consequently multiplies the global generating polynomial by
+\(1+T\) modulo \(m\), giving \eqref{eq:four-second-label}. The same
+congruence holds for the group means.
+
+For each \(a\ne b\), choose \(v\in A\setminus\{a,b\}\), which is
+possible also at \(q=2\). Let \(B_v=v^{-1}1_{G_2}\) be the scalar
+on a Hermitian plane. For \(u\in\{a,b\}\) set
+\begin{equation}\label{eq:four-second-E}
+ E_u^v(f)=-\operatorname{avg}_{g\in G_4}(c_u f)(g)
+              +\operatorname{avg}_{g\in G_2}(c_u f)(g\oplus B_v).
+\end{equation}
+On \(f=c_h\) the second mean is \(k M_2(h\oplus u)\), where
+\(k=q^{2\dim\ker(h-v)}\); the factor from the simple \(u\) is one
+because \(u\ne v\). In particular both means are integers on the
+stable lattice. Subtracting the two alternating Hall sums yields the
+identity of integers
+\[
+ E_u^v(c_h)=N_3(h\oplus u)-N_4(h\oplus u)+(k-1)M_2(h\oplus u).
+\]
+Define
+\begin{equation}\label{eq:four-second-T}
+ T_a(f)=\frac{E_a^v(f)-E_b^v(f)}m\pmod M.
+\end{equation}
+The numerator is divisible by \(m\) on all columns, by
+\eqref{eq:four-second-label}. If \(h\) has weight six, complementary
+submodules in the weight-seven target give \(N_3=N_4\) in the
+integers. The numerator is then
+\[
+ (k-1)\bigl(M_2(h\oplus a)-M_2(h\oplus b)\bigr).
+\]
+The first factor is divisible by \(M\), the second by \(m\). This is
+the product divisibility \(mM\mid E_a^v(c_h)-E_b^v(c_h)\) needed for
+descent. For every target weight the same error product is divisible
+by \(mM\). Thus \(T_a\) is independent of \(v\), vanishes on \(x\),
+and takes value \(-\mathbf1_{a=s}\) on \(z_s\) for \(s\ne b\), by
+the integer Hall coefficients in \eqref{eq:four-second-F}.
+
+Since \(\gcd(q^2,M)=1\), let \(C_a\bmod D\) be the common lift of
+\(P_a\bmod q^2\) and \(T_a\bmod M\). All \(q+1\) functionals in
+\((F_b,(C_a)_{a\ne b})\) vanish on the boundary lattice. Their
+values on \(x\) and on \(z_s\), \(s\ne b\), are \((1,0)\) and
+\((1,-e_s)\), respectively. These vectors form a basis of
+\((\Z/D\Z)^{q+1}\), proving the required surjection.

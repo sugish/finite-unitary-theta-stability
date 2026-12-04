@@ -65,6 +65,8 @@ For $q=3$, a class containing all four labels has four one-dimensional eigenspac
 
 ## Reproduce the finite checks
 
+The exceptional multiplier occurs on six of the 60 classes over $q=2$ and one of the 188 over $q=3$. In the former case, choose the repeated scalar in three ways and its Jordan partition in two ways. In the latter case all four scalars are distinct.
+
 Run `python -B -S test/rank-four-second.py` from the repository root. Only the Python standard library is required. To restrict the check to the field needed in the proof and print all its class images, use `python -B -S test/rank-four-second.py 2 --classes`.
 
 | $q$ | Source classes | Target types at ranks six and eight | Index | Nontrivial Smith factors |

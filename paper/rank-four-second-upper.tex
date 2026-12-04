@@ -1,0 +1,152 @@
+\section{The upper presentation}\label{sec:upper}
+
+Assume \(q>2\). Write \(A=\mu_{q+1}\), \(m=q+1\), \(M=q^2-1\)
+and \(D=q^2M\). Brackets denote additive classes in
+\(Q=S_4/L_{4,6}\). For a type \(h\) and a scalar \(b\) put
+\[
+ \beta_b(h)=\frac{(-q)^{k_b(h)}-1}{-q-1},
+\]
+where \(k_b(h)\) counts the blocks at \(b\). This is the specialization
+of the number of simple submodules at \(b\).
+
+\subsection{Weights at most three}
+Padding with a simple orbit of degree six or five kills columns of
+weights zero or one. Such orbits, and all degrees at least three used
+below, exist by the orbit construction in \cite{first}. For a simple
+type \(C\) on a degree-four orbit, \(c_C-1\) is supported on a single
+source class, where each weight-two column equals one. The boundary
+identity \(c_{h\oplus C}=c_h+c_C-1\) for \(|h|=2\) thus gives
+\([c_h]=-[c_C]=x\). By triangularity \([I_h]=x\) also.
+
+Fix a simple type \(R\) on a degree-three orbit. Its column is
+\(1+\delta J\), where \(\delta=(-q)^3-1\) and \(J\) indicates the
+source types consisting of the matching simple orbit and a scalar.
+Write \(C_b\) for the class with remaining scalar label \(b\), in
+inverse source coordinates. A length-two block on the chosen orbit
+has weight six and gives the same column, so \([\delta J]=0\).
+Put \(z_a=[c_{J_3(a)}]\). The product \(c_{J_3(a)}c_R\) has
+weight six and on the support of \(J\) the first factor is
+\(1-m\mathbf1_{C_a}\). Hence
+\[
+ [m\delta\mathbf1_{C_a}]=z_a,\qquad \sum_{a\in A}z_a=0.
+\]
+For a weight-three target \(h\) omitting \(R\), its column takes
+value \(1-m\beta_b(h)\) on \(C_b\). The same product argument
+gives \([c_h]=\sum_b\beta_b(h)z_b\). For \(h=R\) both sides vanish.
+By duality \(N_2(h)=N_1(h)=\sum_b\beta_b(h)\), where
+\(N_i(h)=\sum_{|\lambda|=i}B_{h\lambda}\). Subtract the lower
+Hall terms and put \(t_b=z_b-x\). Then
+\begin{equation}\label{eq:second-r4-three}
+ [I_h]=\sum_b\beta_b(h)t_b\quad (|h|=3),\qquad
+ T:=\sum_b t_b=-mx .
+\end{equation}
+
+\subsection{All weight-four types}
+Choose a simple type \(P\) on a degree-two orbit and put \(X=q^2\).
+There are \((q-2)(q+1)/2\) such orbits. For \(B=J_2(P)\) the
+column \(c_B\) equals the boundary column of \(J_3(P)\).
+The difference \(c_B-c_P\) is supported only on the matching
+source class of \(B\). Every weight-two column \(c_\sigma\) is one
+there except for \(\sigma=P\), when it is \(X\). Thus
+\[
+ [c_P c_\sigma]=x\quad(\sigma\ne P,\ |\sigma|=2),
+ \qquad [c_P^2]=Xx
+\]
+by comparison with \(c_Bc_\sigma\). It follows that
+\([I_B]=[c_B-c_P]=-x\) and
+\([I_{P^{\oplus2}}]=[c_P^2-1-(1+X)I_P]=-x\).
+For \(|\sigma|=2\) omitting the orbit of \(P\), the function
+\(I_{P\oplus\sigma}\) is \(I_P I_\sigma\). Substitute
+\(I_P=c_P-1\) and \(I_\sigma=c_\sigma-1-\sum_b\beta_b(\sigma)I_b\).
+Since \([c_Pc_b]=z_b\), this gives
+\([I_{P\oplus\sigma}]=-x-\sum_b\beta_b(\sigma)t_b\).
+This exhausts the weight-four types containing \(P\).
+
+Now let \(|h|=4\) omit \(P\). Multiplying its Hall expansion by
+\(I_P\) replaces \(I_\lambda\) by \(I_{P\oplus\lambda}\), which
+vanishes for \(|\lambda|>2\). The product \(c_hc_P\) has weight six,
+so \([c_h]=-\sum_{|\lambda|\le2}B_{h\lambda}[I_{P\oplus\lambda}]\).
+Use the preceding evaluations, then subtract the terms of weights
+below four in \(c_h\). The result on all weight-four types is
+\begin{equation}\label{eq:second-r4-four}
+ [I_h]=-x-\sum_b\beta_b(h)t_b.
+\end{equation}
+Indeed the two sums
+\(\sum_{|\lambda|=i}B_{h\lambda}\beta_b(\lambda)\) for \(i=2,3\)
+cancel. Before specialization, mark a simple submodule at \(b\).
+In its quotient of weight three the remaining flag counts submodules
+of weights one and two respectively, with equal totals by duality.
+Equations~\eqref{eq:second-r4-three} and~\eqref{eq:second-r4-four}
+give the desired generators \(x,z_a\).
+
+\subsection{Annihilating the generators}
+Let \(\mathcal T\) consist of the \(N=qm\) nonscalar weight-two types.
+We use the rank-two identity of \cite{first},
+\[
+ M I_\varnothing-\sum_b I_b=\sum_{\sigma\in\mathcal T}I_\sigma .
+\]
+Lift it by a weight-two submodule of type \(\alpha\), chosen either
+as \(P\) or as \(J_2(a)\). The transfer \(T_\alpha\) sums over such
+submodules, evaluates a function on the resulting quotients and
+multiplies by the signed automorphism count \(a_\alpha\).
+Writing \(g^\kappa_{\sigma,\alpha}\) for the Hall number of submodules
+of type \(\alpha\) with quotient \(\sigma\), the transfer formula is
+\[
+ T_\alpha I_\sigma
+   =\sum_\kappa g^\kappa_{\sigma,\alpha}
+           \frac{a_\alpha a_\sigma}{a_\kappa}I_\kappa,\qquad
+ |\kappa|=2+|\sigma|.
+\]
+Indeed, after choosing the preimage of an injected copy of \(\sigma\)
+in the quotient, its submodule and the isomorphism onto the quotient
+can be chosen in \(g^\kappa_{\sigma,\alpha}a_\sigma\) ways.
+
+For each \(\sigma\) in the rank-two identity write
+\(q^2T_\alpha I_\sigma=\sum_\kappa h_\kappa I_\kappa\). We claim
+\[
+ h_\kappa\in\Z,\qquad \sum_\kappa h_\kappa=q^2,\qquad
+ \sum_\kappa h_\kappa\beta_b(\kappa)
+      =q^2\bigl(\beta_b(\sigma)+\beta_b(\alpha)\bigr).
+\]
+For disjoint supports the unscaled transfer has the single term
+\(I_{\alpha\oplus\sigma}\). If \(\alpha=P\), only \(\sigma=P\)
+overlaps and the coefficients of \(T_P I_P\) on \(J_2(P)\) and
+\(P^{\oplus2}\) are \((X-1)/X,1/X\) at \(X=q^2\). They sum to
+one and preserve the scalar counts.
+For \(\alpha=J_2(a)\), the nonempty local part of \(\sigma\) at
+\(a\) is \(J_1\) or \(J_2\). In the following table \(U=-q\)
+is the parameter on this orbit. Other orbits are unchanged.
+\[
+\begin{array}{llrc}
+ \sigma_a & \kappa_a &g^{\kappa_a}_{\sigma_a,J_2}&
+ \text{coefficient in }T_\alpha I_\sigma\\ \hline
+ J_1 & J_3              &1     &(U-1)/U\\
+ J_1 & J_2\oplus J_1    &U     &1/U\\
+ J_2 & J_4              &1     &(U-1)/U\\
+ J_2 & J_3\oplus J_1    &U-1   &(U-1)/U^2\\
+ J_2 & J_2^{\oplus2}    &U(U+1)&1/U^2
+\end{array}
+\]
+For the fourth row, over a field of size \(U\) the type \((3,1)\)
+has \(U\) cyclic submodules of length two, and only the image of the
+nilpotent operator has semisimple quotient. For the last row every
+cyclic length-two submodule is a free rank-one summand over
+\(\F_U[t]/(t^2)\), giving \((U^4-U^2)/(U^2-U)=U(U+1)\) choices.
+The coefficients follow from the automorphism formula by specializing
+these polynomial counts. Their sum for each \(\sigma\) is one.
+On the single-block and two-block types the local line counts are
+\(1\) and \(1+U\), with weighted average two. This proves the claim,
+including the case where the input contains a second scalar label.
+
+Set \(V_\alpha=\sum_b\beta_b(\alpha)t_b\). For each \(b\) one has
+\(\sum_{\sigma\in\mathcal T}\beta_b(\sigma)=m\), from \(J_2(b)\)
+and the \(q\) distinct scalar pairs containing \(b\).
+Apply \(q^2T_\alpha\) to the rank-two identity. The resulting weights
+are two, three, and four. Taking additive classes gives
+\[
+ q^2 Mx-q^2(T+mV_\alpha)=-q^2 N x-q^2(mT+N V_\alpha).
+\]
+Since \(T=-mx\) and \(N-m=M\), this gives \(D(x+V_\alpha)=0\).
+For \(\alpha=P\) it gives \(Dx=0\), and for \(\alpha=J_2(a)\)
+it gives \(Dz_a=0\). Together with \(\sum_a z_a=0\), this proves
+the surjection \((\Z/D\Z)^{q+1}\longrightarrow Q\).
