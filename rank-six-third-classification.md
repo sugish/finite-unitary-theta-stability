@@ -89,3 +89,13 @@ python -B -S test/third-boundary-recovery.py --rank 6
 ~~~
 
 The first two commands give 720 and 1. The third checks the rank-two mean lift symbolically through weight nine. The last independently rebuilds the quotient from integer source relations and compares the closed test on individual values and signed combinations at $q=2,3,4,5$. Blocks in the calculator are written as **degree.label:length**. Use the same zero-based orbit labels throughout a combination.
+
+For a check starting from actual rank-nine Weil columns, run the following commands:
+
+~~~sh
+python -B -S test/rank-six-third-check.py 2
+python -B -S test/rank-six-third-check.py 3
+python -B -S test/rank-six-third-check.py 4
+~~~
+
+These cover 3,330, 53,948 and 514,540 target classes, respectively, by grouping columns under orbit relabellings that fix specified labels. Each projection also quotients by the proved exponent times the stable lattice, so its image gives a lower bound. The combined image has the same invariant factors as the independent source presentation. The check also compares the multiplier of every single source class (324, 1,888 and 7,900 classes) and 35 signed combinations per field. At $q=5$ the source-relation check above covers all 25,704 source classes.
