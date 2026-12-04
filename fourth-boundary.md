@@ -90,6 +90,8 @@ The [calculator](tools/fourth-boundary.py) evaluates the formula without enumera
 
 Each row also has one free summand. Write $q=p^f$, $M=q^2-1$, $B=q^4-1$, and $k_3=q^3+2q^2+3q+2$. For every field the full torsion prime to $p$ has factors $M$ with multiplicity $k_3-q-2$, $(q+1)B$ once, and $MB$ with multiplicity $q$. In the four numerical rows the full torsion has $k_3$ nontrivial invariant factors and exponent $q^4MB$. The general determinant formula gives the defining-characteristic factors; elementary formulas for all of their multiplicities remain open. [Proof of the prime-to-characteristic classification](rank-six-fourth-coprime.md)
 
+In the defining characteristic there are $q$ simultaneous scalar tests modulo $q^4$. Each detects a normalized indicator with zero free obstruction and with least multiplier divisible by $q^4$. At the other end, the difference of the class values on $J_2(P)$ and $J_2(R)$ for distinct simple cubic orbits has least multiplier exactly $q(q^2-1)$, including both the defining and the coprime parts. [Fourth-power tests and witnesses](rank-six-fourth-characteristic-fourth-power.md) · [Exact cubic multiplier](rank-six-fourth-cubic.md#exact-summands-of-order-q) · [Simultaneous lower bounds](rank-six-fourth-split-primes.md) · [Scalar flags](rank-six-fourth-characteristic.md)
+
 Finiteness from rank seven does not give constant invariant factors. For example, at $q=2$ the exponents of $Q_7$ and $Q_8$ are 360 and 720 respectively. The value on a simple orbit of degree equal to the source rank has multiplier 45 and 720 in these two cases.
 
 From the repository root, Python 3.10 or newer with its standard library can reproduce the computations:
