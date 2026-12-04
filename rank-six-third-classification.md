@@ -2,6 +2,8 @@
 
 Every individual source character value needs the same multiplier, $q^2(q^4-1)$. Differences between two values can cost much less. At $q=3$, the four classes in the example below each need 720, while their successive differences need 24, 72 and 1.
 
+The rank-six formula also holds in rank eight. The rank-seven formula below holds in every rank from nine. [Classification in all higher ranks](high-rank-third.md)
+
 Let $G_r=U_r(q)$ be the full unitary group over $\mathbb F_{q^2}$, $S_r=L_{r,2r}$ the stable lattice of Weil columns, and $L_{r,n}$ the integer span of the columns at the single target of rank $n$. Put $m=q+1$, $M=q^2-1$ and $B=q^4-1$. Recovery means using the same integer linear combination of lifted character values for every ordinary source character.
 
 **Theorem.** For every prime power $q$,

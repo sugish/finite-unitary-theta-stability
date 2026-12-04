@@ -1,4 +1,4 @@
-"""Check the rank-six third boundary using orbit sums of actual rank-nine columns."""
+"""Check third-boundary recovery in ranks six and eight using actual boundary columns."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -14,8 +14,8 @@ arith = projected["arith"]
 require = projected["require"]
 
 
-def check(q):
-    rank, boundary = 6, 9
+def check(q, rank=6):
+    boundary = 2*rank-3
     degrees = arith["orbit_degrees"](q, boundary)
     levels = arith["class_types"](degrees, boundary)
     sources = levels[rank]
@@ -39,8 +39,8 @@ def check(q):
     class_id = {t: i for i, t in enumerate(sources)}
     # Each step adds respectively a scalar mark, a Jordan-plane mark,
     # and no mark. All four individual values have the full order.
-    chain = [((degrees.index(6), 1),), ((0, 1), (degrees.index(5), 1)),
-             ((0, 2), (degrees.index(4), 1)), ((0, 6),)]
+    chain = [((degrees.index(rank), 1),), ((0, 1), (degrees.index(rank-1), 1)),
+             ((0, 2), (degrees.index(rank-2), 1)), ((0, rank),)]
     for left, right in zip(chain, chain[1:]):
         combinations.append([(1, class_id[right]), (-1, class_id[left])])
     probes = sorted(set(representatives) | {i for terms in combinations for _, i in terms})
@@ -48,7 +48,7 @@ def check(q):
     probe_types = [sources[i] for i in probes]
     probe_sizes = [arith["centralizer"](q, degrees, t) for t in probe_types]
     probe_order, combination_order = [1]*len(probes), [1]*len(combinations)
-    print(f"U_6({q}): {len(sources)} source classes, {len(levels[boundary])} rank-nine targets",
+    print(f"U_{rank}({q}): {len(sources)} source classes, {len(levels[boundary])} targets at rank {boundary}",
           flush=True)
     for degree, length, extra_degree in ((2, 1, 0), (1, 2, 0), (1, 1, 2)):
         labels = [i for i, d in enumerate(degrees) if d == degree]
@@ -77,7 +77,7 @@ def check(q):
           flush=True)
 
     # The source-presentation computation uses exact Hall relations and no
-    # rank-nine targets. Equal orders imply injectivity into the joint image.
+    # boundary targets. Equal orders imply injectivity into the joint image.
     source = run_path(str(root / "tools" / "third-boundary.py"))
     closed = run_path(str(root / "tools" / "rank-six-third-recovery.py"))
     factors, source_types, order = source["recovery_data"](q, rank)
@@ -87,7 +87,7 @@ def check(q):
     def closed_order(terms):
         blocks = [(c, [(degrees[i], i-starts[degrees[i]], k) for i, k in sources[t]])
                   for c, t in terms]
-        return closed["recovery"](q, blocks)[0]
+        return closed["recovery"](q, blocks, rank)[0]
 
     histogram = Counter()
     for ids in shapes.values():
@@ -106,5 +106,10 @@ def check(q):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("q", type=int, default=3, nargs="?", choices=(2, 3, 4))
-    check(parser.parse_args().q)
+    parser.add_argument("q", type=int, nargs="?", choices=(2, 3, 4))
+    parser.add_argument("--rank", type=int, choices=(6, 8), default=6)
+    args = parser.parse_args()
+    q = args.q or (2 if args.rank == 8 else 3)
+    if args.rank == 8 and q != 2:
+        parser.error("the rank-eight target-column check covers q=2")
+    check(q, args.rank)

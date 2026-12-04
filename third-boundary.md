@@ -6,7 +6,7 @@ In rank five the three distinct orders have a closed form: $q(q^2-1)$, $q^2(q^2-
 
 ## The quotient and the recovery test
 
-In source ranks six and seven, the invariant factors and three explicit divisibility tests are known for every $q$. Every individual rank-six class requires $q^2(q^4-1)$. In rank seven the common generator loses its characteristic factor of order $q^2$, and a simple degree-seven class requires $q^4-1$. [Rank-six classification](rank-six-third-classification.md) · [Rank-seven classification and recovery](rank-six-third-classification.md#what-changes-in-rank-seven)
+In every source rank from six, three explicit divisibility tests decide recovery for any prime power. Ranks six and eight have the same invariant factors. The rank-seven formula returns in rank nine and holds thereafter. [Closed classification and recovery](high-rank-third.md) · [Rank-six and rank-seven proofs](rank-six-third-classification.md)
 
 Use the full unitary groups over $\mathbb F_{q^2}$. Let $S_r=L_{r,2r}$ be the stable integer span of the Weil columns on $U_r(q)$, $n=2r-3$, and $Q_r=S_r/L_{r,n}$. Integral recovery of $\sum_C b_C\chi(g_C)$ means that a single integer combination of the lifted character values at target rank $n$ gives this sum for every ordinary character $\chi$ of the source. The overall sign of the Weil character can be absorbed in the integer coefficients. Label source types by inverse classes as in the [stable recovery theorem](boundary-all-q.md#stable-lattice).
 

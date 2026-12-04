@@ -29,11 +29,11 @@ For $U_3(q)\times U_4(q)$ the quotient is $\mathbb Z\oplus(\mathbb Z/D\mathbb Z)
 
 ## Three ranks before stability
 
-For $U_6(q)\to U_9(q)$ **every individual character value needs exactly $q^2(q^4-1)$**, for every prime power. At $q=3$, four classes whose individual values all need 720 have successive differences requiring 24, 72 and 1. For $U_7(q)\to U_{11}(q)$ one characteristic factor of order $q^2$ disappears. A simple degree-seven class then needs only $q^4-1$, while a class with a Jordan plane can still need $q^2(q^4-1)$. [Both quotients and recovery formulas](rank-six-third-classification.md) · [Four classes](rank-six-third-classification.md#closed-recovery-test) · [Why exactly one factor disappears](rank-six-third-classification.md#what-changes-in-rank-seven)
+For $U_r(q)\to U_{2r-3}(q)$ the quotient stabilizes at **source rank nine** for every prime power $q$. In ranks six and eight every individual character value requires exactly $q^2(q^4-1)$. In rank seven and every rank from nine, a simple degree-$r$ class requires only $q^4-1$, while a class with a Jordan plane can still need $q^2(q^4-1)$. At $q=3$ the simple-class multipliers in ranks 6, 7, 8 and 9 are **720, 80, 720 and 80**. [Invariant factors and proof](high-rank-third.md#invariant-factors) · [Recovery of character values and their differences](high-rank-third.md#recovery-on-any-combination-of-classes) · [Check the certificates](high-rank-third.md#reproduce-the-results)
 
 For $U_5(q)\to U_7(q)$, write $M=q^2-1$ and $D=q^2M$. For every prime power $q$ the nontrivial invariant factors are **one $qM$, $(q+1)^2-2$ copies of $D$, and one $D(q^4-1)$**. A single Jordan block of length five requires the largest multiplier. At $q=2$ its value needs 180, while its difference with another class whose value also needs 180 is integrally recoverable. Four explicit divisibility tests decide recovery for any signed combination. [Rank-five classification](rank-five-third-classification.md) · [Recovery formula and calculator](rank-five-third-classification.md#closed-recovery-test)
 
-For every $r\ge5$, the quotient at target $2r-3$ has exactly $(q+1)^2$ nontrivial invariant factors. Its part prime to $q(q^2-1)$ is cyclic of order $(q^2+1)/\gcd(2,q^2+1)$. A finite determinant formula on the source gives all factors and the least multiplier in every rank. Already at $q=2$ the lists differ in ranks six and seven. [Higher ranks and independent computations](third-boundary.md)
+For every $r\ge5$, the quotient at target $2r-3$ has exactly $(q+1)^2$ nontrivial invariant factors. A separate determinant formula on the source computes all factors and the least multiplier in every rank. [Source presentation and independent computations](third-boundary.md)
 
 ## How to check the classification
 
@@ -133,7 +133,7 @@ The earlier two- and three-lift examples motivated the four-lift calculation. Th
 
 ## Japanese summary
 
-階数6から9への持ち上げでは、全素数冪 $q$ で、どの共役類の指標値も単独では $q^2(q^4-1)$ 倍で初めて復元できます。階数7から11では共通の生成元から位数 $q^2$ の成分が一つ消え、次数7の単純な類に必要な倍率は $q^4-1$ に下がります。[両方の商の不変因子・復元条件・階数差の証明](rank-six-third-classification.md)
+安定域の三段手前では、全素数冪 $q$ で、どの共役類の指標値も階数6と8では単独で $q^2(q^4-1)$ 倍を要します。階数7とすべての階数9以上では共通の生成元の位数が $q^4-1$ に下がり、各共役類に必要な倍率をジョルダンブロックから判定できます。[不変因子・復元条件・階数8が例外になる理由](high-rank-third.md)
 
 階数5から7への持ち上げでは、全素数冪で商の不変因子と、指標値の任意の整数結合に必要な最小倍率を決定しました。最大倍率 $q^2(q^2-1)(q^4-1)$ は、長さ5のジョルダンブロック一つからなる共役類で達成されます。階数5以上の三段手前では、非自明な不変因子の個数は常に $(q+1)^2$ です。[階数5の分類と復元公式](rank-five-third-classification.md) · [高階数と検算手順](third-boundary.md)
 

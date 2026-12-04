@@ -1,4 +1,4 @@
-"""Closed integral character recovery at the third boundary in ranks six and seven."""
+"""Closed integral character recovery at the third boundary in every source rank >= 6."""
 
 import argparse
 from math import gcd, lcm
@@ -12,22 +12,22 @@ marks = run_path(str(Path(__file__).with_name("rank-five-third-recovery.py")))
 def invariant_factors(q, rank=6):
     """Return nontrivial Smith factors in divisibility order, with multiplicities."""
     m, modulus = q+1, q*q-1
-    if rank == 6:
+    if rank < 6:
+        raise ValueError("the closed formula requires source rank at least 6")
+    if rank in (6, 8):
         return [(q*modulus, m), (q*q*modulus, q*m-1), (q*q*(q**4-1), 1)]
-    if rank == 7:
-        return [(modulus, 1), (q*modulus, m), (q*q*modulus, q*m-2), (q*q*(q**4-1), 1)]
-    raise ValueError("the closed formula requires source rank 6 or 7")
+    return [(modulus, 1), (q*modulus, m), (q*q*modulus, q*m-2), (q*q*(q**4-1), 1)]
 
 
 def recovery(q, terms, rank=6):
     """Return the least multiplier and its three coordinate contributions."""
-    if rank not in (6, 7):
-        raise ValueError("the closed formula requires source rank 6 or 7")
+    if rank < 6:
+        raise ValueError("the closed formula requires source rank at least 6")
     total, totals = marks["mark_totals"](q, terms)
     common, simple, quadratic = marks["reduced_coordinates"](q, totals)
     scalar_order = q*(q*q-1)
     quadratic_order = q*scalar_order
-    total_order = (q*q if rank == 6 else 1)*(q**4-1)
+    total_order = (q*q if rank in (6, 8) else 1)*(q**4-1)
     orders = (total_order//gcd(total_order, total), scalar_order//gcd(scalar_order, common, simple),
               quadratic_order//gcd(quadratic_order, quadratic))
     return lcm(*orders), orders
@@ -36,7 +36,7 @@ def recovery(q, terms, rank=6):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("q", type=int, help="prime power")
-    parser.add_argument("--rank", type=int, choices=(6, 7), default=6, help="source rank (default 6)")
+    parser.add_argument("--rank", type=int, default=6, help="source rank, at least 6 (default 6)")
     parser.add_argument("--term", nargs=2, action="append", default=[],
                         metavar=("COEFFICIENT", "CLASS"),
                         help="signed coefficient and inverse-orbit blocks degree.label:length, "
@@ -44,6 +44,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if not marks["prime_power"](args.q):
         parser.error("q must be a prime power")
+    if args.rank < 6:
+        parser.error("source rank must be at least 6")
     inventory = marks["orbit_inventory"](args.q, args.rank)
     try:
         terms = [(int(n), marks["parse_class"](t, inventory)) for n, t in args.term]
