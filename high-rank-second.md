@@ -2,6 +2,8 @@
 
 For the finite unitary theta lift $U_5(q)\to U_8(q)$, which character values can one recover with integer coefficients independent of the source character? For example, at $q=3$ a class with no scalar eigenvalue requires multiplier 8, a class with just one scalar label requires 72, and the difference of two distinct classes with the same scalar eigenspace dimensions requires only 1.
 
+[Paper with proofs (PDF)](paper/high-rank-second.pdf) · [LaTeX source](paper/high-rank-second.tex)
+
 ## The quotient
 
 Let $G_r=U_r(q)$ be the full isometry group over $\mathbb F_{q^2}$ for any prime power $q$. Let $L_{r,n}$ be the integer span on $G_r$ of the columns $c_h(g)=(-q)^{\dim\ker(g\otimes h-1)}$ with $h$ in the **single** target $G_n$. Write $S_r=L_{r,2r}$ for the stable lattice, $A=\mu_{q+1}$ and $M=q^2-1$.

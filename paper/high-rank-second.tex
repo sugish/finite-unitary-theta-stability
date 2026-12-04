@@ -1,0 +1,266 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9.05in,centering]{geometry}
+\usepackage{amsmath,amssymb}
+\DeclareFontFamily{U}{msb}{}
+\DeclareFontShape{U}{msb}{m}{n}{<-> msbm10}{}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!50!black,citecolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Integral character recovery two ranks before stability for finite unitary groups},pdfauthor={Hiroki Sugishita}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\avg}{avg}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title[Character recovery two ranks before stability]{Integral character recovery two ranks before stability for finite unitary groups of rank at least five}
+\author{Hiroki Sugishita}
+\date{December 4, 2026}
+\subjclass[2020]{20G40, 20C33}
+\keywords{finite unitary groups, theta lift, Weil character, integral character recovery, Hall polynomials}
+\begin{document}
+\begin{abstract}
+Let \(q\) be a prime power and \(r\ge5\). For the finite unitary pair
+\(U_r(q)\times U_{2r-2}(q)\), we determine the quotient of the stable
+integral lattice of Weil columns by the columns at this single target.
+It is a direct sum of one cyclic group of order \(q^2-1\) and \(q\)
+cyclic groups of order \(q^2(q^2-1)\) in rank five, or \(q(q^2-1)\)
+in every rank from six onward. A common column and the norm-one scalars
+give generators. Averages on scalar primary components detect the
+factor \(q\) uniformly in the source rank. We give the exact multiplier
+for recovering any integral combination of source character values.
+In ranks at least six an individual class requires multiplier
+\(q(q^2-1)\) exactly when some but not all norm-one scalars occur as
+eigenvalues; all other classes require \(q^2-1\).
+\end{abstract}
+\maketitle
+
+\section{The integral quotient}\label{sec:statement}
+Let \(G_j=U_j(q)\) be the full isometry group of a nondegenerate
+Hermitian space over \(\F_{q^2}\). For \(h\in G_n\) the column on
+\(G_r\) is the integer-valued function
+\[
+ c_h(g)=(-q)^{\dim_{\F_{q^2}}\ker(g\otimes h-1)} .
+\]
+The character of the tensor Weil representation is
+\((-1)^{rn}c_h(g)\) in the normalization of \cite[(1.1)]{GLT}.
+Put \(L_{r,n}=\sum_{h\in G_n}\Z c_h\) and
+\(S_r=\sum_{n\ge0}L_{r,n}\). The stable lattice is reached at every
+target rank \(n\ge2r\) \cite{first}. At rank \(2r-1\) the quotient is
+cyclic of order \(q^2-1\) for every \(r\ge5\). What changes when the
+target decreases by one more dimension?
+
+\begin{theorem}\label{th:high}
+Let \(A=\mu_{q+1}\subset\F_{q^2}^{\times}\), \(M=q^2-1\), and put
+\[
+ d_5=q^2M,\qquad d_r=qM\quad(r\ge6).
+\]
+For every prime power \(q\) and integer \(r\ge5\), the quotient of
+the actual column lattices has the presentation
+\begin{equation}\label{eq:structure}
+ Q_r=\frac{S_r}{L_{r,2r-2}}\ \simeq\
+ (\Z/M\Z)x\ \oplus\
+ \frac{(\Z/d_r\Z)^A}{\langle(1,\ldots,1)\rangle}
+ \ \simeq\ \Z/M\Z\ \oplus\ (\Z/d_r\Z)^q .
+\end{equation}
+Every target of weight \(r-2\) represents \(x\). The target with a
+single Jordan block \(J_{r-1}(a)\) represents the class \(z_a\) of the
+coordinate vector at \(a\). The \(z_a\) sum to zero; discarding any
+one of them gives a basis of the second summand.
+\end{theorem}
+
+In particular \(L_{r,2r-2}\) already has full rational rank. Integral
+recovery can distinguish source classes sharing a target rank: for
+example a single block \(J_r(a)\) requires multiplier \(d_r\), whereas
+a simple degree-\(r\) source class requires only \(M\)
+(Corollary~\ref{cor:single}). The second-boundary quotient in rank
+three has a free summand \cite{three}; in rank four it consists of
+\(q+1\) equal cyclic factors \cite{four}. The calculation below treats
+all fields simultaneously, including characteristic two.
+
+\subsection{Class parameters and integral inputs}
+Conjugacy classes of \(G_j\) correspond to types \(\lambda\), assigning
+partitions \(\lambda_O\) to orbits of \(u\mapsto u^{-q}\) on
+\(\overline{\F}_q^{\times}\) with weight
+\(|\lambda|=\sum_O |O|\,|\lambda_O|=j\) \cite{Wall,TV}.
+Use inverse orbit labels on the source and ordinary labels on the target.
+For one orbit of degree \(d\), at a positive prime power \(X\) write
+\(B_{h\lambda}(X)\) for the number of submodules of type \(\lambda\) in
+a nilpotent \(\F_X[t]\)-module of type \(h\), and \(I_\lambda(\nu;X)\)
+for the number of injections of type \(\lambda\) into \(\nu\).
+The positive-field counting identities are polynomial identities in each
+orbit parameter. Evaluate at \(X=(-q)^d\) and multiply across orbits.
+We use the following consequences of the Hall subgroup formula
+and counting homomorphisms by their image \cite{first}:
+\[
+ c_h=\sum_{|\lambda|\le r}B_{h\lambda}I_\lambda,\qquad
+ N_i(h)=\sum_{|\lambda|=i}B_{h\lambda}=N_{|h|-i}(h),\qquad
+ \avg_{G_r}c_h=\sum_{i=0}^r(-1)^iN_i(h).
+\]
+The middle identity is submodule--quotient duality. Indices outside
+the range \(0,\ldots,|h|\) give zero. At its own weight the column
+expansion is unitriangular, so the \(I_\lambda\) of weights at most
+\(r\) generate \(S_r\). If \(|\lambda|=r\), its injection is
+\((-1)^r\) times the positive centralizer order on its matching
+source class and zero elsewhere \cite[Prop.~3.1]{TV}.
+For \(j\ge4\) let \(D_j\) denote the first-boundary order,
+with \(D_4=q^2M\) and \(D_j=M\) for \(j\ge5\). Its coordinate
+\(\psi_j:S_j\to\Z/D_j\Z\) sends the injections of weights
+\(\le j-2,j-1,j\) to \(0,1,-1\), respectively \cite{first}.
+
+\input{high-rank-second-upper}
+\input{high-rank-second-lower}
+
+\section{Proof of the presentation and recovery of class values}\label{sec:recovery}
+Fix \(b\in A\). Section~\ref{sec:upper} gives a surjection onto \(Q_r\)
+from the right-hand side of \eqref{eq:structure} with generators
+\(x,z_a\) for \(a\ne b\). Section~\ref{sec:lower} constructs their
+independent coordinates: a common coordinate modulo \(M\), and
+the scalar coordinates modulo \(D_{r-1}\) by descent to the first
+boundary one rank lower. At \(r=5\) this already gives \(d_5\).
+For \(r\ge6\), the additional scalar coordinates modulo \(q\) from
+the primary-component averages combine with those modulo \(M\) by the
+Chinese remainder theorem. In each case the resulting map sends the
+chosen generators to the corresponding standard basis. This proves
+Theorem~\ref{th:high}.
+
+For an ordinary complex character \(\chi\), define its lift here by
+\[
+ (\Theta\chi)(h)=|G_r|^{-1}\sum_{g\in G_r}\overline{\chi(g)}c_h(g),
+ \qquad h\in G_{2r-2}.
+\]
+The global tensor Weil sign is one at this even target rank. We ask
+for a single set of integer coefficients on target values that recovers
+a prescribed source expression for every \(\chi\).
+For each source class \(C\) with representative \(g_C\), put
+\[
+ e_a(C)=\dim_{\F_{q^2}}\ker(g_C-a),\qquad
+ u_a(C)=\frac{1-(-q)^{e_a(C)}}{q+1},\qquad
+ k(C)=1-\sum_{a\in A}u_a(C).
+\]
+
+\begin{corollary}\label{cor:recovery}
+For integers \(n_C\), write \(K=\sum_C n_Ck(C)\) and
+\(U_a=\sum_C n_C u_a(C)\). The least positive multiplier that permits
+integral recovery of \(\sum_C n_C\chi(g_C)\) from \(\Theta\chi\) is
+\[
+ \operatorname{lcm}\left(
+ \frac{M}{\gcd(M,K)},\
+ \frac{d_r}{\gcd(d_r,(U_a-U_b)_{a\ne b})}
+ \right)
+\]
+for any fixed \(b\in A\).
+\end{corollary}
+\begin{proof}
+The group-average pairing of \(\overline{\chi}\) with
+\(Z_C=|C_{G_r}(g_C)|\mathbf1_{C^{-1}}\) is \(\chi(g_C)\).
+The inverse source labels ensure that its matching type \(\lambda\)
+has \(k_a(\lambda)=e_a(C)\). Therefore \eqref{eq:top} applied to
+\(I_\lambda=(-1)^r Z_C\) gives
+\[
+ [Z_C]=(-1)^{r+1}\bigg(k(C)x+\sum_{a\in A}u_a(C)z_a\bigg).
+\]
+Irreducible characters span the complex class functions, making
+uniform recovery equivalent to membership of the corresponding
+combination of indicators in \(L_{r,2r-2}\). Use
+\(z_b=-\sum_{a\ne b}z_a\) and take the order in \eqref{eq:structure}.
+\end{proof}
+
+\begin{corollary}\label{cor:single}
+Let \(h=2\) for \(r=5\) and \(h=1\) for \(r\ge6\). The multiplier
+for one class \(C\) equals \(M\) if all \(e_a(C)\) are equal. Otherwise
+it is \(M q^{\max(0,h-\min_a e_a(C))}\). In particular for \(r\ge6\)
+it equals \(qM\) precisely when \(g_C\) has a nonempty proper subset
+of \(A\) as scalar eigenvalues, and \(M\) otherwise.
+\end{corollary}
+\begin{proof}
+Write \(q=p^f\) and \(u(e)=(1-(-q)^e)/(q+1)\).
+Suppose a prime \(\ell\mid M\) divides both \(k(C)\) and every scalar
+difference. All \(u_a(C)\) then have the same residue \(v\) modulo
+\(\ell\). If \(\ell\mid q+1\), then \(k(C)=1-(q+1)v=1\bmod\ell\).
+Otherwise \(\ell\mid q-1\), and \(u(e)=\sum_{j=0}^{e-1}(-q)^j\)
+is \(0\) or \(1\bmod\ell\), according to the parity of \(e\).
+Then \(1-(q+1)v\) is \(1\) or \(-1\bmod\ell\), again a contradiction.
+Thus every prime-power factor of \(M\) occurs fully in the multiplier.
+For \(e<e'\), \(u(e')-u(e)=(-q)^e u(e'-e)\) with
+\(u(e'-e)\equiv1\bmod p\). If the dimensions vary, the minimum
+\(p\)-adic valuation of their scalar differences is consequently
+\(f\min_a e_a(C)\); using any fixed \(b\) gives the same ideal of
+differences. If all dimensions are equal the differences vanish.
+Corollary~\ref{cor:recovery} gives the result.
+\end{proof}
+The difference of two class values with the same scalar eigenspace
+dimensions is integrally recoverable at this one target. For example,
+the two types \(J_{r-1}(a)\oplus b\) and \(a\oplus J_{r-1}(b)\)
+give such a difference when \(a\ne b\).
+
+\section{Finite checks}\label{sec:checks}
+The exact-lattice verifier constructs class types on the source and
+target, and computes each column directly from Jordan block lengths:
+\[
+ v_h(\nu)=(-q)^{\sum_O |O|\sum_{i,j}\min(h_{O,i},\nu_{O,j})}.
+\]
+Integer row operations give bases of the stable and boundary lattices.
+Membership is verified against the full target layers after grouping
+by permutations of equal-degree orbit labels that preserve the
+candidate span. The verifier computes the relative index and the
+orders of the proposed generators inside the actual quotient; equality
+of their product with the index checks independence. It also verifies
+the image of each positive normalized source indicator. The following
+small cases give directly reproducible checks of the presentation:
+\[
+\begin{array}{c|c|l|r}
+ r&q&\text{invariant factors}&\text{index}\\\hline
+ 5&2&3,12,12&432\\
+ 5&3&8,72,72,72&2{,}985{,}984\\
+ 6&2&3,6,6&108\\
+ 7&2&3,6,6&108
+\end{array}
+\]
+Run the following commands from the
+\href{https://github.com/sugish/finite-unitary-theta-stability/tree/0737007}{repository at revision 0737007}
+using standard Python:
+\begin{center}
+\texttt{python -B -S test/rank-five-second.py --rank-six --rank-seven}\\
+\texttt{python -B -S test/rank-five-characteristic.py}.
+\end{center}
+The first computation also checks the least recovery multiplier on the
+1,782 individual classes in the table and 24 signed or empty combinations.
+The second computes the rational weights of Section~\ref{sec:lower} from
+centralizer orders. It tests the scalar functional on 32,677
+representatives covering 347,951 boundary types in six cases and on all
+5,605 corresponding source classes, including reduction modulo 4 at
+\((r,q)=(5,4)\). The uniform proof uses Sections~\ref{sec:upper} and~\ref{sec:lower}.
+
+\paragraph{Authorship.}
+Hiroki Sugishita considered the proof strategy and chose the research
+direction. OpenAI Codex assisted in developing and checking the
+arguments, writing the verification programs, and drafting the
+manuscript. The author takes responsibility for the work. External
+review is pending.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{GLT} R. M. Guralnick, M. Larsen and P. H. Tiep,
+\emph{Character levels and character bounds}, Forum Math. Pi
+\textbf{8} (2020), e2.
+\href{https://doi.org/10.1017/fmp.2019.9}{doi:10.1017/fmp.2019.9}.
+\bibitem{first} H. Sugishita, \emph{The integral boundary of finite
+unitary theta lifts over every finite field}, preprint (2026),
+\href{https://github.com/sugish/finite-unitary-theta-stability/blob/7172a36/paper/unitary-boundary-all-q.pdf}{fixed manuscript}.
+\bibitem{three} H. Sugishita, \emph{Character recovery two ranks before
+stability for finite unitary groups of rank three}, preprint (2026),
+\href{https://github.com/sugish/finite-unitary-theta-stability/blob/f7480dc/paper/rank-three-second.pdf}{fixed manuscript}.
+\bibitem{four} H. Sugishita, \emph{Integral character recovery from
+\(U_4(q)\) to \(U_6(q)\)}, preprint (2026),
+\href{https://github.com/sugish/finite-unitary-theta-stability/blob/39aa102/paper/rank-four-second.pdf}{fixed manuscript}.
+\bibitem{TV} N. Thiem and C. R. Vinroot, \emph{On the characteristic
+map of finite unitary groups}, Adv. Math. \textbf{210} (2007), 707--732.
+\href{https://doi.org/10.1016/j.aim.2006.07.018}{doi:10.1016/j.aim.2006.07.018}.
+\bibitem{Wall} G. E. Wall, \emph{On the conjugacy classes in the
+unitary, symplectic and orthogonal groups}, J. Austral. Math. Soc.
+\textbf{3} (1963), 1--62.
+\href{https://doi.org/10.1017/S1446788700027622}{doi:10.1017/S1446788700027622}.
+\end{thebibliography}
+\end{document}

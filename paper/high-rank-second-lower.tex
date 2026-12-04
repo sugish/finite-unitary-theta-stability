@@ -1,0 +1,208 @@
+\section{Independent coordinates on the quotient}\label{sec:lower}
+
+Write \(q=p^f\), \(m=q+1\), \(M=q^2-1\), and fix \(b\in A=\mu_{q+1}\).
+Throughout this section \(r\ge5\). Let \(x\) be a column of weight \(r-2\)
+and let \(z_s=c_{J_{r-1}(s)}\) for \(s\in A\). We construct coordinates
+dual to \(x\) and the \(z_s\) with \(s\ne b\) on \(S_r/L_{r,2r-2}\).
+For \(j\ge4\), the first-boundary map of \cite{first} is
+\[
+ \psi_j:S_j\longrightarrow\Z/D_j\Z,\qquad
+ D_4=q^2M,\quad D_j=M\quad(j\ge5).
+\]
+It kills \(L_{j,2j-1}\) and takes the values \(0,1,-1\) on the Hall
+injections of weights at most \(j-2\), exactly \(j-1\), and exactly \(j\).
+For a target type \(h\), let \(B_{h\lambda}\) be the signed-specialized
+submodule count of type \(\lambda\) in \(h\), and put
+\(N_i(h)=\sum_{|\lambda|=i}B_{h\lambda}\). Thus
+\(\psi_j(c_h)=N_{j-1}(h)-N_j(h)\pmod {D_j}\).
+
+\subsection{Averaging over extensions by a simple module}
+Use inverse source labels. Let \(g^\kappa_{\nu,a}\) count submodules
+of scalar simple type \(a\) with quotient \(\nu\) in type \(\kappa\),
+specialized at the local Hall parameters. Write
+\(e_\lambda=I_\lambda(\lambda)\) for the signed automorphism count, so
+\(e_a=-q-1\). For a function \(F\) on source types of weight \(r\) put
+\[
+ (D_aF)(\nu)=\sum_{|\kappa|=r}
+     g^\kappa_{\nu,a}\frac{e_\nu e_a}{e_\kappa}F(\kappa),
+     \qquad |\nu|=r-1.
+\]
+The following identity relates the two source ranks:
+\begin{equation}\label{eq:high-extension}
+ D_a I_\lambda=I_\lambda+
+           e_a\sum_\rho g^\lambda_{\rho,a} I_\rho .
+\end{equation}
+To prove it, only the orbit \(a\) requires a calculation. Work first
+with finite nilpotent modules over \(\F_X[t]\), for \(X\) a positive
+prime power, and interpret all counts at \(X\). For each module \(U\),
+\(\operatorname{Hom}(U,a)\) and \(\operatorname{Ext}^1(U,a)\) have the
+same cardinality, by the length-one resolution of each cyclic block.
+Pullback in \(\operatorname{Ext}^1(-,a)\) along an injection is
+surjective since \(\operatorname{Ext}^2=0\).
+For an extension of \(\nu\) by \(a\) with uniformly chosen class and
+fixed endpoints, the probability of middle type \(\kappa\) is
+\(g^\kappa_{\nu,a}e_\nu e_a/e_\kappa\). Indeed the numerator counts
+choices of the two maps for a fixed middle module. Its automorphisms
+act with stabilizer \(\operatorname{Hom}(\nu,a)\), whose order cancels
+the number of extension classes.
+
+Count injections from \(\lambda\) into this random middle term. A fixed
+injective projection into \(\nu\) lifts with probability
+\(1/|\operatorname{Ext}^1(\lambda,a)|\), with
+\(|\operatorname{Hom}(\lambda,a)|\) lifts in that case. This contributes
+\(I_\lambda(\nu)\). Otherwise fix the preimage \(B\) of \(a\), its
+isomorphism to \(a\), and the induced injection \(\rho=\lambda/B\to\nu\).
+The pullback must have the class prescribed by \(\lambda\) and the
+chosen isomorphism. It has that class with probability
+\(1/|\operatorname{Ext}^1(\rho,a)|\), and then the number of
+endpoint-preserving isomorphisms is \(|\operatorname{Hom}(\rho,a)|\).
+This gives the sum in \eqref{eq:high-extension}. Its local factors are
+rational functions of \(X\) with nonzero denominators at \(X=-q\), so
+the identity specializes to the unitary parameters.
+
+For \(a\ne b\) the common first term cancels in
+\(H_{a,b}=(D_a-D_b)/e_a\), giving an integral map \(S_r\to S_{r-1}\).
+On the actual Weil columns it satisfies
+\begin{equation}\label{eq:high-marked-transfer}
+ H_{a,b}c_h=\sum_{|\gamma|=|h|-1}
+          (g^h_{\gamma,a}-g^h_{\gamma,b})c_\gamma .
+\end{equation}
+In fact, after expanding \(c_h=\sum_\lambda B_{h\lambda}I_\lambda\)
+in \eqref{eq:high-extension}, count flags \(a\subseteq\lambda\subseteq h\)
+by taking the simple submodule first. A \(\lambda\) of weight \(>r\)
+cannot give an injection of \(\lambda/a\) on the smaller source.
+Thus \eqref{eq:high-marked-transfer} sends weight \(2r-2\) to
+\(2(r-1)-1\) and \(E_{a,b}=\psi_{r-1}H_{a,b}\) descends modulo \(D_{r-1}\).
+Put \(\beta_a(\lambda)=(1-(-q)^{k_a(\lambda)})/m\), where \(k_a\)
+counts blocks at \(a\), and define
+\[
+ W_i(h)=\sum_{|\lambda|=i} B_{h\lambda}
+                   \bigl(\beta_a(\lambda)-\beta_b(\lambda)\bigr).
+\]
+This scalar mark counts simple submodules before specialization.
+Counting the same flags in the formula for \(\psi_{r-1}\) gives
+\begin{equation}\label{eq:high-marked-values}
+ E_{a,b}(c_h)=W_{r-1}(h)-W_r(h)\pmod{D_{r-1}}.
+\end{equation}
+In particular \(E_{a,b}(x)=0\) and
+\(E_{a,b}(z_s)=\mathbf1_{a=s}-\mathbf1_{b=s}\).
+
+The independent common coordinate modulo \(M\) is
+\[
+ G_b(F)=\psi_r(c_bF)-\sum_{a\ne b}E_{a,b}(F)\pmod M .
+\]
+Here \(M\mid D_{r-1}\). Multiplication by \(c_b\) sends weight \(2r-2\)
+to the first boundary. Its first-boundary coordinate on \(x\) is one.
+On \(z_s\), the target \(J_{r-1}(s)\oplus b\) has top count one and
+hyperplane count \(2\) for \(s\ne b\), \(1-q\) for \(s=b\). The latter
+is the count of lines in a two-dimensional head at parameter \(-q\).
+It follows that \(G_b(x)=1\) and \(G_b(z_s)=0\) for \(s\ne b\).
+At \(r=5\) these coordinates already attain moduli \(M\) and \(q^2M\).
+
+\subsection{Scalar marks in the defining characteristic}
+For \(r\ge6\) we prove that the same expression
+\(W_{r-1}(h)-W_r(h)\) defines a coordinate modulo \(q\) on actual
+columns. Write \(c(\nu)\) for the positive centralizer order of a
+source type, with \(c(\varnothing)=1\). For each orbit \(O\) of
+degree \(d_O\), use the local subgroup polynomial
+\[
+ B_{h_O}(u)=\sum_{\tau\subseteq h_O} B_{h_O,\tau}u^{|\tau|},
+\]
+where \(|\tau|\) is its local partition size. The ordinary group mean
+of \(I_\lambda\) is \((-1)^{|\lambda|}\) on source rank \(j\ge|\lambda|\)
+and zero on smaller ranks \cite{first}. The expansion of \(c_h\) gives
+\begin{equation}\label{eq:high-mean-series}
+ \sum_{j\ge0}T^j\operatorname{avg}_{G_j}c_h
+   =\frac{\prod_O B_{h_O}((-T)^{d_O})}{1-T}.
+\end{equation}
+Write \(\lambda_a\) for a pure source at scalar \(a\) with partition
+\(\lambda\). Its local means and the empty-target series are
+\[
+ A_k(h_a)=\sum_{\lambda\vdash k}\frac{c_h(\lambda_a)}{c(\lambda_a)},
+ \qquad H(T)=\sum_{k\ge0} A_k(\varnothing)T^k .
+\]
+Both numerators and centralizers factor over distinct primary orbits.
+Applying \eqref{eq:high-mean-series} to a target supported at \(a\)
+and dividing by its empty-target identity therefore gives
+\[
+ \sum_{k\ge0}A_k(h_a)T^k=H(T) B_{h_a}(-T).
+\]
+
+We reduce in \(\Z_{(p)}/q\Z_{(p)}=\Z/q\Z\).
+First \(H(T)\) is \(p\)-integral and \(H(T)\equiv1+T\).
+Indeed the nilpotent mass \(\sum_{\lambda\vdash k}1/e_\lambda(X)\) at
+positive field size \(X\) equals
+\(X^{k(k-1)/2}/\prod_{i=1}^k(X^i-1)\). To see this, the Fitting
+decomposition into nilpotent and invertible parts gives
+\(X^{k^2}/|\mathrm{GL}_k(X)|=\sum_{j=0}^k\sum_{\lambda\vdash j}
+1/e_\lambda(X)\), since the invertible mass is one in each dimension.
+Subtract at consecutive \(k\) and specialize the identity at \(X=-q\),
+using \(e_\lambda(-q)=(-1)^k c(\lambda_a)\). For \(k=1\) this gives
+\(1/(q+1)\), and for \(k\ge2\) the numerator is divisible by \(q\)
+and the denominator is a \(p\)-unit.
+
+Second, \(B_{\alpha}(u)\equiv 1+u+\cdots+u^{|\alpha|}\pmod q\).
+In the subgroup formula the Gaussian binomials have constant term
+one and the power of the local parameter is
+\(\sum_i\tau'_{i+1}(\alpha'_i-\tau'_i)\).
+The exponent vanishes precisely for partitions obtained by retaining
+successive full columns of \(\alpha\) and at most one shorter final
+column. There is one such partition of each size. For \(n=|h_a|\) this
+proves
+\begin{equation}\label{eq:high-local-delta}
+ H(T)B_{h_a}(-T)\equiv 1-(-T)^{n+1}\pmod q .
+\end{equation}
+Multiplying by a column \(c_{J_j(a)}\) adds \(j\) to \(n\).
+
+On a pure scalar partition let \(V=1-c_{J_1}-c_{J_2}+c_{J_3}\), with
+blocks at that scalar. Define a rational linear functional on the
+actual source of rank \(r\) by
+\[
+ \mathcal L_{a,b}(F)=
+ \sum_{\substack{k+|\rho|=r,\ \lambda\vdash k\\
+                   \rho\ {\rm avoids}\ a,b}}
+ \frac{V(\lambda)
+  \big(F(\lambda_a\oplus\rho)-F(\lambda_b\oplus\rho)\big)}
+      {c(\lambda_a)c(\rho)} .
+\]
+For a generating column, the pure \(a\)-part is a sum of four
+\(p\)-integral local averages. By \eqref{eq:high-local-delta} its
+generating series modulo \(q\) is
+\((1+T-T^2-T^3)(H(T)B_{h_a}(-T)-1)\): adding \(j\) boxes
+multiplies the positive-degree part by \((-T)^j\), and the four
+constant terms cancel. The analogous expression holds for \(b\).
+The residual types avoiding \(a,b\) have exact series
+\(\prod_{O\ne a,b}B_{h_O}((-T)^{d_O})/((1-T)H(T)^2)\)
+by \eqref{eq:high-mean-series}; its coefficients are \(p\)-integral
+since \(H(0)=1\). Thus \(\mathcal L_{a,b}\) is \(p\)-integral on
+\(S_r\). Taking the difference and using \(H(T)\equiv1+T\) yields
+\[
+ \mathcal L_{a,b}(c_h)\equiv
+ [T^r](1+T)\bigl(B_{h_a}(-T)-B_{h_b}(-T)\bigr)
+                  \prod_{O\ne a,b} B_{h_O}((-T)^{d_O}).
+\]
+Modulo \(q\) the mark \(\beta_a\) is the indicator of a nonempty
+component at \(a\). The difference of the two marked factors is
+\((B_{h_a}-1)B_{h_b}-B_{h_a}(B_{h_b}-1)=B_{h_a}-B_{h_b}\).
+The coefficient therefore gives
+\[
+ (-1)^{r-1}\mathcal L_{a,b}(c_h)
+             \equiv W_{r-1}(h)-W_r(h)\pmod q .
+\]
+At weight \(2r-2\) these two marked sums agree as integers: after
+fixing the marked simple submodule, the quotient has weight \(2r-3\)
+and its submodules of complementary weights \(r-2\) and \(r-1\)
+have equal totals by duality. This proves descent.
+
+For \(r\ge6\), combining this homomorphism with
+\eqref{eq:high-marked-values} by the Chinese remainder theorem gives
+a coordinate modulo \(qM\), with the same values on the generators.
+Consequently, for the second-boundary scalar modulus \(d_r\) of Theorem~\ref{th:high},
+the combined map onto
+\(\Z/M\Z\oplus(\Z/d_r\Z)^q\) sends \(x,z_s\) (\(s\ne b\)) to
+the standard basis. Together with the upper relations this gives the
+claimed isomorphism. On each top injection \(I_\lambda\), the scalar
+coordinate is \(-(\beta_a(\lambda)-\beta_b(\lambda))\pmod{d_r}\):
+the formula on all \(c_h\) singles out the coefficients of their
+weight-\((r-1)\) and weight-\(r\) Hall terms, and their expansion in
+the \(I_\lambda\) is unitriangular.

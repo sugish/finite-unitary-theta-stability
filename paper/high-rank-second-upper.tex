@@ -1,0 +1,153 @@
+\section{The generators and their annihilators}\label{sec:upper}
+
+We work with the actual columns and take their additive classes in
+\(Q_r=S_r/L_{r,2r-2}\). Multiplication of two columns before passing
+to the quotient gives \(c_hc_v=c_{h\oplus v}\). A block of length
+\(k\) on an orbit \(P\) is denoted by \(J_k(P)\), and \(P\) alone
+denotes its simple type. There is an orbit of every degree \(d\ge3\)
+for every \(q\) \cite{first}. Indeed, take a primitive root of unity of
+order \(q^d-(-1)^d\). Its orbit under \(u\mapsto u^{-q}\) has size
+dividing \(d\), and every proper divisor \(e\) of \(d\) satisfies
+\(q^e+1<q^d-(-1)^d\).
+
+\subsection{The top three weights}
+Put \(\beta_b(h)=(1-(-q)^{k_b(h)})/(q+1)\), where \(k_b(h)\) counts
+the blocks of \(h\) at the scalar \(b\). At a positive local field size
+the corresponding polynomial counts simple lines at \(b\). We claim
+that all weight-\((r-2)\) columns have one class \(x\) and, putting
+\(z_b=[c_{J_{r-1}(b)}]\) and \(t_b=z_b-x\), that
+\begin{equation}\label{eq:top}
+ [I_\lambda]=
+ \begin{cases}
+  0,&|\lambda|\le r-3,\\
+  x,&|\lambda|=r-2,\\
+  \sum_b\beta_b(\lambda)t_b,&|\lambda|=r-1,\\
+  -x-\sum_b\beta_b(\lambda)t_b,&|\lambda|=r .
+ \end{cases}
+\end{equation}
+For \(|h|\le r-3\), append a simple orbit of degree
+\(2r-2-|h|>r\). The new column is the same function and has boundary
+weight, proving vanishing in these weights by triangularity. In
+particular \([1]=0\). For \(|h|=r-2\) append a degree-\(r\) simple
+\(C\). The support of \(c_C-1\) is the one matching source type, on
+which \(c_h=1\). Thus \(c_hc_C=c_h+c_C-1\), giving
+\([c_h]=-[c_C]=x\), also the class of \(I_h\).
+
+Let \(R\) be simple of degree \(r-1\), and \(C_b\) the source type
+matching \(R\oplus b\), in inverse labels. Write \(J=\sum_b\mathbf1_{C_b}\)
+and \(\delta=(-q)^{r-1}-1\). Then \(c_R=1+\delta J=c_{J_2(R)}\), so
+\([\delta J]=0\). On \(C_b\), the block column \(c_{J_{r-1}(a)}\)
+is \(1-(q+1)\mathbf1_{a=b}\). Its product with \(c_R\) has boundary
+weight, whence \((q+1)\delta\mathbf1_{C_a}\) lies in the stable
+lattice and has class \(z_a\). In particular \(\sum_a z_a=0\).
+For any other weight-\((r-1)\) target \(h\), its value on \(C_b\) is
+\(1-(q+1)\beta_b(h)\). The same product now gives
+\([c_h]=\sum_b\beta_b(h)z_b\), a formula also valid for \(h=R\).
+Since \(N_{r-2}(h)=N_1(h)=\sum_b\beta_b(h)\), subtraction of the
+proper Hall terms gives the third line of \eqref{eq:top}.
+
+Choose a simple \(P\) of degree \(r-2\). Since \(2(r-2)>r\),
+\(c_P=c_{J_2(P)}\) on the source. For any weight-two type \(\sigma\),
+\(c_Pc_\sigma=c_{J_2(P)\oplus\sigma}\) has zero class; also
+\([c_Pc_b]=z_b\) by the preceding paragraph. The orbits of \(P\)
+and \(\sigma\) are disjoint, so \(I_{P\oplus\sigma}=I_P I_\sigma\).
+Use \(I_P=c_P-1\) and
+\(I_\sigma=c_\sigma-1-\sum_b\beta_b(\sigma)I_b\).
+It follows that
+\([I_{P\oplus\sigma}]=-x-\sum_b\beta_b(\sigma)t_b\).
+This covers all weight-\(r\) types using the orbit \(P\).
+
+If \(h\) has weight \(r\) and omits \(P\), multiply the Hall expansion
+of \(c_h\) by \(c_P-1\). Since \(c_hc_P\) has boundary weight and
+\(I_{P\oplus\lambda}=0\) for \(|\lambda|>2\), this gives
+\[
+ [c_h]=-\sum_{|\lambda|\le2} B_{h\lambda}[I_{P\oplus\lambda}]
+  =(N_2(h)-1)x+
+  \sum_b\left(\sum_{|\lambda|=2}B_{h\lambda}\beta_b(\lambda)
+                              -\beta_b(h)\right)t_b .
+\]
+For a marked simple line at \(b\), submodules containing it of weights
+two and \(r-1\) correspond in the quotient to submodules of complementary
+weights one and \(r-2\). Thus the inner sum has the same value when
+\(|\lambda|=2\) is replaced by \(|\lambda|=r-1\). This is a polynomial
+identity at the local field parameters. As \(N_2(h)=N_{r-2}(h)\),
+subtracting the proper Hall terms gives the last line of \eqref{eq:top}.
+Stable generation proves that \(x\) and the \(z_a\) generate \(Q_r\).
+
+\subsection{An identity lifted from rank two}
+Let \(\mathcal T\) consist of the types of weight two other than the
+scalar doubles \(b\oplus b\). On the source of rank two one has
+\begin{equation}\label{eq:ranktwo}
+ M I_\varnothing-\sum_b I_b=\sum_{\sigma\in\mathcal T}I_\sigma .
+\end{equation}
+Indeed at a scalar double the left side is zero. At a single length-two
+block, two distinct scalars, or a simple degree-two orbit it equals,
+respectively, \(q(q+1),(q+1)^2,M\), the values of the one nonzero top
+injection. The last type is absent at \(q=2\). The set has size
+\(N=q(q+1)\): its three families have sizes \(q+1,\binom{q+1}{2}\)
+and \((q^2-1-(q+1))/2\), respectively. For each \(b\),
+\(\sum_{\sigma\in\mathcal T}\beta_b(\sigma)=q+1=m\).
+
+For a kernel type \(\alpha\) of weight \(r-2\), let \(T_\alpha\) sum a
+rank-two function over quotients by submodules of type \(\alpha\),
+weighted by \(a_\alpha=I_\alpha(\alpha)\). On signed Hall data this
+means \((T_\alpha f)(\nu)=a_\alpha\sum_\gamma
+g^\nu_{\gamma,\alpha}f(\gamma)\), with \(g\) the Hall submodule number
+at the indicated orbit parameters. Counting the image of an injection
+into such a quotient gives
+\[
+ T_\alpha I_\sigma=\sum_\kappa
+ g^\kappa_{\sigma,\alpha}\frac{a_\sigma a_\alpha}{a_\kappa} I_\kappa,
+ \qquad |\kappa|=r-2+|\sigma|.
+\]
+In fact the preimage of the injected module is of type \(\kappa\);
+choosing its image in \(\nu\) gives \(I_\kappa(\nu)/a_\kappa\)
+possibilities, with \(g^\kappa_{\sigma,\alpha}a_\sigma\) choices
+inside. This argument at positive parameters specializes to the signed
+parameters by the Hall polynomial identities.
+
+In the following three cases one integer \(L\) clears every coefficient
+on the inputs in \eqref{eq:ranktwo}:
+\[
+\begin{array}{c|c|c}
+ &\alpha& L\\ \hline
+ r\ge5 &P\text{ simple of degree }r-2&1\\
+ r=5 &J_3(a)&q^2\\
+ r\ge6 &a\oplus P',\ P'\text{ simple of degree }r-3&q
+\end{array}
+\]
+Write the coefficients of \(LT_\alpha I_\sigma\) as \(h_\kappa\).
+They sum to \(L\) and satisfy
+\(\sum_\kappa h_\kappa\beta_b(\kappa)
+ =L(\beta_b(\sigma)+\beta_b(\alpha))\).
+On disjoint orbits the unscaled transfer is \(I_{\alpha\oplus\sigma}\).
+The only overlap to check is a scalar kernel block \(J_\ell\) and an
+input block \(J_k\) at the same label, with \(k=1,2\). The case of two
+distinct input scalars contributes a disjoint factor at its other label.
+
+At field size \(X>1\) put \(j=\min(k,\ell)\). Over \(\F_X[t]\) the
+extensions of \(J_k\) by \(J_\ell\) with fixed endpoints are indexed by
+\(b\bmod t^j\), via the relation \(t^kv=b e\) for a lift \(v\) and a
+kernel generator \(e\). With \(i=\min(v_t(b),j)\), including \(i=j\)
+when \(b=0\), the middle type is \(J_{k+\ell-i}\oplus J_i\), omitting
+\(J_0\), by the invariant factors of the two relations. The transfer
+coefficient is the fraction of extension classes of this type: the
+stabilizer of an exact sequence under change of middle coordinates is
+\(\operatorname{Hom}(J_k,J_\ell)\), also of order \(X^j\).
+The coefficient is \((X-1)/X^{i+1}\) for \(i<j\), and \(1/X^j\) for
+\(i=j\). Thus the one-block and two-block types have total coefficients
+\((X-1)/X\) and \(1/X\). Their line counts at \(a\) are 1 and \(1+X\),
+so their weighted count is 2. Specialize at \(X=-q\); here \(j\le2\)
+for \(\ell=3\) and \(j=1\) for \(\ell=1\). This proves all three claims
+about the coefficients.
+
+Put \(V=\sum_b\beta_b(\alpha)t_b\) and \(T=\sum_bt_b=-mx\).
+Apply \(LT_\alpha\) to \eqref{eq:ranktwo}, and then take additive
+classes using \eqref{eq:top}. The result is
+\[
+ LMx-L(T+mV)=-LNx-L(mT+NV).
+\]
+Since \(N-m=M\) and \(T=-mx\), this reduces to \(LM(x+V)=0\).
+The first kernel gives \(Mx=0\). The others give \(d_rz_a=0\) for
+all \(a\), with \(d_r\) as in Theorem~\ref{th:high}. Together with
+\(\sum_a z_a=0\), these relations give the required upper presentation.
