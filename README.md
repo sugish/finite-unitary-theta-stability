@@ -43,6 +43,8 @@ The rank-six quotient has one free summand and exactly $q^3+2q^2+3q+2$ nontrivia
 
 At $U_7(q)\to U_{10}(q)$ the free component disappears. The largest invariant factor falls from $q^4(q^2-1)(q^4-1)$ in rank six to $q^3(q^2-1)(q^4-1)$. A single value on the scalar block partition $(6,1)$ already requires this full multiplier. At $q=3$ the least multipliers on a simple septic orbit, the scalar partition $(7)$ and the scalar partition $(6,1)$ are respectively 640, 8,640 and 17,280. [Full table for every prime power](rank-seven-fourth-classification.md) · [Least multiplier for any signed combination](rank-seven-fourth-classification.md#least-multiplier-on-a-specified-combination) · [All 7,020 target columns at $q=2$](test/rank-seven-fourth-target.py)
 
+For $U_8(q)\to U_{12}(q)$, two scalar counts decide the least multiplier of **every individual character value**. If $k$ scalar orbits occur and $d$ of them have at least two Jordan blocks, the answer is $q^4(q+1)(q^4-1)/\gcd(q^2,1-k+qd)$. A simple degree-eight orbit attains the maximum. At $q=2$ the odd part stays 45 across ranks seven and eight, while the defining part grows from 8 to 16, taking the maximum from 360 to 720. [Invariant factors and proof](rank-eight-fourth-classification.md#invariant-factors) · [All single-value multipliers](rank-eight-fourth-single-spectrum.md) · [Recovery of signed combinations](rank-eight-fourth-classification.md#least-multiplier-on-a-signed-combination)
+
 ## How to check the classification
 
 From the repository root, Python 3.10 or newer can reproduce the exceptional ranks using only the standard library.
@@ -140,6 +142,8 @@ The earlier two- and three-lift examples motivated the four-lift calculation. Th
 <a name="日本語の概要"></a>
 
 ## Japanese summary
+
+$U_8(q)$ から $U_{12}(q)$ への持ち上げでは、単独の指標値の最小復元倍率は、スカラー固有値の種類数と、そのうち複数のジョルダンブロックを持つ種類数だけで決まります。$q=2$ の1,560共役類では180倍が348類、360倍が402類、720倍が810類です。次数8の単純軌道はすべての素数冪で最大倍率を取ります。[階数8の公式と証明](rank-eight-fourth-classification.md)
 
 $U_7(q)$ から $U_{10}(q)$ への持ち上げでは、階数6で残っていた自由成分が消え、すべての指標値が有限倍率で復元できます。任意の素数冪で商の不変因子・重複度と各整数結合の最小復元倍率が決まりました。全体の最大倍率は階数6の有限部分の $1/q$ です。[階数7の分類と具体例](rank-seven-fourth-classification.md)
 

@@ -1,4 +1,4 @@
-"""Compare the square and cubic upper certificates with labelled rank-seven source rows."""
+"""Compare the square and cubic upper certificates with individually labelled source rows."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -10,7 +10,6 @@ from runpy import run_path
 
 
 here = Path(__file__).resolve().parent
-symbolic = run_path(str(here / "rank-seven-fourth-upper.py"))
 fourth = run_path(str(here.parent / "tools" / "fourth-boundary.py"))
 source = fourth["third"]
 arithmetic = source["arithmetic"]
@@ -23,41 +22,52 @@ def evaluate(poly, q):
     return value
 
 
-def check(q, power, all_rows):
+def check(q, power, all_rows, rank, cubic_pin=False):
+    if rank == 8:
+        upper = run_path(str(here / "rank-eight-fourth-upper.py"))
+        symbolic = upper["cubic" if cubic_pin else "shared"]
+        highs = upper["scalar_cubic_marks" if cubic_pin else "upper_marks"]
+    else:
+        symbolic = run_path(str(here / "rank-seven-fourth-upper.py"))
+        highs = symbolic["highs"]
     p = next(arithmetic["prime_divisors"](q))
-    degrees = arithmetic["orbit_degrees"](q, 7)
-    levels = arithmetic["class_types"](degrees, 7)
+    degrees = arithmetic["orbit_degrees"](q, rank)
+    levels = arithmetic["class_types"](degrees, rank)
     modulus = q**power*p*p
-    with gzip.open(here / "rank-seven-fourth-upper-one.json.gz", "rt", encoding="ascii") as f:
+    rank_word = {7: "seven", 8: "eight"}[rank]
+    family = "cubic" if cubic_pin else "one"
+    pin_count = 2 if cubic_pin else 1
+    with gzip.open(here / f"rank-{rank_word}-fourth-upper-{family}.json.gz", "rt", encoding="ascii") as f:
         data = json.load(f)
     certs = data.get(f"{power}:{p}", data[f"{power}:0"])
-    targets = list(certs) if all_rows else ["u:-", "v:1", "z:-/1:1/1:1", "t:3", "t:-/3:1"]
+    targets = list(certs) if all_rows or cubic_pin else ["u:-", "v:1", "z:-/1:1/1:1", "t:3", "t:-/3:1"]
 
     @cache
     def profile(t):
         local = defaultdict(list)
         for i, k in t:
             local[i].append(k)
-        pinned = tuple(sorted(local.pop(0, []), reverse=True))
+        reserved = (0, degrees.index(3)) if cubic_pin else (0,)
+        pinned = tuple(tuple(sorted(local.pop(i, []), reverse=True)) for i in reserved)
         rest = tuple(sorted((degrees[i], tuple(sorted(part, reverse=True))) for i,part in local.items()))
-        return (pinned,),rest
+        return pinned,rest
 
     marks = [(d,t) for d in (1,2,3) for t in levels[d]]
     positions = [("x",()), ("u",())]
     for d,t in marks:
         positions.extend((k,t) for k in {1: ("y","v"), 2: ("z",), 3: ("t",)}[d])
     lower = {}
-    for j in range(7):
+    for j in range(rank):
         for t in levels[j]:
             counts = source["subgroup_counts"](t, degrees, q)
-            row = fourth["paired_row"](j, 7, counts, marks)
+            row = fourth["paired_row"](j, rank, counts, marks)
             centralizer = (-1)**j*arithmetic["centralizer"](q, degrees, t)
             lower[t] = symbolic["key"](profile(t)), centralizer, [(i,z) for i,z in enumerate(row) if z]
 
     def source_rows():
-        for t in levels[7]:
+        for t in levels[rank]:
             counts = source["subgroup_counts"](t, degrees, q)
-            row = fourth["paired_row"](7, 7, counts, marks)
+            row = fourth["paired_row"](rank, rank, counts, marks)
             centralizer = arithmetic["centralizer"](q, degrees, t)
             power = source["primary_part"](centralizer, p)
             signed = Counter()
@@ -78,8 +88,9 @@ def check(q, power, all_rows):
                 out[i] += value*z
         if power == 2:
             for i,(kind,t) in enumerate(positions):
-                h = symbolic["highs"](1,kind,profile(t))
-                out[i] += q*q*sum(coeff.get(f"high{j}",0)*evaluate(v,q) for j,v in enumerate(h))
+                h = highs(pin_count,kind,profile(t))
+                orders = (2,0) if cubic_pin else [2]*len(h)
+                out[i] += sum(q**orders[j]*coeff.get(f"high{j}",0)*evaluate(v,q) for j,v in enumerate(h))
         targets_data.append((target, coeff, out))
 
     for signed, centralizer_power, inv, row in source_rows():
@@ -88,21 +99,21 @@ def check(q, power, all_rows):
             quotient, rem = divmod(numerator, centralizer_power)
             if rem:
                 raise ArithmeticError((q, target, "nonintegral labelled top coefficient"))
-            top = quotient*inv % modulus
+            top = (-1)**(rank+1)*quotient*inv % modulus
             for i,z in row:
                 out[i] += top*z
 
     factor = symbolic["scale"]
     factor_power = source["primary_part"](factor,p)
     for target, coeff, out in targets_data:
-        _, row = symbolic["row"](1,power,target,certs[target])
-        raw = dict(zip(symbolic["inventories"](1)[1],row))
+        _, row = symbolic["row"](pin_count,power,target,certs[target])
+        raw = dict(zip(symbolic["inventories"](pin_count)[1],row))
         for i,(kind,t) in enumerate(positions):
             # Compare after clearing the common ambient-orbit factor, with its p-valuation retained.
             value = evaluate(raw[kind+":"+symbolic["key"](profile(t))],q)
             if (value-factor*out[i]) % (modulus*factor_power):
                 raise ArithmeticError((q, target, i, "compressed/labelled mismatch"))
-    print(f"q={q}, upper power {power}: {len(targets)} certificate rows, {len(levels[7])} labelled sources, "
+    print(f"q={q}, {family} profile, upper power {power}: {len(targets)} certificate rows, {len(levels[rank])} labelled sources, "
           f"{len(positions)} finite marks checked modulo {modulus}")
 
 
@@ -110,9 +121,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("q", type=int, nargs="+")
     parser.add_argument("--all-rows", action="store_true")
+    parser.add_argument("--rank", type=int, choices=(7, 8), default=7)
+    parser.add_argument("--cubic-pin", action="store_true", help="check the additional rank-eight scalar/cubic row")
     args = parser.parse_args()
+    if args.cubic_pin and args.rank != 8:
+        parser.error("the scalar/cubic certificate is for rank eight")
     for q in args.q:
         if not source["prime_power"](q) or q < 3:
             parser.error("prime powers q >= 3 are required")
-        for power in (2,3):
-            check(q,power,args.all_rows)
+        for power in ((2,3) if args.rank==7 else (2,)):
+            check(q,power,args.all_rows,args.rank,args.cubic_pin)

@@ -70,6 +70,15 @@ def closed_factors(q, rank=6):
     """Nontrivial invariant factors with multiplicities four before stability."""
     m, M, B = q + 1, q**2 - 1, q**4 - 1
     count = q**3 + 2*q**2 + 3*q + 2
+    if rank == 8:
+        cubics = (q**3 - q) // 3
+        triangles = comb(q, 2)
+        squares = count - cubics - triangles - 2
+        overlap = int(q == 2)
+        factors = [(M, cubics), (q*M, 1), (q**2*M, squares-overlap),
+                   (q**2*B, overlap), (q**3*M, triangles-q+overlap),
+                   (q**3*B, q-overlap), (q**4*m*B, 1)]
+        return [(order, multiplicity) for order, multiplicity in factors if multiplicity]
     if rank == 7:
         cubes = comb(q+2, 2)
         factors = [(M, 1), (q*M, 1), (q**2*M, count-2-cubes),
@@ -80,7 +89,7 @@ def closed_factors(q, rank=6):
             merged[order] += multiplicity
         return list(merged.items())
     if rank != 6:
-        raise ValueError("closed factors require source rank six or seven")
+        raise ValueError("closed factors require source rank six, seven or eight")
     cubic_orbits = (q**3 - q) // 3
     cubes = comb(q, 2) + 2 * int(q == 2)
     squares = count - cubic_orbits - 1 - cubes - q
@@ -106,6 +115,26 @@ def rank_seven_orders(q, terms):
     cube = lcm(standard(q, terms), triangle(q, terms))
     _, other = coprime(q, terms, rank=7)
     return lcm(short, square, cube), other
+
+
+@cache
+def rank_eight_tests():
+    local = run_path(str(here / "rank-eight-fourth-local-tests.py"))
+    coprime = run_path(str(here / "rank-six-fourth-coprime.py"))
+    return local["local_orders"], local["single_order"], coprime["recovery"]
+
+
+def rank_eight_orders(q, terms):
+    """The two least multipliers for a signed list of rank-eight class values."""
+    local, single, coprime = rank_eight_tests()
+    terms = list(terms)
+    if len(terms) == 1:
+        n, blocks = terms[0]
+        defining = single(q, blocks)
+        other = (q+1)*(q**4-1)
+        return defining//gcd(defining, n), other//gcd(other, n)
+    _, other = coprime(q, terms, rank=8)
+    return lcm(*local(q, terms)), other
 
 
 def recovery_data(q, rank=6):
@@ -155,7 +184,7 @@ if __name__ == "__main__":
     fast.add_argument("--away", action="store_true",
                       help="compute the multiplier part coprime to q(q^2-1) in rank six from block labels")
     fast.add_argument("--closed", action="store_true",
-                      help="give the closed invariant factors and least multiplier in ranks six and seven")
+                      help="give the closed invariant factors and least multiplier in ranks six through eight")
     args = parser.parse_args()
     if args.rank < 6 or not third["prime_power"](args.q):
         parser.error("a prime power and source rank at least six are required")
@@ -163,8 +192,8 @@ if __name__ == "__main__":
     if args.free_only or args.away or args.closed:
         if args.away and args.rank != 6:
             parser.error("--away requires source rank six")
-        if args.closed and args.rank not in (6, 7):
-            parser.error("--closed requires source rank six or seven")
+        if args.closed and args.rank not in (6, 7, 8):
+            parser.error("--closed requires source rank six, seven or eight")
         if args.classes or any(s.isdecimal() for _, s in args.term):
             parser.error("the fast recovery tests take block labels; class indices need the full enumeration")
         try:
@@ -181,7 +210,9 @@ if __name__ == "__main__":
         if args.away and value == 0:
             print(f"part of the least multiplier coprime to q(q^2-1): {away_multiplier(args.q, marked)}")
         if args.closed and value == 0:
-            if args.rank == 7:
+            if args.rank == 8:
+                local_order, other_order = rank_eight_orders(args.q, marked)
+            elif args.rank == 7:
                 local_order, other_order = rank_seven_orders(args.q, marked)
             else:
                 defining = run_path(str(here / "rank-six-fourth-local-tests.py"))

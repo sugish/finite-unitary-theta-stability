@@ -8,27 +8,32 @@ import gzip
 import json
 
 HERE = Path(__file__).resolve().parent
-hall = run_path(str(HERE/"rank-seven-fourth-profile.py"))
+RANK = globals().get("RANK",7)
+SHIFT = RANK*(RANK-1)//2
+hall = run_path(str(HERE/"rank-seven-fourth-profile.py"),
+                init_globals={"RANK":RANK,"LIMIT":SHIFT+13,
+                              "FIXED_DEGREES":globals().get("FIXED_DEGREES")})
 linear = run_path(str(HERE/"rank-six-fourth-q4-split.py"))
 profiles, key, centralizer, count = (hall[k] for k in ("profiles","key","centralizer","count"))
 add, mul, term, inverse, coefficient = (hall[k] for k in ("add","multiply","term","inverse","coefficient"))
-pairs = {"x":(3,7),"u":(4,6),"y":(4,7),"v":(5,6),"z":(5,7),"t":(6,7)}
+pairs = {"x":(RANK-4,RANK),"u":(RANK-3,RANK-1),"y":(RANK-3,RANK),
+         "v":(RANK-2,RANK-1),"z":(RANK-2,RANK),"t":(RANK-1,RANK)}
 weight = {"x":0,"u":0,"y":1,"v":1,"z":2,"t":3}
 scale = hall["SCALE"]
 
 
 @cache
 def inventories(pins):
-    lower = {key(t):(j,t) for j in range(7) for t in profiles(j,pins)}
+    lower = {key(t):(j,t) for j in range(RANK) for t in profiles(j,pins)}
     marks = {n+":"+key(t):(n,t) for n,j in weight.items() for t in profiles(j,pins)}
-    return lower, marks, profiles(7,pins)
+    return lower, marks, profiles(RANK,pins)
 
 
 @cache
 def top(s, mu, j):
     v,cs = centralizer(s)
     w,cm = centralizer(mu)
-    return mul(term(21+w-v,(-1)**j),mul(count(s,mu,False),mul(cm,inverse(cs))))
+    return mul(term(SHIFT+w-v,(-1)**(RANK+j+1)),mul(count(s,mu,False),mul(cm,inverse(cs))))
 
 
 def highs(pins, n, shape):
@@ -48,7 +53,8 @@ def highs(pins, n, shape):
 def row(pins, power, target, cert):
     lower, marks, sources = inventories(pins)
     den, data = cert["den"],cert["inputs"]
-    extra = 2+2*pins
+    high_marks = globals().get("HIGH_MARKS", highs)
+    extra = len(high_marks(pins, "x", next(iter(marks.values()))[1]))
     if den<=0 or set(data)-set(lower)-{f"high{j}" for j in range(extra)}:
         raise ArithmeticError("unknown input profile or denominator")
     if power==3 and any(k.startswith("high") for k in data):
@@ -59,10 +65,10 @@ def row(pins, power, target, cert):
         v = ()
         for j,t,w in support:
             v = add(v,mul(w,top(s,t,j)))
-        if any(v[:21]):
+        if any(v[:SHIFT]):
             raise ArithmeticError(("negative top coefficient",target,key(s)))
-        if v[21:]:
-            upper[s] = v[21:]
+        if v[SHIFT:]:
+            upper[s] = v[SHIFT:]
     output = []
     for k,(n,t) in marks.items():
         lo,hi = pairs[n]
@@ -70,12 +76,13 @@ def row(pins, power, target, cert):
         for j,mu,w in support:
             if j in (lo,hi):
                 v = add(v,mul(w,count(mu,t,True)),1 if j==lo else -1)
-        if hi==7:
+        if hi==RANK:
             for mu,w in upper.items():
                 v = add(v,mul(w,count(mu,t,True)),-1)
         if power==2:
-            for i,h in enumerate(highs(pins,n,t)):
-                v = add(v,mul(term(2,scale),mul(h,tuple(data.get(f"high{i}",())))))
+            for i,h in enumerate(high_marks(pins,n,t)):
+                order = globals().get("HIGH_ORDERS", [power]*extra)[i]
+                v = add(v,mul(term(order,scale),mul(h,tuple(data.get(f"high{i}",())))))
         if any(v[:power]) or coefficient(v,power)!=int(k==target)*den*scale:
             raise ArithmeticError(("leading matrix",target,k))
         output.append(v)

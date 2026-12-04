@@ -96,6 +96,8 @@ Finiteness from rank seven does not give constant invariant factors. For example
 
 At $q=2$ direct elimination of all 30,225 target columns gives the rank-eight factors $3^{[2]},6,12^{[18]},60,120,720$. Of the 1,560 source classes, 348 need multiplier 180, 402 need 360 and 810 need 720. All individual orders and 64 signed combinations agree with a separate source calculation. [Full target replay](test/rank-seven-fourth-target.py) (`--rank 8`)
 
+For every prime power the exponent at rank eight is $q^4(q+1)(q^4-1)$, realized on a simple octic orbit. The multiplier for every single class depends only on two scalar block counts. [Invariant factors and proof](rank-eight-fourth-classification.md#invariant-factors) · [Single-value spectrum and distribution](rank-eight-fourth-single-spectrum.md)
+
 In rank eight the defining-characteristic component has exactly $K-(q^3-q)/3$ cyclic factors, where $K=q^3+2q^2+3q+2$. One has order $q$ and all the others have order divisible by $q^2$. In particular each simple cubic mark drops out of the generator count. The $\binom q2$ triangle congruences modulo $q^3$ have a two-term proof valid at every fourth boundary with source rank at least six. [Rank-eight low layers](rank-eight-fourth-layers.md) · [Uniform triangle proof](fourth-boundary-uniform-triangles.md)
 
 At rank seven the simple septic class has exact multiplier $(q^2-1)(q^4-1)$ for every prime power. Three large targets omitting one orbit each eliminate its defining-characteristic part. Every class in that primary part is killed by $q^3$. [Septic multiplier](rank-seven-fourth-layers.md#a-simple-septic-class-has-no-defining-characteristic-obstruction) · [Cubic upper bound](rank-seven-fourth-upper.md)
