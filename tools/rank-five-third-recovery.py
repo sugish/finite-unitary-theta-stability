@@ -11,9 +11,9 @@ from runpy import run_path
 prime_power = run_path(str(Path(__file__).with_name("second-boundary-recovery.py")))["prime_power"]
 
 
-def orbit_inventory(q):
+def orbit_inventory(q, rank=5):
     counts = {}
-    for d in range(1, 6):
+    for d in range(1, rank + 1):
         fixed = q**d - (-1)**d
         counts[d] = (fixed - sum(j*n for j, n in counts.items() if d % j == 0)) // d
     return counts
@@ -22,6 +22,7 @@ def orbit_inventory(q):
 def parse_class(text, inventory):
     """A block d.i:k has orbit degree d, zero-based label i and Jordan length k."""
     blocks = []
+    rank = max(inventory)
     for entry in text.split(","):
         orbit, colon, length = entry.partition(":")
         degree, dot, label = orbit.partition(".")
@@ -29,11 +30,11 @@ def parse_class(text, inventory):
                                       for field in (degree, label, length))):
             raise ValueError(f"invalid block {entry!r}, expected degree.label:length")
         d, i, k = int(degree), int(label), int(length)
-        if d not in inventory or i >= inventory[d] or not 1 <= k <= 5:
+        if d not in inventory or i >= inventory[d] or not 1 <= k <= rank:
             raise ValueError(f"invalid orbit or block length in {entry!r}")
         blocks.append((d, i, k))
-    if sum(d*k for d, _, k in blocks) != 5:
-        raise ValueError(f"the class {text!r} must have total weight five")
+    if sum(d*k for d, _, k in blocks) != rank:
+        raise ValueError(f"the class {text!r} must have total weight {rank}")
     return blocks
 
 
@@ -57,9 +58,7 @@ def signed_marks(q, blocks):
     return simple, jordan, double, mixed, quadratic
 
 
-def recovery(q, terms):
-    """Return the full, characteristic, and prime-to-characteristic least multipliers."""
-    m, modulus, prime_to_q_factor = q+1, q*q-1, q**4-1
+def mark_totals(q, terms):
     totals = [Counter() for _ in range(5)]
     total = 0
     for coefficient, blocks in terms:
@@ -67,6 +66,12 @@ def recovery(q, terms):
         for dest, values in zip(totals, signed_marks(q, blocks)):
             for key, value in values.items():
                 dest[key] += coefficient*value
+    return total, totals
+
+
+def reduced_coordinates(q, totals):
+    """Return the u coordinate and the gcds of the remaining one- and two-box marks."""
+    m = q+1
     simple, jordan, double, mixed, quadratic = totals
 
     # Omit the simple and length-two Jordan coordinates at scalar 0.
@@ -75,8 +80,7 @@ def recovery(q, terms):
     base_y = simple[0] + q*m*double[0]
     base_z = jordan[0] + m*double[0]
     u = m*(base_z-base_y)
-    x = total + u
-    other = abs(u)
+    scalar_gcd = quadratic_gcd = 0
     labels = set(simple) | {0}
     # Untouched scalars have the same coefficients. Two representatives
     # cover both mixed pairs on untouched scalars and pairs with one used.
@@ -84,14 +88,25 @@ def recovery(q, terms):
     representatives = sorted(labels | {i for _, i in zip(range(2), missing)})
     for i in representatives:
         if i != 0:
-            other = gcd(other, simple[i] + q*m*double[i] - base_y,
-                        jordan[i] + m*double[i] - base_z)
+            scalar_gcd = gcd(scalar_gcd, simple[i] + q*m*double[i] - base_y)
+            quadratic_gcd = gcd(quadratic_gcd, jordan[i] + m*double[i] - base_z)
     for i, j in combinations(representatives, 2):
-        other = gcd(other, mixed[i, j] + q*(double[i]+double[j]) - base_z)
+        quadratic_gcd = gcd(quadratic_gcd, mixed[i, j] + q*(double[i]+double[j]) - base_z)
     for value in quadratic.values():
-        other = gcd(other, value-base_z)
+        quadratic_gcd = gcd(quadratic_gcd, value-base_z)
     if len(quadratic) < (q-2)*m//2:
-        other = gcd(other, base_z)
+        quadratic_gcd = gcd(quadratic_gcd, base_z)
+    return u, scalar_gcd, quadratic_gcd
+
+
+def recovery(q, terms):
+    """Return the full, characteristic, and prime-to-characteristic least multipliers."""
+    m, modulus, prime_to_q_factor = q+1, q*q-1, q**4-1
+    total, totals = mark_totals(q, terms)
+    u, scalar_gcd, quadratic_gcd = reduced_coordinates(q, totals)
+    simple, jordan, double, mixed, quadratic = totals
+    x = total + u
+    other = gcd(u, scalar_gcd, quadratic_gcd)
 
     # The last congruence is most directly evaluated before elimination.
     a = q*q+1
