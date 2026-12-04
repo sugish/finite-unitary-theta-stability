@@ -1,7 +1,7 @@
-"""Test integer character-value recovery from U_r(q) to U_(2r-2)(q) for r=3,4."""
+"""Test integer character-value recovery from U_r(q) to U_(2r-2)(q) for r >= 3."""
 
 import argparse
-from math import gcd, isqrt
+from math import gcd, isqrt, lcm
 
 
 def prime_power(q):
@@ -23,11 +23,13 @@ def parse_profile(text, rank=3):
     if text == "none":
         return {}
     profile = {}
-    valid_counts = {str(n) for n in range(rank + 1)}
     for entry in text.split(","):
         label, equals, count = entry.partition("=")
         label = label.strip()
-        if not equals or not label or count.strip() not in valid_counts:
+        count = count.strip()
+        if not equals or not label or not count.isascii() or not count.isdecimal():
+            raise ValueError(f"invalid profile entry {entry!r}, expected LABEL=COUNT with 0 <= COUNT <= {rank}")
+        if int(count) > rank or count != str(int(count)):
             raise ValueError(f"invalid profile entry {entry!r}, expected LABEL=COUNT with 0 <= COUNT <= {rank}")
         if label in profile:
             raise ValueError(f"repeated label {label!r} in profile {text!r}")
@@ -37,9 +39,21 @@ def parse_profile(text, rank=3):
     return profile
 
 
+def coordinate_moduli(q, rank):
+    m = q*q - 1
+    if rank == 3:
+        return 0, q*m  # The first coordinate is free.
+    if rank == 4:
+        return q*q*m, q*q*m
+    if rank == 5:
+        return m, q*q*m
+    if rank >= 6:
+        return m, q*m
+    raise ValueError("source rank must be at least 3")
+
+
 def recovery(q, terms, rank=3):
-    if rank not in (3, 4):
-        raise ValueError("supported source ranks are 3 and 4")
+    base_modulus, scalar_modulus = coordinate_moduli(q, rank)
     base = 0
     totals = {}
     for coefficient, profile in terms:
@@ -52,16 +66,17 @@ def recovery(q, terms, rank=3):
     if len(totals) > q+1:
         raise ValueError(f"found {len(totals)} distinct scalar labels, but U_1({q}) has {q+1}")
 
-    modulus = q**(rank-2)*(q*q - 1)
     # Any unmentioned label has coefficient zero. With every label present
     # the reference must be an actual coefficient, possibly nonzero.
     reference = 0 if len(totals) < q+1 else next(iter(totals.values()))
-    common = modulus
+    common = scalar_modulus
     for value in totals.values():
         common = gcd(common, value - reference)
-    if rank == 4:
-        common = gcd(common, base)
-    multiplier = None if rank == 3 and base else modulus // common
+    multiplier = scalar_modulus // common
+    if base_modulus:
+        multiplier = lcm(multiplier, base_modulus // gcd(base_modulus, base))
+    elif base:
+        multiplier = None
     return base, totals, multiplier
 
 
@@ -70,7 +85,7 @@ def main(fixed_rank=None):
         description=__doc__,
         epilog="Use the same scalar labels across all terms. The profile describes the actual source class.")
     if fixed_rank is None:
-        parser.add_argument("rank", type=int, choices=(3, 4), help="source rank")
+        parser.add_argument("rank", type=int, help="source rank, at least 3")
     parser.add_argument("q", type=int, help="prime power, with the Hermitian space over F_(q^2)")
     parser.add_argument("--term", action="append", nargs=2, default=[],
                         metavar=("COEFFICIENT", "PROFILE"),
@@ -86,11 +101,11 @@ def main(fixed_rank=None):
         base, totals, multiplier = recovery(args.q, terms, rank)
     except ValueError as error:
         parser.error(str(error))
-    modulus = args.q**(rank-2) * (args.q**2 - 1)
+    base_modulus, modulus = coordinate_moduli(args.q, rank)
     if rank == 3:
         print(f"free coefficient K = {base}")
     else:
-        print(f"K modulo {modulus} = {base % modulus}")
+        print(f"K modulo {base_modulus} = {base % base_modulus}")
     print(f"scalar coefficients modulo D = {modulus} (up to a common shift)")
     for label, value in sorted(totals.items()):
         print(f"  {label} = {value % modulus}")

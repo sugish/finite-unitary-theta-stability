@@ -17,6 +17,8 @@ The December 1 preprint treats $q=2$. [Earlier paper (PDF)](paper/integral-unita
 
 ## What changes two ranks before stability?
 
+For $U_5(q)\to U_8(q)$, put $M=q^2-1$. The integral obstruction is $\mathbb Z/M\mathbb Z\oplus(\mathbb Z/(q^2M)\mathbb Z)^q$. At $q=3$, individual character values can need multiplier 8, 24 or 72 depending on the scalar eigenspaces. From source rank six onwards, the same problem at target rank $2r-2$ has quotient $\mathbb Z/M\mathbb Z\oplus(\mathbb Z/(qM)\mathbb Z)^q$ for every prime power. [Theorem and exact recovery criterion](high-rank-second.md) · [Detecting the factor $q$](high-rank-second-characteristic.md) · [Integer computations](high-rank-second.md#reproduce-the-results)
+
 For $U_4(q)\times U_6(q)$, all character values can be recovered over the rationals. The integral obstruction is $(\mathbb Z/D\mathbb Z)^{q+1}$ with $D=q^2(q^2-1)$. Its exponent is the same as at target rank seven, where the obstruction is cyclic. For $q\ge4$ every individual value needs exactly the multiplier $D$, while some differences are integrally recoverable. [Rank-four paper (PDF)](paper/rank-four-second.pdf) · [Theorem and recovery test](rank-four-second.md) · [Recompute the quotient from Weil columns](rank-four-second.md#reproduce-the-finite-checks)
 
 For $U_3(q)\times U_4(q)$ the quotient is $\mathbb Z\oplus(\mathbb Z/D\mathbb Z)^q$, with $D=q(q^2-1)$. A rank-four lift loses one irreducible character of degree $q(q-1)$. On the remaining directions, $q$ independent congruences determine integral recovery. For instance, at $q=3$ the value on a single length-three Jordan block is recoverable exactly at multiples of 24, whereas no positive multiplier recovers a value on an irreducible degree-three class. The test for any combination uses only the dimensions of its scalar eigenspaces. [Theorem and recovery criterion](rank-three-second.md) · [Proof of the relations](rank-three-second-presentation.md) · [Independent congruences](rank-three-second-detectors.md) · [Reproduce the Smith factors and all class images](rank-three-second.md#reproduce-the-finite-checks)
@@ -120,6 +122,8 @@ The earlier two- and three-lift examples motivated the four-lift calculation. Th
 <a name="日本語の概要"></a>
 
 ## Japanese summary
+
+階数5から8への持ち上げでは、$q=3$ の単独の指標値に必要な倍率は、固有空間に応じて8、24、72のいずれかです。すべての素数冪で整数係数による復元条件を決定し、階数6以上ではスカラー方向の因子が $q^2(q^2-1)$ から $q(q^2-1)$ に変わることも証明しました。[一般定理と復元条件](high-rank-second.md)
 
 階数4から6への持ち上げでは、すべての指標値を有理係数で復元できます。整数係数での復元を妨げる商は、すべての素数冪 $q$ で、位数 $q^2(q^2-1)$ の巡回群 $q+1$ 個の直和です。[復元条件と小さい体での例外](rank-four-second.md#how-much-does-a-single-value-cost)
 

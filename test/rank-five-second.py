@@ -1,4 +1,4 @@
-"""Compute the second boundary of U_5(2), U_5(3), and optionally U_6(2)."""
+"""Compute the second boundary of U_5(2), U_5(3), and optionally U_6(2) or U_7(2)."""
 
 import argparse
 from fractions import Fraction
@@ -86,8 +86,10 @@ def check(q, r, expected_orders):
     require(orders == expected_orders, f"unexpected orders {orders}")
 
     mass = Fraction(0)
+    sizes = []
     for i, source in enumerate(sources):
         centralizer = arith["centralizer"](q, degrees, source)
+        sizes.append(centralizer)
         mass += Fraction(1, centralizer)
         beta = [(1-(-q)**sum(o == a for o, _ in source))//(q+1) for a in labels]
         k = 1-sum(beta)
@@ -98,14 +100,17 @@ def check(q, r, expected_orders):
         residue[i] += centralizer
         zero(residue, f"normalized indicator at {source}")
     require(mass == 1, "centralizers fail the class equation")
+    shared["check_cli"](q, sources, labels, sizes, boundary, x, blocks, rank=r)
     print(f"  relative index {index}, Smith factors {orders}; "
-          f"all {len(sources)} normalized indicators verified", flush=True)
+          f"all {len(sources)} normalized indicators verified; CLI coordinates and least "
+          f"multipliers checked on {len(sources)} classes and six combinations", flush=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("q", nargs="*", type=int, help="rank-five field sizes from 2, 3")
     parser.add_argument("--rank-six", action="store_true", help="also check U_6(2)")
+    parser.add_argument("--rank-seven", action="store_true", help="also check U_7(2)")
     args = parser.parse_args()
     for q in args.q or (2, 3):
         if q not in (2, 3):
@@ -114,3 +119,5 @@ if __name__ == "__main__":
         check(q, 5, [m] + [q*q*m]*q)
     if args.rank_six:
         check(2, 6, [3, 6, 6])
+    if args.rank_seven:
+        check(2, 7, [3, 6, 6])

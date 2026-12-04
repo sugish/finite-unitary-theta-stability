@@ -60,22 +60,22 @@ def boundary_basis(q, levels, degrees, column):
     return rows, check_span(levels[6], degrees, {h, g, f}, column, rows)
 
 
-def check_cli(q, sources, labels, sizes, boundary, x, blocks):
+def check_cli(q, sources, labels, sizes, boundary, x, blocks, rank=4):
     """Check the CLI coordinates and prove minimality of its multiplier in the actual lattice."""
     cli = Path(__file__).resolve().parent.parent / "tools" / "second-boundary-recovery.py"
     recovery = run_path(str(cli))["recovery"]
     profiles = [Counter(str(o) for o, _ in source if o in labels) for source in sources]
 
     def compare(terms):
-        value, scalar, order = recovery(q, [(v, profiles[i]) for v, i in terms], rank=4)
-        require(order is not None and order >= 1, f"invalid rank-four order at {terms}")
+        value, scalar, order = recovery(q, [(v, profiles[i]) for v, i in terms], rank=rank)
+        require(order is not None and order >= 1, f"invalid rank-{rank} order at {terms}")
         indicator = [0]*len(sources)
         for v, i in terms:
             indicator[i] += v*sizes[i]
-        # In the natural basis the CLI's K and scalar coefficients enter with
-        # minus signs. This membership check also allows a common scalar shift.
+        # The overall sign depends on the source rank. Membership also allows
+        # a common shift of all scalar coefficients.
         beta = [scalar.get(str(a), 0) for a in labels]
-        residue = [z + value*u + sum(v*y for v, y in zip(beta, ys))
+        residue = [z + (-1)**rank * (value*u + sum(v*y for v, y in zip(beta, ys)))
                    for z, u, ys in zip(indicator, x, zip(*blocks))]
         require(coordinates(residue, boundary) is not None, f"CLI coordinates at {terms}")
         require(coordinates([order*z for z in indicator], boundary) is not None,
@@ -86,10 +86,18 @@ def check_cli(q, sources, labels, sizes, boundary, x, blocks):
 
     for i in range(len(sources)):
         compare([(1, i)])
-    regular = [sources.index(((a, 4),)) for a in labels]
+    regular = [sources.index(((a, rank),)) for a in labels]
     compare([])
     compare([(1, i) for i in regular])
     compare([(2, regular[0]), (-2, regular[-1])])
+    if rank >= 5:
+        # The two coprime scalings isolate the characteristic and
+        # prime-to-characteristic parts of the same signed difference.
+        m = q*q-1
+        for k in (m, q*q):
+            compare([(k, regular[0]), (-k, regular[-1])])
+        nonscalar = next(i for i, profile in enumerate(profiles) if not profile)
+        compare([(1, nonscalar), (m, regular[0]), (-m, regular[-1])])
 
 
 def check(q, show_classes):
