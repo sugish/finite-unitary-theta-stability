@@ -3,6 +3,7 @@
 from collections import Counter
 from functools import cache
 from math import factorial, prod
+from itertools import permutations
 from pathlib import Path
 from runpy import run_path
 
@@ -31,13 +32,13 @@ def residual(n, start=0):
 
 @cache
 def profiles(n, pins=1, antisymmetric=False):
-    if antisymmetric and pins!=2:
-        raise ValueError("two reserved scalar labels are needed for the signed interchange")
+    if antisymmetric and pins<2:
+        raise ValueError("use at least two reserved labels for alternation")
     if pins==0:
         return tuple(((),r) for r in residual(n))
     return tuple(((part,)+fixed,rest) for i in range(n+1) for part in parts(i,7)
                  for fixed,rest in profiles(n-i,pins-1,False)
-                 if not antisymmetric or part > fixed[0])
+                 if not antisymmetric or (part > fixed[0] and all(x>y for x,y in zip(fixed,fixed[1:]))))
 
 
 def key(shape):
@@ -67,9 +68,13 @@ def count(large, small, over_large, antisymmetric=False):
             v = multiply(v,subgroup(1,a,b))
         return v
 
-    result = at_reserved(larger)
     if antisymmetric:
-        result = add(result,at_reserved(larger[::-1]),-1)
+        result = ()
+        for perm in permutations(range(len(larger))):
+            sign = (-1)**sum(x>y for i,x in enumerate(perm) for y in perm[i+1:])
+            result = add(result,at_reserved(tuple(larger[j] for j in perm)),sign)
+    else:
+        result = at_reserved(larger)
     divisor = 1
     for d in range(1,8):
         big = tuple(part for e,part in big_slots if e==d)

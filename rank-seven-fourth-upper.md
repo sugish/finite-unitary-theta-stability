@@ -80,3 +80,5 @@ $$
 For $A'=a\oplus b$ use (1) with $C_2=A'$, $C_3=A'\oplus d$. Both of those marks reduce to $A$ after multiplication by $q^2$. In $qE A'$ each overlapping scalar contributes $(1-X)(J_2(a)\oplus b)-(D_a\oplus b)$ or the exchanged expression; all disjoint terms are regular cubics. Thus $q^2(\Omega_{ab}+\Omega_{ba})\in A$.
 
 All marks outside $R$ are regular, or have the form $t_{D_a\oplus b}$. For fixed $a$, the integral vector $\sum_{b\ne a}\Omega_{ab}$ is invariant under permutations fixing $a$, so it belongs to $R$. After passing to $q^2Q/A$, the outgoing sum removes the edge joining $a$ to a chosen base scalar, and reversing any edge negates it. This leaves at most $\binom{m-1}{2}$ edge generators, each of exponent dividing $q$. The identities $\sum_aY_a=\sum_aV_a=0$ bound the number of generators for $A$ by $2(m-1)+1$. Adding the two bounds gives $\binom{m+1}{2}$, as required.
+
+To cross-check the compressed upper relations on individually labelled groups, run `python -B -S test/rank-seven-fourth-upper-labelled.py 3 4 --all-rows`. This separately reconstructs every coefficient on the 5,816 and 31,885 rank-seven classes, for both powers and all 30 rows.

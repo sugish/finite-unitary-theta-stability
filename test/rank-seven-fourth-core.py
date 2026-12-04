@@ -202,7 +202,8 @@ def check(rank):
                     poly[key] = poly.get(key,0)-x
             powers.append(poly)
         for name, vector, extra in (("simple septic",powers[7],m*A),
-                                    ("one scalar block",{(7,):1},M*A)):
+                                    ("one scalar block",{(7,):1},M*A),
+                                    ("scalar blocks 6 and 1",{(1,6):-Q,(7,):Q+1},m*A)):
             raw = {j:Poly(vector[k]) for j,k in enumerate(core["types"](7)) if vector.get(k)}
             row = sym["coordinates"](raw,basis)
             certify(relations+[row],width,name,[M,extra],[9,1,0],1,[4])

@@ -41,7 +41,7 @@ The lift $U_6(q)\to U_8(q)$ loses one irreducible character, the cuspidal unipot
 
 The rank-six quotient has one free summand and exactly $q^3+2q^2+3q+2$ nontrivial torsion factors. Their orders and multiplicities have closed formulas for every $q$. For example, swapping the lengths of a size-four and a size-two block at two distinct scalars gives a difference with least multiplier $q^4(q^2-1)^2$. At source ranks seven and above, every fourth-boundary class value admits a multiplier. [Full invariant-factor table and proof](rank-six-fourth-classification.md) · [Independent checks at seven field sizes](rank-six-fourth-characteristic.md) · [Rank transition](fourth-boundary-rational.md)
 
-At $U_7(q)\to U_{10}(q)$ the quotient is finite. Its defining-characteristic part has one factor of order $q$ and $q^3+2q^2+3q$ further factors of order divisible by $q^2$. The order-$q$ factor splits on the injection of a simple quartic orbit. The prime-to-characteristic part has a closed formula, including the least multiplier on each signed combination. [First two characteristic layers](rank-seven-fourth-layers.md) · [Coprime factors and recovery](rank-seven-fourth-coprime.md)
+At $U_7(q)\to U_{10}(q)$ the free component disappears. The largest invariant factor falls from $q^4(q^2-1)(q^4-1)$ in rank six to $q^3(q^2-1)(q^4-1)$. A single value on the scalar block partition $(6,1)$ already requires this full multiplier. At $q=3$ the least multipliers on a simple septic orbit, the scalar partition $(7)$ and the scalar partition $(6,1)$ are respectively 640, 8,640 and 17,280. [Full table for every prime power](rank-seven-fourth-classification.md) · [Least multiplier for any signed combination](rank-seven-fourth-classification.md#least-multiplier-on-a-specified-combination) · [All 7,020 target columns at $q=2$](test/rank-seven-fourth-target.py)
 
 ## How to check the classification
 
@@ -140,6 +140,8 @@ The earlier two- and three-lift examples motivated the four-lift calculation. Th
 <a name="日本語の概要"></a>
 
 ## Japanese summary
+
+$U_7(q)$ から $U_{10}(q)$ への持ち上げでは、階数6で残っていた自由成分が消え、すべての指標値が有限倍率で復元できます。任意の素数冪で商の不変因子・重複度と各整数結合の最小復元倍率が決まりました。全体の最大倍率は階数6の有限部分の $1/q$ です。[階数7の分類と具体例](rank-seven-fourth-classification.md)
 
 $U_6(q)$ から $U_8(q)$ への持ち上げについて、全素数冪で商の不変因子と重複度が決まりました。自由成分は一つで、有限部分には六種類の位数が現れます。指標値の任意の整数結合について最小復元倍率を求められます。たとえば、異なる二つのスカラーで長さ4と長さ2のブロックを交換した指標値の差は、ちょうど $q^4(q^2-1)^2$ 倍で復元できます。[分類定理と検算手順](rank-six-fourth-classification.md) · [失われる指標](fourth-boundary.md#the-missing-character)
 
