@@ -1,6 +1,6 @@
-"""Stream the labelled U7 source relations and compute one primary Smith component.
+"""Stream labelled fourth-boundary source relations in rank >=7 and compute one primary component.
 
-Each rank-seven indicator is diagonal in the top signed injections. Eliminate it
+Each top indicator is diagonal in the top signed injections. Eliminate it
 on its own source type, and constrain the same top coefficient to be integral in
 Z_(ell). H, the ell-part of |U7|, clears every such coefficient. This algorithm
 uses actual source types and centralizers throughout; it needs no proposed
@@ -22,20 +22,22 @@ arith = source["arithmetic"]
 smith = run_path(str(here / "rank-six-fourth-hall.py"))["primary_diagonal"]
 
 
-def compute(q, ell, power, combinations=(), inspect_marks=False):
+def compute(q, ell, power, combinations=(), inspect_marks=False, rank=7):
+    if rank < 7:
+        raise ValueError("source rank must be at least seven")
     if not source["prime_power"](q) or ell < 2 or list(arith["prime_divisors"](ell)) != [ell] or power < 1:
         raise ValueError("expected a prime power q, a prime, and positive precision")
     combinations = [[(n,tuple(blocks)) for n,blocks in combo] for combo in combinations]
-    inventory = fourth["labels"]["orbit_inventory"](q,7)
+    inventory = fourth["labels"]["orbit_inventory"](q,rank)
     for combo in combinations:
         for _,blocks in combo:
-            if sum(d*k for d,i,k in blocks)!=7:
-                raise ValueError("each source class must have weight seven")
+            if sum(d*k for d,i,k in blocks)!=rank:
+                raise ValueError(f"each source class must have weight {rank}")
             if any(k < 1 or not (0 <= i < inventory.get(d,0)) for d,i,k in blocks):
                 raise ValueError("invalid orbit label or block length for this field")
-    degrees = arith["orbit_degrees"](q, 7)
-    levels = arith["class_types"](degrees, 7)
-    lower = {t:j for j in range(7) for t in levels[j]}
+    degrees = arith["orbit_degrees"](q, rank)
+    levels = arith["class_types"](degrees, rank)
+    lower = {t:j for j in range(rank) for t in levels[j]}
     positions = {t:i for i,t in enumerate(lower)}
     marks = [(j,t) for j in (1,2,3) for t in levels[j]]
     keys = [("x",()),("u",())]
@@ -43,13 +45,13 @@ def compute(q, ell, power, combinations=(), inspect_marks=False):
     index = dict(zip(keys, range(len(keys))))
     columns = {t:index[{1:"y",2:"z",3:"t"}[j],t] for j,t in marks}
     width = len(keys)
-    group_order = q**21*prod(q**j-(-1)**j for j in range(1,8))
+    group_order = q**(rank*(rank-1)//2)*prod(q**j-(-1)**j for j in range(1,rank+1))
     period = source["primary_part"](group_order, ell)
     precision = ell**power
     modulus = period*precision
     # Each accumulator lane is a sum of at most max(#upper,#lower)+1 products
     # of two residues mod H*precision. Padding prevents overflow into its neighbour.
-    lane = (2*modulus.bit_length()+(len(levels[7])+len(lower)+2).bit_length()+7)//8
+    lane = (2*modulus.bit_length()+(len(levels[rank])+len(lower)+2).bit_length()+7)//8
     slots = [1 << (8*lane*j) for j in range(width)]
 
     def pack(vals):
@@ -70,7 +72,7 @@ def compute(q, ell, power, combinations=(), inspect_marks=False):
             parts.setdefault(i,[]).append(k)
         return central_shape(tuple(sorted((degrees[i],tuple(v)) for i,v in parts.items())))
 
-    # Top indicators in rank seven have entries +B on x,y,z,t and zero on u,v.
+    # Top indicators have entries (-1)^(rank+1) B on x,y,z,t and zero on u,v.
     def indicator(counts):
         return slots[0]+sum((n%modulus)*slots[columns[s]] for s,n in counts.items() if s in columns)
 
@@ -78,14 +80,14 @@ def compute(q, ell, power, combinations=(), inspect_marks=False):
     lifted = []
     for t,j in lower.items():
         c = source["subgroup_counts"](t,degrees,q)
-        row = fourth["paired_row"](j,7,c,marks)
+        row = fourth["paired_row"](j,rank,c,marks)
         lifted.append(pack([period*n for n in row]))
 
     def constraints():
-        for t in levels[7]:
+        for t in levels[rank]:
             c = central(t)
             primary = source["primary_part"](c,ell)
-            reciprocal = -(period//primary)*pow(c//primary,-1,modulus)
+            reciprocal = (-1)**rank*(period//primary)*pow(c//primary,-1,modulus)
             counts = source["subgroup_counts"](t,degrees,q)
             packed = indicator(counts)
             coeff = {}
@@ -100,7 +102,7 @@ def compute(q, ell, power, combinations=(), inspect_marks=False):
             if coeff:
                 yield primary, coeff
 
-    print(f"q={q}: {len(levels[7])} labelled sources; {len(lower)} lower types; {width} marks",flush=True)
+    print(f"rank={rank}, q={q}: {len(levels[rank])} labelled sources; {len(lower)} lower types; {width} marks",flush=True)
     kernel = source["constraint_kernel"](constraints(),len(lower),ell,period)
     for i,row in enumerate(lifted):
         lifted[i] = pack(unpack(row))
@@ -126,7 +128,7 @@ def compute(q, ell, power, combinations=(), inspect_marks=False):
         for n,terms in combo:
             raw = tuple(sorted((starts[d]+i,k) for d,i,k in terms))
             vals = unpack(indicator(source["subgroup_counts"](raw,degrees,q)))
-            row = [x+n*y for x,y in zip(row,vals)]
+            row = [x+(-1)**(rank+1)*n*y for x,y in zip(row,vals)]
         probes.append(row)
     if inspect_marks:
         probes.extend([int(i==j) for j in range(width)] for i in range(width))
@@ -141,6 +143,7 @@ def compute(q, ell, power, combinations=(), inspect_marks=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("q",type=int,help="field size")
+    parser.add_argument("--rank",type=int,default=7,help="source rank, at least seven")
     parser.add_argument("--prime",type=int,help="Smith prime (default: defining characteristic)")
     parser.add_argument("--power",type=int,help="strict precision bound in powers of the Smith prime")
     parser.add_argument("--term",nargs=2,action="append",default=[],metavar=("COEFF","CLASS"))
@@ -158,10 +161,12 @@ if __name__ == "__main__":
         field //= p
         f += 1
     power = 4*f+1 if args.power is None else args.power
-    inv = fourth["labels"]["orbit_inventory"](args.q,7)
+    if args.rank < 7:
+        parser.error("source rank must be at least seven")
+    inv = fourth["labels"]["orbit_inventory"](args.q,args.rank)
     try:
         terms = [(int(n),fourth["labels"]["parse_class"](t,inv)) for n,t in args.term]
-        mult,order,marks = compute(args.q,ell,power,[terms] if terms else [],args.marks)
+        mult,order,marks = compute(args.q,ell,power,[terms] if terms else [],args.marks,rank=args.rank)
     except ValueError as exc:
         parser.error(str(exc))
     print(f"primary multiplicities at {ell}: {dict(sorted(mult.items()))}")

@@ -1,4 +1,4 @@
-"""Orbit sums of signed Hall polynomials through weight seven, with reserved scalar labels."""
+"""Orbit sums of signed Hall polynomials through a specified weight, with reserved scalar labels."""
 
 from collections import Counter
 from functools import cache
@@ -8,14 +8,15 @@ from pathlib import Path
 from runpy import run_path
 
 
-# Every top centralizer loses at most 21 powers of Y.  The checks need at
-# most ten more Taylor coefficients for the leading matrix and its p-part.
-hall = run_path(str(Path(__file__).with_name("rank-six-fourth-q4.py")), init_globals={"LIMIT":32})
+# At rank r a top centralizer loses at most r*(r-1)/2 powers of Y.
+RANK = globals().get("RANK",7)
+LIMIT = globals().get("LIMIT",32)
+hall = run_path(str(Path(__file__).with_name("rank-six-fourth-q4.py")), init_globals={"LIMIT":LIMIT})
 add, multiply, term, inverse = (hall[k] for k in ("add","multiply","term","inverse"))
-SCALE = factorial(7)
+SCALE = factorial(RANK)
 parts, subgroup = hall["partitions"], hall["subgroup"]
-atoms = sorted((d,part) for n in range(1,8) for d in range(1,n+1)
-               if n%d==0 for part in parts(n//d,7))
+atoms = sorted((d,part) for n in range(1,RANK+1) for d in range(1,n+1)
+               if n%d==0 for part in parts(n//d,RANK))
 
 
 def coefficient(poly, degree):
@@ -36,7 +37,7 @@ def profiles(n, pins=1, antisymmetric=False):
         raise ValueError("use at least two reserved labels for alternation")
     if pins==0:
         return tuple(((),r) for r in residual(n))
-    return tuple(((part,)+fixed,rest) for i in range(n+1) for part in parts(i,7)
+    return tuple(((part,)+fixed,rest) for i in range(n+1) for part in parts(i,RANK)
                  for fixed,rest in profiles(n-i,pins-1,False)
                  if not antisymmetric or (part > fixed[0] and all(x>y for x,y in zip(fixed,fixed[1:]))))
 
@@ -56,7 +57,7 @@ def centralizer(shape):
 
 @cache
 def count(large, small, over_large, antisymmetric=False):
-    """Sums at a fixed ambient type are raw. Sums at a fixed submodule are scaled by 7!."""
+    """Sums at a fixed ambient type are raw. Sums at a fixed submodule are scaled by RANK!."""
     larger, big_slots = large
     smaller, small_slots = small
     if len(larger)!=len(smaller):
@@ -76,7 +77,7 @@ def count(large, small, over_large, antisymmetric=False):
     else:
         result = at_reserved(larger)
     divisor = 1
-    for d in range(1,8):
+    for d in range(1,RANK+1):
         big = tuple(part for e,part in big_slots if e==d)
         tiny = tuple(part for e,part in small_slots if e==d)
         if not result or len(big)<len(tiny):
