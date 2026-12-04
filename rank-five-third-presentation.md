@@ -98,3 +98,97 @@ Let \(\mathcal T\) denote the nonscalar types of weight two, omitting only the s
 \]
 
 Here \(|\mathcal T|=qm\), and \(\sum_{\sigma\in\mathcal T}\beta_a(\sigma)=m\) for every \(a\). In \(Q\) the left side equals \((M+m)u=qm\,u\). By the definition of \(z_\sigma\) the right side equals \(-qm\,x-m\sum_a y_a-\sum_{\sigma\in\mathcal T}z_\sigma\). Substitution of the first generator relation gives the asserted second relation. This evaluation uses only the lower-weight calculations, so both sum relations hold also when \(r=5,q=2\).
+
+<a id="restriction-and-degree-two-marks"></a>
+
+## Independent restriction and degree-two orbit coordinates
+
+We use the [previously constructed marked coordinates and witnesses](rank-five-third-detectors.md#independent-coordinates-and-witnesses). Write \(d_j\) for the first-boundary modulus in source rank \(j\); \(d_3=qM,\ d_4=q^2M,\ d_{j\ge5}=M\). Write \(C_j,E_j\) for the common and scalar moduli of the second boundary there. Put \(h=q(q+1)/2\), \(k=(q-2)(q+1)/2\) (the number of simple degree-two orbits), and \(l=\max(k-1,0)\). For all \(r\ge5\) there is a surjection onto
+
+\[
+ \mathbb Z/(q^4-1)\oplus\mathbb Z/d_{r-1}
+ \oplus(\mathbb Z/C_{r-1})^q\oplus(\mathbb Z/E_{r-1})^h
+ \oplus(\mathbb Z/d_{r-2})^{h-1-l}
+ \oplus\bigl(\mathbb Z/\operatorname{lcm}(d_{r-2},q^2)\bigr)^l .
+\]
+
+**Restriction.** For a fixed norm-one scalar \(a\) restrict \(F\) to \(g\mapsto F(g\oplus a^{-1})\) on \(U_{r-1}(q)\). On each column this multiplies the same target column in smaller source rank by \((-q)^{k_a(h)}\), an integer. A boundary target retains its weight \(2r-3=2(r-1)-1\). Composing with the first-boundary coordinate \(\psi_{r-1}\) therefore defines a map to \(\mathbb Z/d_{r-1}\). It sends \(x\) to zero and \(u=[c_P]\), for a simple \(P\) of degree \(r-2\ge3\), to one. Indeed \(P\) has no scalar component and its target weight is one below the smaller source rank. The previously constructed positive-mark coordinates vanish on both \(x\) and \(u\): for \(x\) this follows by weight, and \(u\) has neither scalar nor weight-two submodules to remove. The four-dimensional mean difference in the next section sends \(x\) to a unit. Thus, after fixing the higher marked coordinates, multiples of \(u\) and then \(x\) adjust the two remaining coordinates independently.
+
+**A difference of degree-two marks modulo \(q^2\).** Here \(q=p^f\), and congruences of rational values are in \(\mathbb Z_{(p)}/q^2\mathbb Z_{(p)}\). Let \(H,K\) be distinct simple degree-two orbits and \(V(\lambda)=1-2c_{J_1(H)}(\lambda_H)+c_{J_2(H)}(\lambda_H)\) for a pure source partition at \(H\); its value is the same for the matching partition at \(K\). Let \(s(\nu)\) be the positive centralizer order. For an actual class function on the source take the sum
+
+\[
+ \sum_{\substack{2|\lambda|+|\rho|=r\\ \rho\ \mathrm{avoids}\ H,K}}
+  \frac{V(\lambda)\big(F(\lambda_H\oplus\rho)-F(\lambda_K\oplus\rho)\big)}
+       {s(\lambda_H)s(\rho)} .
+\]
+
+We check integrality on generating columns before reducing. For one degree-two orbit, put \(v=T^2\) and let \(A(v)\) be the series of pure-source masses with empty target, indexed by local partition size. At parameter \(X=q^2\) the mass in size \(j\) is \(X^{j(j-1)/2}/\prod_{i=1}^j(X^i-1)\) by the nilpotent mass formula: the Fitting decomposition of all endomorphisms into nilpotent and invertible parts gives this expression by subtracting the total masses at consecutive dimensions. Hence \(A(v)\) is \(p\)-integral and \(A(v)\equiv1-v\pmod{q^2}\). For a local target partition \(\alpha\), let \(B_\alpha(v)=\sum_\mu B_{\alpha\mu}v^{|\mu|}\). The pure-source series on that column is \(A(v)B_\alpha(v)\) by factoring the group-mean series over primary orbits. At \(X=0\) only the type filling successive whole columns of \(\alpha\), followed by at most one partial column, survives in each size. Thus \(B_\alpha(v)\equiv1+v+\cdots+v^{|\alpha|}\), and \(A(v)B_\alpha(v)\equiv1-v^{|\alpha|+1}\).
+
+Multiplying by \(c_{J_j(H)}\) adds \(j\) to the local target size; modulo \(q^2\) this multiplies the positive-degree part of the last series by \(v^j\). The factor \(V\) therefore contributes the polynomial \((1-v)^2\) to the difference of the two pure-source series. The residual sources have exact series \(\prod_{O\ne H,K}B_{h_O}((-T)^{|O|})/((1-T)A(v)^2)\) by the group mean identity, which is \(p\)-integral. After taking the difference and using \(A(v)\equiv1-v\), the sum on a target \(h\) reduces to
+
+\[
+ [T^r](1+T)\big(B_{h_H}(T^2)-B_{h_K}(T^2)\big)
+                         \prod_{O\ne H,K}B_{h_O}((-T)^{|O|}).
+\]
+
+For a type \(\tau\), its simple-line count at \(H\) is \(B_{\tau H}\equiv\mathbf1_{\tau_H\ne\varnothing}\pmod{q^2}\), and similarly for \(K\). Define \(W_i(h)=\sum_{|\tau|=i}B_{h\tau}(B_{\tau H}-B_{\tau K})\). The displayed coefficient, multiplied by \((-1)^{r-1}\), is \(W_{r-1}(h)-W_r(h)\) modulo \(q^2\). At boundary weight \(2r-3\) these flag sums agree integrally, since their remaining submodules inside a quotient by the weight-two mark have complementary weights \(r-3,r-2\) in \(2r-5\). This gives a homomorphism on the actual quotient.
+
+**Compatibility and the joint lower bound.** The pure weight-two transfer for the array \(\mathbf1_H-\mathbf1_K\) in the linked construction has zero scalar-double corrections and gives the very same integer \(W_{r-1}(h)-W_r(h)\) modulo \(d_{r-2}\), by counting the marked submodule first. Thus reducing this integer modulo \(\operatorname{lcm}(d_{r-2},q^2)\) descends to the quotient: every relation gives zero modulo both moduli, which need not be coprime. Each marked witness \(Y_H\) has one weight-two submodule of type \(H\) and no other such type, interpreted by linearity. Keep the original coordinates for mixed and scalar-Jordan marks. Among the previously used residual coordinates indexed by degree-two orbits, keep the row for one \(K\) relative to the old base, and replace the other \(k-1\) rows by the differences \(H-K\), now with the larger modulus. On their witnesses the matrix is triangular with a unit on each diagonal: assign the coordinate at \(K\) first and correct each difference using \(Y_H\). These replacements preserve joint surjectivity with the other marked coordinates, as in the linked witness proof. The restriction and four-dimensional mean coordinates can then be adjusted independently by \(u,x\) as above. This yields the displayed group, which has \((q+1)^2\) cyclic factors.
+
+<a id="rank-five-primes-away-from-qm"></a>
+
+## An exact cyclic factor in rank five away from \(q(q^2-1)\)
+
+**Theorem.** For \(r=5\) and every prime \(\ell\nmid q(q^2-1)\), the \(\ell\)-primary part of \(S_5/L_{5,7}\) is cyclic of order \(\ell^{v_\ell(q^4-1)}\). Together these primes give a cyclic group of order \((q^2+1)/\gcd(2,q^2+1)\). The proof below uses the proposition when \(q>2\). The [direct integer calculation](test/rank-five-third.py) gives the result for \(q=2\).
+
+Let \(C_0=(q^2+1)/\gcd(2,q^2+1)\). The part prime to \(q(q^2-1)\) of the least multiplier for an integral combination of source values with coefficients \(n_C\) is \(C_0/\gcd(C_0,\sum_C n_C)\). In particular every single class requires exactly \(C_0\) at these primes. Indeed the common coordinate below sends every normalized top indicator to one: by triangularity its value on a weight-\(j\) injection is \((-1)^j\) for \(2\le j\le5\), and a positive normalized top indicator is \(-I_\lambda\). The same observation gives the assertion on all combinations for \(q=2\) from the finite invariant factors and the surjectivity of this coordinate.
+
+**A common coordinate for every \(r\ge5\).** For an actual class function \(F\) on \(U_r(q)\), subtract from its group mean the mean of \(F(g\oplus 1_{U_4(q)})\) over \(g\in U_{r-4}(q)\). For a column \(c_h\), the second mean is \(q^{4\dim\ker(h-1)}\operatorname{avg}_{U_{r-4}}c_h\); both means are integers. Modulo \(q^4-1\) their difference is
+
+\[
+ \sum_{i=r-3}^r(-1)^i N_i(h).
+\]
+
+At boundary weight \(2r-3\) the four terms cancel by complementary weights. Every weight-\((r-3)\) column maps to \((-1)^{r-3}\), so this is onto \(\mathbb Z/(q^4-1)\) and gives the lower bound in the theorem.
+
+**The signed injection pairing.** Write \(J_\lambda=(-1)^{|\lambda|}I_\lambda\) and \(c_\lambda=|I_\lambda(\lambda)|\) for the positive centralizer order; in this paragraph and below \(c_\lambda\) with a partition subscript used as a scalar denotes this integer. Thus \(J_\lambda(\nu)=c_\lambda B_{\nu\lambda}\). Use \(\langle\ ,\ \rangle\) for the group mean of the product of actual functions. On source rank \(r\),
+
+\[
+ \langle J_\lambda,J_\mu\rangle
+   =\sum_{\substack{\tau\\|\lambda|+|\mu|-|\tau|\le r}}
+         B_{\lambda\tau} B_{\mu\tau}c_\tau . \tag{3}
+\]
+
+At positive field sizes, a pair of injections is specified by the two submodules of intersection type \(\tau\) in their domains, an isomorphism between them, and an injection of the module obtained by identifying these submodules. Its weight is \(|\lambda|+|\mu|-|\tau|\). The total coefficient of injections of that weight in the product is consequently the sum of \(B_{\lambda\tau}B_{\mu\tau}I_\tau(\tau)\) with that intersection weight. The product coefficients are polynomials by the unitriangular changes of basis between injections and homomorphism columns, whose products append direct summands. Hence the equality of the aggregated coefficients specializes at the signed parameters. On taking a mean, an injection of weight \(k\le r\) contributes \((-1)^k\) and a larger injection contributes zero. The three signs in the product change \(I_\tau(\tau)\) to \(c_\tau\), proving (3).
+
+**Which source classes have nonunit centralizer?** Work over \(\mathcal O=\mathbb Z_\ell\), and use \(\mathbb Q_\ell/\mathcal O\) as the target for additive characters. Let \(d\) be the order of \(-q\) modulo \(\ell\). It is at least three, since \(\ell\nmid qM\). If \(d>5\), every rank-five centralizer is a unit. Otherwise \(d=3,4,5\); put \(L=\ell^{v_\ell((-q)^d-1)}\). For a nonunit centralizer, the type consists of \(d/s\) copies of a simple on one orbit of degree \(s\mid d\), together with a residual type \(\rho\) of weight \(5-d\). Indeed a nonunit factor \((-q)^{sj}-1\) in the automorphism formula requires \(d\mid sj\), where \(j\) is at most the multiplicity of equal blocks at that orbit. As \(5<2d\), necessarily \(sj=d\), these repeated blocks have length one, and there is only one such factor. Its \(\ell\)-part is \(L\). The orbit supplying these blocks is unique, even when \(\rho\) contains extra blocks there. Removing the prescribed number leaves a unique residual type.
+
+The removed blocks contribute a multiple of \(d\) to the exponent in every Weil column, so every column on such a source is congruent modulo \(L\) to its value on the residual source. The same is true of each injection by unitriangular inversion. Let \(\mathcal T_5\subset S_5\otimes\mathcal O\) be the lattice spanned by the normalized indicators \(J_\nu\) of the top types. In the case \(3\le d\le5\), its quotient in \(S_5\otimes\mathcal O\) has exponent dividing \(L\) and is generated by the images of the injections of weight \(5-d\). All injections of larger weight are zero in this quotient. To see this, reduce source values at the nonunit centralizers modulo \(L\); the kernel on the stable lattice is exactly \(\mathcal T_5\). These residues depend only on \(\rho\), and every \(\rho\) occurs by adjoining a simple degree-\(d\) orbit. The injections of weight \(5-d\) on the residual sources give their normalized indicators, whose centralizers are units. When \(d>5\), \(\mathcal T_5=S_5\otimes\mathcal O\).
+
+**The upper bound.** Let \(\chi\) be a character of \(Q\) into \(\mathbb Q_\ell/\mathcal O\). In the rest of the proof let \(x,u,y_a,z_\mu\) denote its values on the named generators. Its values on normalized rank-five indicators, by the last row of the table, agree with pairing against the function
+
+\[
+ W=xJ_\varnothing+\sum_a\frac{y_a}{m}J_a+
+                  \sum_{|\mu|=2}\frac{z_\mu}{c_\mu}J_\mu.
+\]
+
+Choose arbitrary \(\mathbb Q_\ell\)-lifts of these coefficients. All \(m,c_\mu\) in the denominators are units, and (3) shows that changing lifts leaves the pairing modulo \(\mathcal O\) unchanged on the stable lattice. Write \(\Delta=\chi-\langle W,\cdot\rangle\) modulo \(\mathcal O\). It kills the normalized indicators, so the preceding paragraph completely controls the weights where it can contribute.
+
+Put
+\[
+ P=\sum_{|\mu|=2}z_\mu/c_\mu,\qquad
+ T_0=x+\sum_a y_a/m+P,\qquad
+ T_a=y_a+m\sum_{|\mu|=2}\beta_a(\mu)z_\mu/c_\mu .
+\]
+For \(|\lambda|=3,4\) one has \(\Delta(J_\lambda)=0\). At weight three (3) is untruncated, giving
+\(T_0+\sum_a\beta_a(\lambda)T_a+\sum_\mu B_{\lambda\mu}z_\mu=-u-\sum_a\beta_a(\lambda)y_a\).
+Taking a simple degree-three orbit yields \(T_0=-u\). At weight four the only terms dropped from (3) have a weight-two input and empty intersection, contributing \(P\). Consequently
+\[
+ T_0-P+\sum_a\beta_a(\lambda)T_a+\sum_\mu B_{\lambda\mu}z_\mu
+     =-u+\sum_\mu B_{\lambda\mu}z_\mu .
+\]
+Take a simple degree-four orbit, and then \(J_4(a)\) at each scalar, to obtain \(P=0\) and every \(T_a=0\).
+
+At weight three it remains that \(\sum_\mu B_{\lambda\mu}z_\mu=-\sum_a\beta_a(\lambda)y_a\). For \(q>2\), there is a simple degree-two orbit \(H\). Taking \(H\oplus b\) shows that every \(y_b\) has a common value \(y\) and \(z_H=-y\) for every such orbit. The choices \(J_3(a)\), \(J_2(a)\oplus b\) with \(b\ne a\), and \(J_2(a)\oplus a\), successively give \(z_{J_2(a)}=z_{a\oplus b}=z_{a\oplus a}=-y\). For the last step, at the scalar parameter \(X=-q\) the two-box counts are \(X\) for \(J_2(a)\) and one for \(a\oplus a\), and the line count is \(1+X\). The rank-two class equation gives \(P=-y\sum_{\mu}1/c_\mu=-y\). Hence all the \(y_a,z_\mu\) vanish, \(W=x\) is constant, and \(u=-x\). A character is therefore determined by \(x\).
+
+If \(d>5\), then \(\Delta=0\) and the constant column, killed by \(\chi\), gives \(x=0\). If \(d=5\), then \(\Delta\) kills the weight-one injections, on which \(\chi\) vanishes and \(\langle x,J_a\rangle=x\); again \(x=0\). If \(d=3\), then \(\chi(J_\lambda)=x=\langle x,J_\lambda\rangle\) for every weight-two type. The images of those injections generate the residual quotient, so \(\Delta=0\) and the constant column gives \(x=0\). In the remaining case \(d=4\), \(L\Delta=0\); evaluation at the constant column gives \(Lx=0\). The common coordinate modulo \(q^4-1\) attains this bound. Thus the \(\ell\)-primary character group is cyclic of exactly the asserted order, and so is the \(\ell\)-primary part of the quotient.
