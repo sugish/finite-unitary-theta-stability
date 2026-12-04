@@ -18,6 +18,26 @@ $$
 $$
 by the unitary orbit product $\prod_O(1-t^{|O|})^{-1}=(1+t)/(1-qt)$. Marking a fixed allowed semisimple subtype of weight $e$ multiplies the series by $t^e$. Write $Y,V,Z$ for the sums of all semisimple marks in their respective $y,v,z$ families. For $d=3$ the marked row is $-x-u-Y-V-Z$; for $d=5$ it is $u+Y+V+Z$. To see why even the omitted cubic mark causes no extra term, its multiplier in either row is $F_3-F_4=0$, with $F_j=[t^j]F$. Adding gives $-x=0$ modulo $p$. This relation is independent of the selected preceding rows by their successive projections. Subtraction from the presentation width gives $\dim_{\mathbb F_p}T/pT\le K-1$.
 
+## A simple septic class has no defining-characteristic obstruction
+
+In fact $x=0$ in $T$. This gives the **least multiplier $(q^2-1)(q^4-1)$** on the value at a simple septic orbit, by the [exact coprime calculation on that class](rank-seven-fourth-coprime.md). The mod-$p$ relation in the generator count can be lifted to every precision by also omitting an orbit of degree six.
+
+Write $X=-q$ and work modulo $q^N$ for arbitrary $N\ge1$. Take at least $N+28$ blocks of length seven at every included orbit in each of the three large targets. Their columns belong to $q^N(S_7\otimes\mathbb Z_{(p)})$ by the same centralizer bound, since none of $3,5,6$ divides seven. For a local parameter $X^e$ the expansion again has only semisimple terms at this precision. The coefficient on $k$ simple summands is now $\prod_{i=1}^k(1-X^{ei})^{-1}$, by the subgroup formula. Marking $l$ of them gives this same weight with $k$ replaced by $k-l$, multiplied by $\prod_{i=1}^l(1-X^{ei})^{-1}$. Thus every allowable semisimple mark gives a shift of the *same* series times a constant depending only on the mark. The [large-rectangle calculation](rank-six-third-upper.md#why-the-common-generator-disappears-in-rank-seven) yields through degree seven
+$$
+ F^{(d)}(t)=(1+t)\prod_{j\ge0}(1-X^{dj}t^d)
+$$
+for the rectangle omitting $P_d$. Indeed the series at one included orbit is $\prod_{j\ge0}(1-X^{ej}t^e)^{-1}$. Multiplying over all orbits and applying the unitary orbit product at each $X^jt$ telescopes to $1+t$. These series may equivalently be evaluated at finite precision before taking their coefficients.
+
+Use $Y,V,Z$ now for the corresponding weighted sums of the semisimple marks in the $y,v,z$ families. Write $a_d=(1-X^d)^{-1}$ and $b_3=[t^6]\prod_{j\ge0}(1-X^{3j}t^3)$. The three marked rows are
+$$
+\begin{aligned}
+ R_3&=-a_3(x+u+Y+V+Z)-b_3(x+u+Y),\\
+ R_5&=a_5(u+Y+V+Z),\\
+ R_6&=a_6(x+u+Y).
+\end{aligned}
+$$
+Each cubic-mark coefficient is zero because $F^{(d)}_3=F^{(d)}_4$, so the missing cubic mark does not affect the common weighted sums. The combination $R_3+(a_3/a_5)R_5+(b_3/a_6)R_6=-a_3x$ gives $x=0$ in $T/q^NT$, since each $a_d$ is a $p$-unit. The group $T$ is finite, so taking $N$ sufficiently large gives the result in $T$. The normalized indicator on a simple septic orbit maps to $x$ by the top injection row.
+
 ## The split factor of order $q$
 
 On $U_3$ complementary submodule counts give $N_2=N_1$. Write this identity as

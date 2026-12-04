@@ -11,7 +11,7 @@ import json
 
 
 # The direct-summand certificate uses coefficients through 15+4+4.
-LIMIT = 24
+LIMIT = globals().get("LIMIT", 24)
 ZERO = ()
 ONE = (1,)
 

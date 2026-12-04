@@ -94,6 +94,10 @@ In the defining characteristic there are $q$ simultaneous scalar tests modulo $q
 
 Finiteness from rank seven does not give constant invariant factors. For example, at $q=2$ the exponents of $Q_7$ and $Q_8$ are 360 and 720 respectively. The value on a simple orbit of degree equal to the source rank has multiplier 45 and 720 in these two cases.
 
+At rank seven the simple septic class has exact multiplier $(q^2-1)(q^4-1)$ for every prime power. Three large targets omitting one orbit each eliminate its defining-characteristic part. Every class in that primary part is killed by $q^3$. [Septic multiplier](rank-seven-fourth-layers.md#a-simple-septic-class-has-no-defining-characteristic-obstruction) · [Cubic upper bound](rank-seven-fourth-upper.md)
+
+At $q=2$ the [target calculation](test/rank-seven-fourth-target.py) first eliminates the Hall expansions of all 7,020 targets in dimension ten. It gives the finite invariant factors $3,6,12^{[16]},24^{[3]},120,360^{[2]}$, where brackets denote multiplicity. Among all 717 rank-seven class values, 18 have least multiplier 45, 99 have least multiplier 180 and 600 have least multiplier 360. Every class and 64 signed combinations agree with the separate calculation using the source presentation.
+
 From the repository root, Python 3.10 or newer with its standard library can reproduce the computations:
 
 ~~~sh

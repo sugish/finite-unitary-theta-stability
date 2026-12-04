@@ -25,6 +25,7 @@ smith = run_path(str(here / "rank-six-fourth-hall.py"))["primary_diagonal"]
 def compute(q, ell, power, combinations=(), inspect_marks=False):
     if not source["prime_power"](q) or ell < 2 or list(arith["prime_divisors"](ell)) != [ell] or power < 1:
         raise ValueError("expected a prime power q, a prime, and positive precision")
+    combinations = [[(n,tuple(blocks)) for n,blocks in combo] for combo in combinations]
     inventory = fourth["labels"]["orbit_inventory"](q,7)
     for combo in combinations:
         for _,blocks in combo:
@@ -148,7 +149,7 @@ if __name__ == "__main__":
     if not source["prime_power"](args.q):
         parser.error("q must be a prime power")
     p = next(arith["prime_divisors"](args.q))
-    ell = args.prime or p
+    ell = p if args.prime is None else args.prime
     if ell < 2 or list(arith["prime_divisors"](ell)) != [ell]:
         parser.error("--prime must be prime")
     f = 0
