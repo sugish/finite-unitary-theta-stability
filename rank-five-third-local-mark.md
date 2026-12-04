@@ -90,4 +90,4 @@ For every degree-two orbit \(P\), this coordinate has the same values on the cho
  \left(\mathbb Z/(q^2(q^2-1))\right)^{(q+1)^2-1}.
 \]
 
-When \(q=2\) there is no degree-two orbit, and the scalar proof already yields the same bound. The conjectured product of invariant factors exceeds the order of this proven quotient by a factor \(q^2-1\). [Scalar and common coordinates](rank-five-third-detectors.md)
+When \(q=2\) there is no degree-two orbit, and the scalar proof already yields the same bound. This calculation detects the full defining-characteristic part. The extra factor \(q^2-1\) in the order of the whole group comes from the primes dividing \(q^2-1\). [Scalar and common coordinates](rank-five-third-detectors.md) · [Other prime factors in rank five](rank-five-third-presentation.md)

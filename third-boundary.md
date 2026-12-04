@@ -2,6 +2,8 @@
 
 For the lift from $U_5(2)$ to $U_7(2)$, one character value can require a multiplier of 180. Two values that each require 180 can have a difference recoverable with integer coefficients. This note gives the least multiplier of **any** integral linear combination, for every prime power $q$ and every source rank $r\ge5$. The quotient always has exactly $(q+1)^2$ nontrivial invariant factors. Their orders are given by finite determinants on the source. In every rank the part prime to $q(q^2-1)$ also has a short closed formula.
 
+In rank five the three distinct orders have a closed form: $q(q^2-1)$, $q^2(q^2-1)$, and $q^2(q^2-1)(q^4-1)$. There is also a direct gcd test that uses only the classes in the requested combination. [Rank-five theorem and multiplicities](rank-five-third-classification.md) · [Direct recovery formula](rank-five-third-classification.md#closed-recovery-test)
+
 ## The quotient and the recovery test
 
 Use the full unitary groups over $\mathbb F_{q^2}$. Let $S_r=L_{r,2r}$ be the stable integer span of the Weil columns on $U_r(q)$, $n=2r-3$, and $Q_r=S_r/L_{r,n}$. Integral recovery of $\sum_C b_C\chi(g_C)$ means that a single integer combination of the lifted character values at target rank $n$ gives this sum for every ordinary character $\chi$ of the source. The overall sign of the Weil character can be absorbed in the integer coefficients. Label source types by inverse classes as in the [stable recovery theorem](boundary-all-q.md#stable-lattice).
@@ -72,7 +74,7 @@ $$
 $$
 Thus one characteristic factor has order $p^f$ and all the others have order $p^{2f}$. To obtain the upper bound, Hall transfer clears the mark denominators with $q^2$. A target with one long Jordan block on each orbit gives the separate bound $q$ on the image of a weight-two column. For the matching lower bound, the certificate for an individual degree-two orbit verifies 504 **polynomial identities** before specializing $q$. The small field with no degree-two orbit is covered by the direct integer computation. [Upper bound and matching orders](rank-five-third-presentation.md#rank-five-defining-upper) · [Single-orbit proof](rank-five-third-local-mark.md) · [Verify the identities](test/rank-five-third-local-mark.py)
 
-The table records the **nonunit invariant factors**, with multiplicities in parentheses. Each row is an exact calculation. For rank five the pattern suggests $qM,\ q^2M\ ((q+1)^2-2\text{ copies}),\ q^2M(q^4-1)$. The remaining conjecture is that this shorter expression always equals the determinantal formula at primes dividing $q^2-1$. At every other prime the two descriptions agree by the theorems above.
+The table records the **nonunit invariant factors**, with multiplicities in parentheses. The rank-five entries independently test the closed theorem. At primes dividing $q^2-1$, the additional factor in the largest order is detected by correcting the four-dimensional mean with a second average at a chosen scalar. The correction also applies at the prime two. [Proof of the largest factor](rank-five-third-classification.md)
 
 | Source rank | $q$ | Invariant factors |
 |---:|---:|---|
