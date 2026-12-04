@@ -1,5 +1,6 @@
-"""Construct and verify the three two-orbit mark certificates at source rank seven."""
+"""Construct and verify two-orbit mark certificates through a specified source rank."""
 
+import argparse
 from collections import defaultdict
 from functools import cache
 from pathlib import Path
@@ -13,10 +14,11 @@ BASE = 1_000_003  # Used only to find small candidate coefficients.
 
 
 @cache
-def partitions(n, limit=7):
+def partitions(n, limit=None):
     if not n:
         return ((),)
-    return tuple((i,) + rest for i in range(1, min(n, limit)+1)
+    largest = n if limit is None else min(n, limit)
+    return tuple((i,) + rest for i in range(1, largest+1)
                  for rest in partitions(n-i, i))
 
 
@@ -191,10 +193,15 @@ def verify(k, d, kind, weights):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--rank", type=int, default=7, help="highest local source weight (default 7)")
+    rank = parser.parse_args().rank
+    if rank < 0:
+        parser.error("rank must be nonnegative")
     for kind in ("jordan", "mixed", "quadratic"):
         d = 2 if kind == "quadratic" else 1
         count = size = maximum = 0
-        for k in range(8):
+        for k in range(rank+1):
             weights = candidates(k, d, kind)
             count += verify(k, d, kind, weights)
             coeffs = [v for w in weights.values() for v in w.values()]
