@@ -88,7 +88,7 @@ The [calculator](tools/fourth-boundary.py) evaluates the formula without enumera
 | 4 | 4, 60 (20), 240 (79), 960 (5), 81,600, 979,200 (4) |
 | 5 | 5, 120 (40), 600 (136), 3,000 (9), 468,000, 9,360,000 (5) |
 
-Each row also has one free summand. In these four rows the number of nontrivial finite factors equals the number $k_3=q^3+2q^2+3q+2$ of source types of weight three, and the largest finite factor equals $q^4(q^2-1)(q^4-1)$. Whether these two equalities persist at every prime power is open. The all-field determinant formula determines the factors at primes dividing $q(q^2-1)$; a short list giving their multiplicities as elementary functions of $q$ remains open.
+Each row also has one free summand. Write $q=p^f$, $M=q^2-1$, $B=q^4-1$, and $k_3=q^3+2q^2+3q+2$. For every field the full torsion prime to $p$ has factors $M$ with multiplicity $k_3-q-2$, $(q+1)B$ once, and $MB$ with multiplicity $q$. In the four numerical rows the full torsion has $k_3$ nontrivial invariant factors and exponent $q^4MB$. The general determinant formula gives the defining-characteristic factors; elementary formulas for all of their multiplicities remain open. [Proof of the prime-to-characteristic classification](rank-six-fourth-coprime.md)
 
 Finiteness from rank seven does not give constant invariant factors. For example, at $q=2$ the exponents of $Q_7$ and $Q_8$ are 360 and 720 respectively. The value on a simple orbit of degree equal to the source rank has multiplier 45 and 720 in these two cases.
 

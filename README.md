@@ -39,6 +39,8 @@ For every $r\ge5$, the quotient at target $2r-3$ has exactly $(q+1)^2$ nontrivia
 
 The lift $U_6(q)\to U_8(q)$ loses precisely one irreducible character, the cuspidal unipotent character indexed by $(3,2,1)$. At $q=2$, 243 of the 324 individual class values cannot be recovered at any positive multiple. A single integer equation decides whether a multiplier exists for a given combination. A source-type determinant formula gives the finite invariant factors and the least multiplier for every prime power. From rank seven on, every fourth-boundary class value admits a multiplier. [Fourth-boundary theorem and examples](fourth-boundary.md) · [Identification of the missing character](fourth-boundary-detectors.md#identification-with-the-cuspidal-unipotent-character) · [Proof of the rank transition](fourth-boundary-rational.md)
 
+For $U_6(q)\to U_8(q)$, put $M=q^2-1$, $B=q^4-1$ and $k_3=q^3+2q^2+3q+2$. The torsion of order prime to the field characteristic has $k_3-q-2$ factors of order $M$, one of order $(q+1)B$, and $q$ of order $MB$. [Proof and polynomial certificate](rank-six-fourth-coprime.md)
+
 ## How to check the classification
 
 From the repository root, Python 3.10 or newer can reproduce the exceptional ranks using only the standard library.
@@ -136,6 +138,8 @@ The earlier two- and three-lift examples motivated the four-lift calculation. Th
 <a name="日本語の概要"></a>
 
 ## Japanese summary
+
+階数6の四段手前では、標数と互いに素なねじれ部分の不変因子と重複度が全素数冪で決まりました。奇数標数の場合は2進成分も含みます。[閉じた式と証明](rank-six-fourth-coprime.md)
 
 安定域の四段手前では、$U_6(q)$ から $U_8(q)$ への持ち上げで既約指標がちょうど一つ消えます。任意の指標値の整数結合について、何倍すれば復元できるか、あるいは何倍しても復元できないかを全素数冪で判定できます。源の階数が7以上なら、四段手前でもすべての値が有限倍率で復元できます。[失われる指標・不変因子・検算手順](fourth-boundary.md)
 
