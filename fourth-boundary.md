@@ -24,6 +24,8 @@ Indeed $K$ is the value of $W_6$ on the corresponding normalized indicator under
 
 The calculator's option `--free-only` applies this rational recovery test directly to the supplied blocks. Its cost at rank six is independent of the number of unoccupied orbit labels. For example, `python -B -S tools/fourth-boundary.py 125 --free-only --term 1 3.0:2` returns free coordinate one without enumerating either group.
 
+The missing $W_6$ is the cuspidal unipotent character indexed by the staircase partition $(3,2,1)$. Its first target dimensions in the two unitary Witt towers are three and ten. Thus eight precedes its classical first occurrence in the even tower. The integral calculation gives a normalized obstruction on class evaluations and determines the multipliers of the combinations that survive. [Identification from its Hall expansion](fourth-boundary-detectors.md#identification-with-the-cuspidal-unipotent-character) · [Adams–Moy](https://doi.org/10.2307/2154558) · [Ma–Qiu–Zou, §5.5](https://arxiv.org/html/2208.00431#S5.SS5)
+
 ## Invariant factors for every prime power
 
 The following determinantal formula specifies every finite invariant factor using $q$ and source types alone. It applies to every $r\ge6$. The number of columns carrying the marks is independent of $r$. The formula for rank six uses $1+2(q+1)+(q+1)^2+k_3$ such columns, where $k_3$ is the number of conjugacy types of $U_3(q)$.
@@ -65,7 +67,11 @@ $$
 $$
 In particular the combination itself is integrally recoverable exactly when this ratio is one. At $r\ge7$ the same formula works on every combination.
 
-For some primes the local factors simplify completely. Let $\ell\nmid q$ have $\operatorname{ord}_\ell(-q)=4$ and set $L=\ell^{v_\ell(q^2+1)}$. In rank six the entire $\ell$-primary torsion is $(\mathbb Z/L)^{q+1}$. For a combination with zero free coordinate its least $\ell$-power multiplier is $L$ divided by the gcd of $L$ and the $q+1$ integers $\sum_C n_C(1-(q+1)B_{\lambda(C),a})$. Primes of orbit order five or six contribute no torsion. [Local proof and realization of the residues](rank-six-fourth-large-primes.md)
+**Closed formula away from $q(q^2-1)$ in rank six.** Put $C_0=(q^2+1)/\gcd(2,q^2+1)$. The entire torsion subgroup of order coprime to $q(q^2-1)$ is $(\mathbb Z/C_0)^{q+1}$. For a combination with zero free coordinate, let $b_a(g)$ count the Jordan blocks at the scalar $a$ in its matching type. The part of the least multiplier coprime to $q(q^2-1)$ is
+$$
+ \frac{C_0}{\gcd\!\left(C_0,\ \big(\sum_C n_C(-q)^{b_a(g_C)}\big)_{a\in\mu_{q+1}}\right)} .
+$$
+This follows because $1-(q+1)B_{\lambda a}=(-q)^{b_a}$. Indeed, for a torsion prime $\ell\nmid q(q^2-1)$ the group order forces $\operatorname{ord}_\ell(-q)$ to belong to $\{3,4,5,6\}$. Orders three, five and six contribute no torsion. At order four the local group has $q+1$ cyclic factors of order $\ell^{v_\ell(q^2+1)}$ with the displayed independent scalar residues. The odd part of $q^2+1$ is $C_0$ since an odd square is one modulo eight. The command `python -B -S tools/fourth-boundary.py 125 --away --term 1 6.0:1` gives 7,813 directly from the class label. [Order-three proof](rank-six-fourth-order-three.md) · [Orders four through six and realization of the residues](rank-six-fourth-large-primes.md)
 
 **Proof.** In the free module on the Hall types let $\mathcal K$ be the integer kernel of evaluation by $E$. Complementarity after marking a submodule makes every boundary row vanish under $P$. For the converse, integral elimination using a simple orbit and padding the largest scalar block in the top weight constructs representatives for every coordinate. It proves $Q_r\simeq W/P(\mathcal K)$ in the free group $W$ on the marked coordinates. This converse includes $r=6,q=2$, where no degree-two orbit exists. At $r=6$ the column $c_{P_3}$ represents $u$ and has free coordinate $-1$. Therefore quotienting by $\mathbb Zu$ gives exactly the torsion summand, presented by $P'(\mathcal K)$. At every other rank the quotient is already finite. [Integral elimination proof](fourth-boundary-presentation.md) · [Free ranks](fourth-boundary-rational.md)
 
@@ -82,7 +88,7 @@ The [calculator](tools/fourth-boundary.py) evaluates the formula without enumera
 | 4 | 4, 60 (20), 240 (79), 960 (5), 81,600, 979,200 (4) |
 | 5 | 5, 120 (40), 600 (136), 3,000 (9), 468,000, 9,360,000 (5) |
 
-Each row also has one free summand. The all-field result above is a determinant formula. A short list expressing each torsion order and its multiplicity as elementary functions of $q$ remains open.
+Each row also has one free summand. In these four rows the number of nontrivial finite factors equals the number $k_3=q^3+2q^2+3q+2$ of source types of weight three, and the largest finite factor equals $q^4(q^2-1)(q^4-1)$. Whether these two equalities persist at every prime power is open. The all-field determinant formula determines the factors at primes dividing $q(q^2-1)$; a short list giving their multiplicities as elementary functions of $q$ remains open.
 
 Finiteness from rank seven does not give constant invariant factors. For example, at $q=2$ the exponents of $Q_7$ and $Q_8$ are 360 and 720 respectively. The value on a simple orbit of degree equal to the source rank has multiplier 45 and 720 in these two cases.
 

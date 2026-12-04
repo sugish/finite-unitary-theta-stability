@@ -46,6 +46,16 @@ python -B -S test/rank-six-fourth-free.py 2 3 4
 
 It compares the flag formula to the rank-three group average on 324, 1,888 and 7,900 actual source classes respectively. The resulting integral functional vanishes on all 1,560, 17,784 and 128,290 boundary target classes, checked as 224, 407 and 431 column representatives under simultaneous orbit relabelling.
 
+## Identification with the cuspidal unipotent character
+
+**For every prime power $q$, $W_6$ is the unipotent character indexed by $(3,2,1)$.** Write $H_j$ for the trivial character of $U_j(q)$ and use the signed Hall product for juxtaposition. Multiplication by $H_{6-j}$ sums a function over the signed $j$-dimensional submodule types. Thus the preceding flag formula reads
+$$
+ W_6=-H_5H_1+H_4H_1^2+H_3^2-H_3H_2H_1 .
+$$
+The unitary characteristic map converts this product into ordinary multiplication of symmetric functions. In the alphabet of the trivial dual orbit it sends $H_j$ to the elementary symmetric function $e_j=s_{(1^j)}$. Indeed $H_j$ is unipotent of degree one, and in Thiem and Vinroot's partition convention the defining-characteristic part of the unipotent degree at $\lambda$ is $q^{n(\lambda')}$, where $n(\lambda)=\sum_i(i-1)\lambda_i$. Degree one forces $\lambda=(1^j)$, for which the Schur sign is positive. [Thiem and Vinroot, Corollaries 4.1–4.3 and Theorem 5.1](https://www.math.wm.edu/~vinroot/charunitary.pdf#page=12)
+
+The dual Jacobi–Trudi determinant for the self-transpose partition $(3,2,1)$ is $e_3e_2e_1-e_3^2-e_4e_1^2+e_5e_1$. Hence the image of $W_6$ equals $-s_{(3,2,1)}$. This is exactly the sign for its genuine character, since $\lfloor6/2\rfloor+n(3,2,1)=7$. The staircase labels the unique cuspidal unipotent character. Adams and Moy's first-occurrence theorem on the two unitary Witt towers gives dimensions three and ten for this character. In particular eight precedes its first occurrence in the even tower. The [Gram calculation](fourth-boundary-rational.md) determines the dimension of the entire kernel at eight. [Staircase labels](https://pure.mpg.de/rest/items/item_3262036_2/component/file_3262038/content#page=11) · [Adams and Moy](https://doi.org/10.2307/2154558) · [Ma, Qiu and Zou, §§1.3–1.4 and 5.5](https://arxiv.org/html/2208.00431#S5.SS5)
+
 ## Removing a simple submodule
 
 Let $A,B$ be distinct simple orbit labels of the same degree $d$. There is an integral **surjection**

@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from math import gcd
 from pathlib import Path
 from runpy import run_path
 
@@ -46,6 +47,24 @@ def free_coordinate(q, blocks):
     return value
 
 
+def away_multiplier(q, terms):
+    """Part of the finite multiplier prime to q(q^2-1), on the free kernel in rank six."""
+    modulus = (q*q + 1) // gcd(2, q*q + 1)
+    total = 0
+    corrections = Counter()
+    for coefficient, blocks in terms:
+        total += coefficient
+        block_counts = Counter(i for d, i, _ in blocks if d == 1)
+        for i, count in block_counts.items():
+            corrections[i] += coefficient*((-q)**count - 1)
+    divisor = modulus
+    if len(corrections) < q+1:
+        divisor = gcd(divisor, total)
+    for correction in corrections.values():
+        divisor = gcd(divisor, total + correction)
+    return modulus // divisor
+
+
 def recovery_data(q, rank=6):
     if rank < 6 or not third["prime_power"](q):
         raise ValueError("a prime power and source rank at least six are required")
@@ -87,21 +106,28 @@ if __name__ == "__main__":
                         metavar=("COEFFICIENT", "CLASS"),
                         help="inverse-labelled blocks degree.label:length, or a zero-based numeric ID")
     parser.add_argument("--classes", action="store_true", help="show individual free coordinates and multipliers")
-    parser.add_argument("--free-only", action="store_true",
-                        help="test rational recovery using block labels without enumerating the groups")
+    fast = parser.add_mutually_exclusive_group()
+    fast.add_argument("--free-only", action="store_true",
+                      help="test rational recovery using block labels without enumerating the groups")
+    fast.add_argument("--away", action="store_true",
+                      help="compute the multiplier part coprime to q(q^2-1) in rank six from block labels")
     args = parser.parse_args()
     if args.rank < 6 or not third["prime_power"](args.q):
         parser.error("a prime power and source rank at least six are required")
     inventory = labels["orbit_inventory"](args.q, args.rank)
-    if args.free_only:
+    if args.free_only or args.away:
+        if args.away and args.rank != 6:
+            parser.error("--away requires source rank six")
         if args.classes or any(s.isdecimal() for _, s in args.term):
-            parser.error("--free-only takes block labels; class indices need the full enumeration")
+            parser.error("the fast recovery tests take block labels; class indices need the full enumeration")
         try:
             marked = [(int(n), labels["parse_class"](s, inventory)) for n, s in args.term]
         except ValueError as error:
             parser.error(str(error))
         value = sum(n*free_coordinate(args.q, t) for n, t in marked) if args.rank == 6 else 0
         print(f"free coordinate {value}; positive multiplier exists: {value == 0}")
+        if args.away and value == 0:
+            print(f"part of the least multiplier coprime to q(q^2-1): {away_multiplier(args.q, marked)}")
         raise SystemExit
     try:
         factors, types, recovery = recovery_data(args.q, args.rank)

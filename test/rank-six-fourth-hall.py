@@ -387,11 +387,19 @@ def check(q, terms=(), show_classes=False):
     reference, classes, direct = other["recovery_data"](q)
     if classes != sources or reference != [z for z in factors if z > 1]:
         raise ArithmeticError("the target and source calculations have different invariant factors")
+    starts = {d: degrees.index(d) for d in set(degrees)}
+    block_labels = [[(degrees[o], o - starts[degrees[o]], length) for o, length in t] for t in sources]
 
     def compare(combination):
         free = sum(a * free_values[i] for a, i in combination)
-        if direct(combination) != (free, recover(combination)):
+        multiplier = recover(combination)
+        if direct(combination) != (free, multiplier):
             raise ArithmeticError(("signed recovery differs", combination))
+        blocks = [(a, block_labels[i]) for a, i in combination]
+        if sum(a * other["free_coordinate"](q, t) for a, t in blocks) != free:
+            raise ArithmeticError(("block-label free coordinate differs", combination))
+        if multiplier is not None and other["away_multiplier"](q, blocks) != source["primary_part"](multiplier, 5):
+            raise ArithmeticError(("block-label order-four multiplier differs", combination))
 
     for i in range(len(sources)):
         compare([(1, i)])
@@ -406,6 +414,14 @@ def check(q, terms=(), show_classes=False):
             ca, cb = rng.randint(-7, 7), rng.randint(-7, 7)
         compare([(ca, a), (cb, b)])
     print("All single-class values and 64 signed combinations agree with the source formula.")
+    # If every scalar occurs, there is no extra residue for an unused label.
+    scalar_classes = [sources.index(tuple((a, j) for j in (1, 1, 1, 1, 2))) for a in scalars]
+    for indices, expected in ((scalar_classes, 1), (scalar_classes[:-1], 5)):
+        combo = [(1, i) for i in indices]
+        combo.append((-sum(free_values[i] for i in indices), reference_cubic))
+        compare(combo)
+        if source["primary_part"](recover(combo), 5) != expected:
+            raise ArithmeticError(("all-scalar residue test differs", combo))
     if show_classes:
         for i, t in enumerate(sources):
             print(

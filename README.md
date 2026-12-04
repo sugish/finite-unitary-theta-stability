@@ -37,7 +37,7 @@ For every $r\ge5$, the quotient at target $2r-3$ has exactly $(q+1)^2$ nontrivia
 
 ## Four ranks before stability
 
-The lift $U_6(q)\to U_8(q)$ loses precisely one irreducible character, of degree $q^4(q-1)^2(q^2+1)(q^3-1)$. At $q=2$, 243 of the 324 individual class values cannot be recovered at any positive multiple. A single integer equation decides whether a multiplier exists for a given combination. A source-type determinant formula gives the finite invariant factors and the least multiplier for every prime power. From rank seven on, every fourth-boundary class value admits a multiplier. [Fourth-boundary theorem and examples](fourth-boundary.md) · [Proof of the rank transition](fourth-boundary-rational.md)
+The lift $U_6(q)\to U_8(q)$ loses precisely one irreducible character, the cuspidal unipotent character indexed by $(3,2,1)$. At $q=2$, 243 of the 324 individual class values cannot be recovered at any positive multiple. A single integer equation decides whether a multiplier exists for a given combination. A source-type determinant formula gives the finite invariant factors and the least multiplier for every prime power. From rank seven on, every fourth-boundary class value admits a multiplier. [Fourth-boundary theorem and examples](fourth-boundary.md) · [Identification of the missing character](fourth-boundary-detectors.md#identification-with-the-cuspidal-unipotent-character) · [Proof of the rank transition](fourth-boundary-rational.md)
 
 ## How to check the classification
 
